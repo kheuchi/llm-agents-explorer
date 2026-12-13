@@ -22,7 +22,7 @@ const scenes = chapters.map((section, i) => {
   plate.style.setProperty('--paper', paper);
   section.style.setProperty('--next', chapters[i + 1]?.style.getPropertyValue('--paper') || paper);
   const lights = {
-    forge: ['#ffb445', 73, 31, 24], logic: ['#fff8d5', 55, 24, 31],
+    scribe: ['#ffb445', 73, 31, 24], logic: ['#fff8d5', 55, 24, 31],
     lab: ['#ffe2a6', 61, 25, 30], cat: ['#85faff', 78, 20, 58],
     final: ['#a8cfff', 53, 12, 72]
   }[section.id];
@@ -60,8 +60,8 @@ function emblem(index) {
   }
   if (index < 5) return '<path d="M0 -12L8 0L0 12L-8 0Z"/><path d="M0 -6L4 0L0 6L-4 0Z" class="solid"/>';
   if (index < 8) return '<circle r="9"/><circle class="solid" r="4"/>';
-  if (index < 10) return '<rect x="-8" y="-8" width="16" height="16"/><path class="solid" d="M-4 -4h8v8h-8z"/>';
-  if (index < 12) return '<path d="M0 -10L-8 6H8Z"/>' + [[0,-10],[-8,6],[8,6]].map(([x,y]) =>
+  if (index < 11) return '<rect x="-8" y="-8" width="16" height="16"/><path class="solid" d="M-4 -4h8v8h-8z"/>';
+  if (index < 13) return '<path d="M0 -10L-8 6H8Z"/>' + [[0,-10],[-8,6],[8,6]].map(([x,y]) =>
     '<circle cx="' + x + '" cy="' + y + '" r="3.5" class="solid"/>').join('');
   return '<rect x="-13" y="-10" width="26" height="20" rx="4"/><path d="M-6 0H6M2 -4L6 0L2 4"/>';
 }
@@ -84,8 +84,8 @@ function trace(scene, index) {
     d = 'M' + cx + ' ' + cy + ' C' + cx + ' ' + (cy + 48) + ' ' +
         (mobile ? x : seam * .81) + ' ' + (height - gap * .67) + ' ' + seam + ' ' + height;
   } else {
-    const roundStart = index < 5 || index > 10;
-    const roundEnd = index < 4 || index >= 10;
+    const roundStart = index < 5 || index > 11;
+    const roundEnd = index < 4 || index >= 11;
     const lead = Math.min(y - 32, gap);
     d = 'M' + seam + ' 0 ';
     d += roundStart
@@ -97,7 +97,7 @@ function trace(scene, index) {
     if (index !== last) {
       if (index < 4) {
         d += 'C' + x * 1.65 + ' ' + (y + 90) + ' ' + x * .28 + ' ' + (end - 160) + ' ' + x + ' ' + end;
-      } else if (index < 9) {
+      } else if (index < 10) {
         d += 'v58l' + elbow + ' ' + elbow + 'v52l-' + elbow + ' ' + elbow + 'V' + end;
       } else d += 'V' + end;
       path.setAttribute('d', d);
@@ -109,7 +109,7 @@ function trace(scene, index) {
   }
   path.setAttribute('d', d);
   path.setAttribute('stroke-width', index === 4 ? 2.6 : 1.65);
-  if ([4,8,9].includes(index)) {
+  if ([4,8,9,10].includes(index)) {
     const texture = path.cloneNode();
     texture.removeAttribute('pathLength');
     texture.setAttribute('stroke-dasharray', index === 4 ? '6 11' : '1 8');
@@ -261,16 +261,6 @@ for (const button of all('.sources')) {
     notes.scrollTop = 0;
   };
 }
-
-const temple = $('#temple');
-$('.try-temple').onclick = () => temple.showModal();
-$('.action', temple).onclick = event => {
-  const hot = temple.classList.toggle('hot');
-  event.currentTarget.textContent = hot ? 'Éteindre le feu' : 'Allumer le feu';
-  $('output', temple).textContent = hot
-    ? 'L’air chauffé se dilate. Il pousse l’eau dans le seau. Alourdi, le seau descend, tire la chaîne et ouvre les portes.'
-    : 'L’air refroidit et l’eau repart vers le réservoir. Un contrepoids referme les portes. Le mécanisme répète la même séquence à chaque fois.';
-};
 
 // Small experiments. All values and examples are local.
 const inputs = all('.switches button');

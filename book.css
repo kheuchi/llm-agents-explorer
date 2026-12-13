@@ -99,7 +99,7 @@ h1 em{letter-spacing:-.035em;font-size:1.065em}
   .plate{transform-origin:70% 50%}
   .plate img{transform:scale(var(--zoom,1));transform-origin:70% 50%}
   .plate[data-scene=debut] img{width:101%}
-  .plate[data-scene=forge] img{width:94%;mask-image:linear-gradient(90deg,transparent,black 10%)}
+  .plate[data-scene=scribe] img{width:94%;mask-image:linear-gradient(90deg,transparent,black 10%)}
   .plate[data-scene=engine] img{width:95%;mask-image:linear-gradient(90deg,transparent,black 10%)}
 }
 
@@ -243,21 +243,3 @@ dialog .sources{margin-top:24px}
   .opening .plate img{width:100%;height:100%;object-fit:fill}
   .opening p{max-width:37vw;font-size:15px}
 }
-
-#forge .action,#temple .action{color:var(--page)}
-#temple svg{display:block;width:100%;max-height:37vh;margin:12px auto 20px}
-#temple .water{fill:#4ba2af;stroke:none}
-#temple .flame,#temple .siphon{opacity:0;transition:opacity .35s}
-#temple .door,#temple .fill{transform-box:fill-box}
-#temple .fill{transform:scaleY(.04);transform-origin:bottom}
-#temple .bucket{transform:translateY(-21px)}
-#temple .door{transform-origin:left}
-#temple .right{transform-origin:right}
-#temple .door,#temple .bucket,#temple .water{transition:transform 1s ease}
-#temple.hot .door{transform:scaleX(.12);transition-delay:.85s}
-#temple.hot .bucket{transform:none;transition-delay:.64s}
-#temple.hot .fill{transform:none;transition-delay:.4s}
-#temple.hot .tank{transform:translateY(25px);transition-delay:.4s}
-#temple.hot .flame,#temple.hot .siphon{opacity:1}
-#temple.hot .siphon{transition-delay:.3s}
-#temple output{min-height:4.7em;margin-bottom:0}

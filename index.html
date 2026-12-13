@@ -3,17 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>L’odyssée de l’intelligence artificielle — LLM &amp; Agents</title>
-  <meta name="description" content="Un livre interactif illustré, de la forge d’Héphaïstos aux agents IA. Explorez le neurone, le perceptron, l’attention et les grands modèles de langage.">
+  <title>L’histoire de l’intelligence artificielle — LLM &amp; Agents</title>
+  <meta name="description" content="Un livre interactif illustré, des tablettes de Sumer aux agents IA. Explorez le neurone, le perceptron, l’attention et les grands modèles de langage.">
   <link rel="icon" href="assets/sun.svg">
   <link rel="preload" href="assets/fonts/eb-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="book.css?v=2">
   <noscript><style>
     .tools,.demo,.links{display:none}
     .night{--indent:9vw}
     @media(min-width:801px) and (min-aspect-ratio:6/5){.plate:empty + .copy{width:min(70vw,800px)}}
   </style></noscript>
-  <script defer src="book.js"></script>
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="book.js?v=2"></script>
+  <script defer src="atlas.js"></script>
 </head>
 <body>
   <header>
@@ -27,29 +29,29 @@
   <div id="stage" aria-hidden="true"></div>
   <main>
     <section id="debut" class="opening" style="--paper:#fbead4">
-      <div class="plate"><img src="assets/art/cover.webp" fetchpriority="high" alt=""></div>
+      <div class="plate"><img src="assets/art/rivers.webp" fetchpriority="high" alt=""></div>
       <div class="copy">
         <div class="label">Livre I <span></span> Les origines</div>
-        <h1>L’odyssée de<br>l’intelligence<br><em>artificielle</em></h1>
-        <p>Des premiers mythes aux agents IA, suivez le fil d’une idée vieille de près de trois mille ans.</p>
-        <a class="start" href="#forge"><span><svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M11 2V21M3 13L11 21L19 13"/></svg></span>Défiler pour commencer</a>
+        <h1>L’histoire de<br>l’intelligence<br><em>artificielle</em></h1>
+        <p>Des tablettes d’argile aux agents IA, comment les machines ont-elles appris à apprendre ?</p>
+        <a class="start" href="#scribe"><span><svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M11 2V21M3 13L11 21L19 13"/></svg></span>Défiler pour commencer</a>
       </div>
     </section>
-    <section id="forge" data-name="La forge des dieux" class="parchment" style="--paper:#fae7cd;--accent:#a8371b">
-      <div class="plate"><img loading="lazy" decoding="async" src="assets/art/forge.webp" alt=""></div>
+    <section id="scribe" data-name="Sumer, Babylone et l’Égypte" class="parchment" style="--paper:#fae7cd;--accent:#a8371b">
+      <div class="plate"><img loading="lazy" decoding="async" src="assets/art/scribe.webp" alt=""></div>
       <div class="copy">
-        <div class="label">01 <span></span> Vers le VIIIᵉ siècle av. J.-C.</div>
-        <h2>Les servantes <em>d’or</em></h2>
-        <p>Dans la forge, le dieu Héphaïstos se lève avec peine. Des servantes s’élancent pour le soutenir. Elles sont faites d’or. Et pourtant, elles parlent, comprennent et connaissent leur métier.</p>
-        <p>Ces quelques vers de l’<i>Iliade</i> comptent parmi les plus anciens récits conservés d’êtres fabriqués doués de raison. Dans le poème, un dieu leur donne vie. Sur Terre, par quoi commencer ?</p>
+        <div class="label">01 <span></span> Vers 3300 — 1550 av. J.-C.</div>
+        <h2>Quand l’argile <em>se souvient</em></h2>
+        <p>Imaginez un bateau chargé d’orge qui accoste à Uruk, au pays de Sumer. Comment garder le compte après son départ ? Vers 3300 avant notre ère, des scribes tracent des nombres et des signes sur des <button class="topic" aria-haspopup="dialog" data-topic="clay">tablettes d’argile</button>.</p>
+        <p>Bien plus tard, une <button class="topic" aria-haspopup="dialog" data-topic="square">tablette babylonienne</button> donne la longueur de la diagonale d’un carré. En Égypte, le <button class="topic" aria-haspopup="dialog" data-topic="papyrus">papyrus Rhind</button> montre comment mener un calcul étape par étape. On sait désormais transmettre une méthode. Comment la faire exécuter par une machine ?</p>
         <div class="links">
-          <button class="action try-temple" aria-haspopup="dialog">Animer le temple d’Héron</button>
+          <span class="hint">Les mots soulignés ouvrent une fiche.</span>
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
-        <template><a href="https://www.theoi.com/Text/HomerIliad18.html" target="_blank" rel="noopener">Homère · Iliade, chant XVIII, vers 410 à 420 ↗</a>
-          <a href="https://news.stanford.edu/stories/2019/02/ancient-myths-reveal-early-fantasies-artificial-life" target="_blank" rel="noopener">Stanford · Les mythes antiques et la vie artificielle ↗</a>
-          <a href="https://www.c3.hu/~szmz/tanitas/intermedia/comparch/lecture_1/heron/steam/hero/section37.html" target="_blank" rel="noopener">Héron d’Alexandrie · Les Pneumatiques, mécanisme nº 37 ↗</a>
-          <a href="https://www.cambridge.org/core/books/technologies-of-the-marvellous-in-ancient-greek-religion/viewing-the-mechane/A33666CE01A67B7629358ACA3B10767B" target="_blank" rel="noopener">Cambridge University Press · Héron et les automates ↗</a></template>
+        <template><a href="https://www.metmuseum.org/art/collection/search/327385" target="_blank" rel="noopener">The Met · Premières écritures comptables en Mésopotamie ↗</a>
+          <a href="https://news.yale.edu/2016/04/11/3800-year-journey-classroom-classroom" target="_blank" rel="noopener">Yale · La tablette YBC 7289 et la diagonale du carré ↗</a>
+          <a href="https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf#page=73" target="_blank" rel="noopener">British Museum · Le papyrus Rhind, p. 73 ↗</a>
+          <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/" target="_blank" rel="noopener">Université de St Andrews · La multiplication égyptienne ↗</a></template>
       </div>
     </section>
     <section id="clock" data-name="L’horloge d’al-Jazari" class="parchment" style="--paper:#ffeac5;--accent:#8a4218">
@@ -58,7 +60,7 @@
         <div class="label">02 <span></span> 1206</div>
         <h2>L’éléphant qui <em>donne l’heure</em></h2>
         <p>Un oiseau siffle. Une bille tombe dans la gueule d’un dragon. Sur le dos d’un éléphant, le spectacle reprend toutes les demi-heures.</p>
-        <p>Dans son traité de mécanique, l’ingénieur al-Jazari décrit le secret de cette horloge. L’eau fait descendre un flotteur qui entraîne des poulies et déclenche les mouvements. Un automate peut donc reproduire un geste. Pourrait-il aussi reproduire un raisonnement ?</p>
+        <p>Dans son traité de mécanique, l’ingénieur <button class="topic" aria-haspopup="dialog" data-topic="jazari">al-Jazari</button> révèle le secret de son <button class="topic" aria-haspopup="dialog" data-topic="clock">horloge à éléphant</button>. L’eau qui s’écoule actionne un système de poulies et déclenche les mouvements. Un automate peut donc reproduire un geste. Pourrait-il aussi reproduire un raisonnement ?</p>
         <div class="links">
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
@@ -71,8 +73,8 @@
       <div class="copy">
         <div class="label">03 <span></span> XVIIᵉ siècle</div>
         <h2>Et si penser, c’était <em>calculer ?</em></h2>
-        <p>Tous les oiseaux ont des plumes. Le rossignol est un oiseau. Il a donc des plumes. Depuis Aristote, on sait étudier la forme d’un tel raisonnement, indépendamment du sujet.</p>
-        <p>Leibniz rêve de traduire les idées en symboles et les déductions en calculs. Pour régler un désaccord, deux philosophes n’auraient alors qu’à sortir leur plume. Reste à trouver une machine capable de suivre ces règles.</p>
+        <p>Tous les oiseaux ont des plumes. Le rossignol est un oiseau. Il a donc des plumes. Depuis <button class="topic" aria-haspopup="dialog" data-topic="aristote">Aristote</button>, on sait étudier la forme d’un tel raisonnement, indépendamment du sujet.</p>
+        <p><button class="topic" aria-haspopup="dialog" data-topic="leibniz">Leibniz</button> rêve de traduire les idées en symboles et les déductions en calculs. Pour régler un désaccord, deux philosophes n’auraient alors qu’à sortir leur plume. Reste à trouver une machine capable de suivre ces règles.</p>
         <div class="links">
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
@@ -85,13 +87,14 @@
       <div class="copy">
         <div class="label">04 <span></span> 1834 — 1843</div>
         <h2>La machine à <em>tisser les nombres</em></h2>
-        <p>Changez les cartes perforées d’un métier à tisser et vous changez le motif du tissu. Charles Babbage reprend l’idée pour sa machine analytique. Les cartes lui indiqueraient quelles opérations exécuter.</p>
-        <p>En 1843, Ada Lovelace publie une suite d’instructions pour cette machine encore sur le papier. Elle imagine même qu’un nombre puisse représenter une note de musique. On entrevoit la puissance d’un programme. Mais qui écrit les règles ?</p>
+        <p>Changez les <button class="topic" aria-haspopup="dialog" data-topic="jacquard">cartes perforées d’un métier à tisser</button> et vous changez le motif du tissu. <button class="topic" aria-haspopup="dialog" data-topic="babbage">Charles Babbage</button> reprend l’idée pour sa <button class="topic" aria-haspopup="dialog" data-topic="engine">machine analytique</button>. Les cartes lui indiqueraient quelles opérations exécuter.</p>
+        <p>En 1843, <button class="topic" aria-haspopup="dialog" data-topic="ada">Ada Lovelace</button> publie une suite d’instructions pour cette machine encore sur le papier. Elle imagine même qu’un nombre puisse représenter une note de musique. On entrevoit la puissance d’un programme. Mais qui écrit les règles ?</p>
         <div class="links">
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
         <template><a href="https://www.computerhistory.org/babbage/history" target="_blank" rel="noopener">Computer History Museum · Babbage et Ada Lovelace ↗</a>
-          <a href="https://www.computerhistory.org/babbage/engines/" target="_blank" rel="noopener">Computer History Museum · La machine analytique ↗</a></template>
+          <a href="https://www.computerhistory.org/babbage/engines/" target="_blank" rel="noopener">Computer History Museum · La machine analytique ↗</a>
+          <a href="https://www.computerhistory.org/storageengine/punched-cards-control-jacquard-loom/" target="_blank" rel="noopener">Computer History Museum · Le métier Jacquard (1801) ↗</a></template>
       </div>
     </section>
     <section id="neuron" data-name="Le neurone artificiel" class="night" style="--paper:#133f61;--accent:#ffce74">
@@ -99,12 +102,14 @@
       <div class="copy">
         <div class="label">05 <span></span> 1943</div>
         <h2>Un neurone sur le papier</h2>
-        <p>À quoi ressemblerait un cerveau si on n’en gardait qu’une règle ? Warren McCulloch et Walter Pitts imaginent un neurone simplifié. Il reçoit des signaux et s’active si leur nombre atteint un seuil, en l’absence de signal inhibiteur.</p>
-        <p>Reliez plusieurs de ces neurones et le réseau peut réaliser des opérations logiques. Pour l’instant, les chercheurs en choisissent eux-mêmes les connexions.</p>
+        <p>Combien de signaux faut-il pour qu’un neurone s’active ? En 1943, <button class="topic" aria-haspopup="dialog" data-topic="warren">Warren McCulloch</button> et <button class="topic" aria-haspopup="dialog" data-topic="pitts">Walter Pitts</button> imaginent un <button class="topic" aria-haspopup="dialog" data-topic="threshold">neurone artificiel</button>. Dans leur modèle, il s’active quand on atteint un seuil, sauf si un signal inhibiteur le bloque.</p>
+        <p>En reliant ces neurones, on peut construire des circuits logiques. En 1959, les deux chercheurs passent du papier à une question concrète avec deux collègues. Que transmet <button class="topic" aria-haspopup="dialog" data-topic="frog">l’œil d’une grenouille</button> à son cerveau ?</p>
         <div class="links">
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
-        <template><a href="https://doi.org/10.1007/BF02478259" target="_blank" rel="noopener">McCulloch &amp; Pitts · A Logical Calculus of the Ideas Immanent in Nervous Activity ↗</a></template>
+        <template><a href="https://doi.org/10.1007/BF02478259" target="_blank" rel="noopener">McCulloch &amp; Pitts · A Logical Calculus of the Ideas Immanent in Nervous Activity ↗</a>
+          <a href="https://courses.csail.mit.edu/6.803/pdf/lettvin.pdf" target="_blank" rel="noopener">Lettvin, Maturana, McCulloch &amp; Pitts · What the Frog’s Eye Tells the Frog’s Brain (1959) ↗</a>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5026519/" target="_blank" rel="noopener">Histoire des sciences · Les travaux de Warren McCulloch ↗</a></template>
       </div>
       <div class="demo circuit">
         <small>Plan nº 01 · Neurone à seuil</small>
@@ -124,8 +129,8 @@
       <div class="copy">
         <div class="label">06 <span></span> 1950 — 1956</div>
         <h2>Qui se cache derrière le clavier ?</h2>
-        <p>Vous échangez des messages avec deux inconnus. L’un est un humain, l’autre une machine. Saurez-vous les distinguer ? En 1950, Alan Turing propose ce jeu pour donner une forme concrète à la question de la pensée mécanique.</p>
-        <p>En 1955, John McCarthy et ses collègues inscrivent les mots « intelligence artificielle » dans un projet de recherche. L’été suivant, à Dartmouth, ils se retrouvent pour étudier, entre autres, comment une machine pourrait apprendre.</p>
+        <p>Vous échangez des messages avec deux inconnus. L’un est un humain, l’autre une machine. Saurez-vous les distinguer ? En 1950, <button class="topic" aria-haspopup="dialog" data-topic="turing">Alan Turing</button> propose le <button class="topic" aria-haspopup="dialog" data-topic="game">jeu de l’imitation</button> pour donner une forme concrète à la question de la pensée mécanique.</p>
+        <p>En 1955, <button class="topic" aria-haspopup="dialog" data-topic="mccarthy">John McCarthy</button> et ses collègues inscrivent les mots « <button class="topic" aria-haspopup="dialog" data-topic="ai">intelligence artificielle</button> » dans un projet de recherche. L’été suivant, à Dartmouth, ils se retrouvent pour étudier, entre autres, comment une machine pourrait apprendre.</p>
         <div class="links">
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
@@ -138,13 +143,15 @@
       <div class="copy">
         <div class="label">07 <span></span> 1958</div>
         <h2>La leçon des cartes</h2>
-        <p>Sur une carte, une marque. À gauche ou à droite ? En 1958, après cinquante essais, un ordinateur distingue les deux cas grâce au perceptron de Frank Rosenblatt.</p>
-        <p>Chaque entrée a un poids qui détermine son influence sur la décision. Quand la réponse est fausse, le perceptron ajuste ces poids à partir de la correction. C’est une forme d’<strong>apprentissage automatique</strong> : la règle se construit à partir d’exemples.</p>
+        <p>Sur une carte, une marque. À gauche ou à droite ? En 1958, après cinquante essais, un ordinateur distingue les deux cas grâce au <button class="topic" aria-haspopup="dialog" data-topic="perceptron">perceptron</button> de <button class="topic" aria-haspopup="dialog" data-topic="rosenblatt">Frank Rosenblatt</button>.</p>
+        <p>Une entrée a un poids qui détermine son influence sur la décision. Quand la réponse est fausse, le perceptron ajuste ses poids. C’est le principe de l’<button class="topic" aria-haspopup="dialog" data-topic="training">apprentissage automatique</button>. Vous pouvez essayer ici, ou découvrir la machine physique, le <button class="topic" aria-haspopup="dialog" data-topic="mark">Mark I</button>.</p>
         <div class="links">
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
         <template><a href="https://news.cornell.edu/stories/2019/09/professors-perceptron-paved-way-ai-60-years-too-soon" target="_blank" rel="noopener">Cornell · La démonstration de Rosenblatt en 1958 ↗</a>
-          <a href="https://doi.org/10.1037/h0042519" target="_blank" rel="noopener">Rosenblatt · The Perceptron ↗</a></template>
+          <a href="https://doi.org/10.1037/h0042519" target="_blank" rel="noopener">Rosenblatt · The Perceptron ↗</a>
+          <a href="https://www.si.edu/object/electronic-neural-network-mark-i-perceptron%3Anmah_334414" target="_blank" rel="noopener">Smithsonian · Le Mark I Perceptron ↗</a>
+          <a href="https://archived-futures.rmcentush.com/files/perceptron/" target="_blank" rel="noopener">Manuel du Mark I · Architecture du capteur (1960) ↗</a></template>
       </div>
       <div class="demo machine">
         <small>Simulateur · Perceptron à deux entrées</small>
@@ -160,22 +167,52 @@
       <div class="copy">
         <div class="label">08 <span></span> 1973 — 1987</div>
         <h2>Sur la piste de l’erreur</h2>
-        <p>Les promesses dépassent les résultats. Dans les années 1970 puis à la fin des années 1980, des financements se tarissent. On parlera des « hivers de l’IA ». Les recherches continuent pourtant.</p>
-        <p>En 1986, Rumelhart, Hinton et Williams popularisent la <strong>rétropropagation</strong>. En partant de l’erreur finale, on calcule, couche après couche, comment chaque poids influe sur elle. On peut alors ajuster les poids jusqu’au cœur du réseau.</p>
+        <p>Des années 1970 à la fin des années 1980, l’IA traverse deux crises de financement. La recherche continue. En 1982, <button class="topic" aria-haspopup="dialog" data-topic="hopfield">John Hopfield</button> montre comment un réseau peut retrouver un motif à partir d’un souvenir incomplet.</p>
+        <p>En 1986, <button class="topic" aria-haspopup="dialog" data-topic="rumelhart">David Rumelhart</button>, <button class="topic" aria-haspopup="dialog" data-topic="hinton">Geoffrey Hinton</button> et <button class="topic" aria-haspopup="dialog" data-topic="williams">Ronald Williams</button> popularisent la <button class="topic" aria-haspopup="dialog" data-topic="backprop">rétropropagation</button>. En remontant depuis l’erreur finale, on calcule comment chaque poids influe sur elle. On peut alors ajuster les connexions jusqu’au cœur du réseau.</p>
         <div class="links">
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
         <template><a href="https://www.ibm.com/think/topics/history-of-artificial-intelligence" target="_blank" rel="noopener">IBM · Les deux hivers de l’IA ↗</a>
-          <a href="https://www.nature.com/articles/323533a0" target="_blank" rel="noopener">Rumelhart, Hinton &amp; Williams · Learning Representations by Back-propagating Errors ↗</a></template>
+          <a href="https://www.nature.com/articles/323533a0" target="_blank" rel="noopener">Rumelhart, Hinton &amp; Williams · Learning Representations by Back-propagating Errors ↗</a>
+          <a href="https://www.nobelprize.org/uploads/2024/11/advanced-physicsprize2024-3.pdf" target="_blank" rel="noopener">Académie royale des sciences de Suède · Réseaux de Hopfield et machines de Boltzmann ↗</a>
+          <a href="https://awards.acm.org/binaries/content/assets/press-releases/2019/march/turing-award-2018.pdf" target="_blank" rel="noopener">ACM · Les contributions de Bengio, Hinton et LeCun, prix Turing 2018 ↗</a>
+          <a href="https://www.khoury.northeastern.edu/a-tribute-to-ron-williams-khoury-professor-and-machine-learning-pioneer/" target="_blank" rel="noopener">Northeastern University · Parcours de Ronald Williams ↗</a></template>
+      </div>
+    </section>
+    <section id="digits" data-name="Yann LeCun et les chiffres" class="night digital" style="--paper:#0d232c;--accent:#f9c97e">
+      <div class="plate"></div>
+      <div class="copy">
+        <div class="label">09 <span></span> 1989 — 1998</div>
+        <h2>Le secret des enveloppes</h2>
+        <p>Un 7 penché, un autre presque droit. Pour lire un code postal écrit à la main, comment repérer le même chiffre à des endroits différents ?</p>
+        <p>En 1989, <button class="topic" aria-haspopup="dialog" data-topic="lecun">Yann LeCun</button> et son équipe entraînent un réseau à lire ces chiffres. Un même <button class="topic" aria-haspopup="dialog" data-topic="filter">filtre</button> examine chaque région de l’image. Ce principe des <button class="topic" aria-haspopup="dialog" data-topic="cnn">réseaux convolutifs</button> est au cœur de <button class="topic" aria-haspopup="dialog" data-topic="lenet">LeNet-5</button>, décrit en 1998. On passe des chiffres sur une enveloppe aux montants inscrits sur les chèques.</p>
+        <div class="links">
+          <button class="sources" aria-haspopup="dialog">Sources</button>
+        </div>
+        <template><a href="https://ieeexplore.ieee.org/abstract/document/6795724" target="_blank" rel="noopener">LeCun et al. · Backpropagation Applied to Handwritten Zip Code Recognition (1989) ↗</a>
+          <a href="https://cs.nyu.edu/~yann/2006f-G22-2565-001/diglib/lecun-98.pdf" target="_blank" rel="noopener">LeCun, Bottou, Bengio &amp; Haffner · Gradient-Based Learning Applied to Document Recognition (1998) ↗</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/7370364/" target="_blank" rel="noopener">Fukushima · Le néocognitron (1980) ↗</a>
+          <a href="https://cs.nyu.edu/~yann/talks/lecun-20070924-icdar.pdf#page=82" target="_blank" rel="noopener">Yann LeCun · Les applications à la lecture des chèques ↗</a></template>
+      </div>
+      <div class="demo scanner">
+        <small>Laboratoire · Filtre 3 × 3</small>
+        <div class="scanplate">
+          <div class="scanimage" role="img" aria-label="Un chiffre 7 sur une grille de pixels"><div class="lens"></div></div>
+          <div><div class="kernel" aria-hidden="true"></div><span>Motif horizontal</span></div>
+        </div>
+        <label for="scan">Déplacer le filtre</label>
+        <input type="range" min="0" max="48" value="2" id="scan">
+        <output></output>
+        <p>Chaque pixel éclairé sur la ligne centrale vaut un point. Essayez de trouver la barre du 7.</p>
       </div>
     </section>
     <section id="words" data-name="Le modèle de langue" class="night digital" style="--paper:#152544;--accent:#93ccff">
       <div class="plate"></div>
       <div class="copy">
-        <div class="label">09 <span></span> 2003</div>
+        <div class="label">10 <span></span> 2003</div>
         <h2>Le mot qui vient après</h2>
-        <p>« Le chat boit du… » Vous avez déjà une suite en tête. Un <strong>modèle de langue</strong> attribue des probabilités aux suites possibles d’un texte.</p>
-        <p>En 2003, Yoshua Bengio et ses collègues entraînent un réseau à prédire le mot suivant à partir de quelques mots précédents. Il apprend à représenter les mots par des listes de nombres. Deux mots employés dans des contextes voisins peuvent ainsi se ressembler pour la machine.</p>
+        <p>« Le chat boit du… » Vous avez déjà une suite en tête. Un <button class="topic" aria-haspopup="dialog" data-topic="language">modèle de langue</button> attribue des probabilités aux suites possibles d’un texte.</p>
+        <p>En 2003, <button class="topic" aria-haspopup="dialog" data-topic="bengio">Yoshua Bengio</button> et ses collègues entraînent un réseau à prédire le mot suivant à partir de quelques mots précédents. Il apprend à représenter les mots par des listes de nombres. Deux mots employés dans des contextes voisins peuvent ainsi se ressembler pour la machine.</p>
         <div class="links">
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
@@ -194,27 +231,28 @@
     <section id="cat" data-name="Le déclic d’AlexNet" class="night digital" style="--paper:#02041b;--accent:#6be5fa">
       <div class="plate"><img loading="lazy" decoding="async" src="assets/art/cat.webp" alt=""></div>
       <div class="copy">
-        <div class="label">10 <span></span> 2012</div>
+        <div class="label">11 <span></span> 2012</div>
         <h2>Reconnaître un chat</h2>
-        <p>Des millions de pixels et une question toute simple. Que voit-on sur cette photo ? Dans un réseau profond, les premières couches détectent des motifs comme des contours. Les suivantes les combinent en formes de plus en plus complexes.</p>
-        <p>En 2012, le réseau <strong>AlexNet</strong>, entraîné sur plus d’un million d’images à l’aide de deux processeurs graphiques, remporte le concours ImageNet. L’apprentissage profond vient de faire ses preuves à grande échelle. Qu’en est-il du langage ?</p>
+        <p>Des millions de pixels et une question toute simple. Que voit-on sur cette photo ? Dans un <button class="topic" aria-haspopup="dialog" data-topic="deep">réseau profond</button>, les premières couches détectent des motifs comme des contours. Les suivantes les combinent en formes de plus en plus complexes.</p>
+        <p>En 2012, le réseau <button class="topic" aria-haspopup="dialog" data-topic="alex">AlexNet</button>, entraîné sur plus d’un million d’images à l’aide de deux <button class="topic" aria-haspopup="dialog" data-topic="gpu">processeurs graphiques</button>, remporte le concours <button class="topic" aria-haspopup="dialog" data-topic="imagenet">ImageNet</button>. L’apprentissage profond vient de faire ses preuves à grande échelle. Qu’en est-il du langage ?</p>
         <div class="links">
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
-        <template><a href="https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html" target="_blank" rel="noopener">Krizhevsky, Sutskever &amp; Hinton · ImageNet Classification with Deep Convolutional Neural Networks ↗</a></template>
+        <template><a href="https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html" target="_blank" rel="noopener">Krizhevsky, Sutskever &amp; Hinton · ImageNet Classification with Deep Convolutional Neural Networks ↗</a>
+          <a href="https://www.image-net.org/challenges/LSVRC/2012/" target="_blank" rel="noopener">ImageNet · Le concours de 2012 ↗</a></template>
       </div>
     </section>
     <section id="attention" data-name="Le Transformer" class="night digital" style="--paper:#0c112d;--accent:#baafff">
       <div class="plate"></div>
       <div class="copy">
-        <div class="label">11 <span></span> 2017</div>
+        <div class="label">12 <span></span> 2017</div>
         <h2>Un mot, plusieurs sens</h2>
         <p>« Avocat » désigne-t-il un fruit ou une personne ? Un seul mot, parfois éloigné, suffit à faire pencher la balance.</p>
-        <p>En 2017, l’équipe d’<i>Attention Is All You Need</i> propose le <strong>Transformer</strong>. Son mécanisme d’auto-attention permet à chaque fragment du texte de combiner les informations d’autres fragments, en leur donnant plus ou moins de poids selon le contexte.</p>
+        <p>En 2017, huit chercheurs présentent le <button class="topic" aria-haspopup="dialog" data-topic="transformer">Transformer</button> dans <i>Attention Is All You Need</i>. Son mécanisme d’<button class="topic" aria-haspopup="dialog" data-topic="attention">auto-attention</button> permet à chaque fragment du texte de combiner les informations d’autres fragments, en leur donnant plus ou moins de poids selon le contexte.</p>
         <div class="links">
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
-        <template><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al. · Attention Is All You Need ↗</a></template>
+        <template><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser &amp; Polosukhin · Attention Is All You Need ↗</a></template>
       </div>
       <div class="demo context">
         <small>Schéma simplifié · Changez le contexte</small>
@@ -231,16 +269,17 @@
     <section id="llm" data-name="Les grands modèles de langage" class="night digital" style="--paper:#101025;--accent:#9ae3ff">
       <div class="plate"></div>
       <div class="copy">
-        <div class="label">12 <span></span> 2018 — 2022</div>
+        <div class="label">13 <span></span> 2018 — 2022</div>
         <h2>Une réponse, fragment par fragment</h2>
-        <p>En 2018, OpenAI utilise un Transformer pour prédire la suite d’un texte. Le modèle GPT apprend à estimer la probabilité du prochain <strong>token</strong>, par exemple un mot ou une partie de mot. Chaque fragment choisi rejoint le texte qui sert à prédire le suivant.</p>
-        <p>En 2020, GPT-3 montre qu’un grand modèle de langage, ou <strong>LLM</strong>, peut suivre des exemples fournis dans la consigne. En 2022, ChatGPT met le dialogue à la portée du public. Mais une suite plausible peut être fausse.</p>
+        <p>En 2018, OpenAI utilise un <button class="topic" aria-haspopup="dialog" data-topic="transformer">Transformer</button> pour prédire la suite d’un texte. Le modèle <button class="topic" aria-haspopup="dialog" data-topic="gpt">GPT</button> apprend à estimer la probabilité du prochain <button class="topic" aria-haspopup="dialog" data-topic="token">token</button>, par exemple un mot ou une partie de mot. Chaque fragment choisi rejoint le texte qui sert à prédire le suivant.</p>
+        <p>En 2020, <button class="topic" aria-haspopup="dialog" data-topic="gpt3">GPT-3</button> montre qu’un grand modèle de langage, ou <button class="topic" aria-haspopup="dialog" data-topic="llm">LLM</button>, peut suivre des exemples fournis dans la consigne. En 2022, <button class="topic" aria-haspopup="dialog" data-topic="chat">ChatGPT</button> met le dialogue à la portée du public. Mais une suite plausible peut être fausse.</p>
         <div class="links">
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
-        <template><a href="https://openai.com/index/language-unsupervised/" target="_blank" rel="noopener">Radford et al. · Le préentraînement génératif de 2018 ↗</a>
+        <template><a href="https://openai.com/index/language-unsupervised/" target="_blank" rel="noopener">Radford, Narasimhan, Salimans &amp; Sutskever · Le préentraînement génératif de 2018 ↗</a>
           <a href="https://openai.com/index/language-models-are-few-shot-learners/" target="_blank" rel="noopener">Brown et al. · Language Models Are Few-Shot Learners ↗</a>
-          <a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener">OpenAI · Le lancement de ChatGPT ↗</a></template>
+          <a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener">OpenAI · Le lancement de ChatGPT ↗</a>
+          <a href="https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens" target="_blank" rel="noopener">OpenAI · Le découpage en tokens ↗</a></template>
       </div>
       <div class="demo predict">
         <small>Génération simulée · Découpage illustratif</small>
@@ -250,18 +289,18 @@
       </div>
     </section>
     <section id="final" data-name="Les agents IA" class="night digital" style="--paper:#07091e;--accent:#ff9973">
-      <div class="plate"><img loading="lazy" decoding="async" src="assets/art/final.webp" alt=""></div>
+      <div class="plate"><img loading="lazy" decoding="async" src="assets/art/horizon.webp" alt=""></div>
       <div class="copy">
-        <div class="label">13 <span></span> Depuis 2022</div>
+        <div class="label">14 <span></span> Depuis 2022</div>
         <h2>De la parole à l’action</h2>
         <p>Quel temps fait-il à Dakar en ce moment ? Un modèle sans données récentes peut inventer une réponse très convaincante. Donnons-lui accès à un service météo.</p>
-        <p>Dans un <strong>agent IA</strong>, le modèle peut choisir un outil. Le programme l’appelle, puis renvoie le résultat au modèle, qui peut répondre ou agir à nouveau. Dans la forge d’Héphaïstos, la parole et le geste allaient déjà de pair.</p>
+        <p>Dans un <button class="topic" aria-haspopup="dialog" data-topic="agent">agent IA</button>, le modèle peut choisir un outil. Le programme l’appelle, puis renvoie le résultat au modèle, qui peut répondre ou agir à nouveau. C’est la boucle qu’illustre <button class="topic" aria-haspopup="dialog" data-topic="react">ReAct</button>. Des comptes d’Uruk au relevé météo, une question demeure. Sur quelle trace peut-on s’appuyer ?</p>
         <div class="links">
           <button class="action compare">Comparer les deux parcours</button>
           <button class="sources" aria-haspopup="dialog">Sources</button>
           <a href="#debut">Retour au début ↑</a>
         </div>
-        <template><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">Yao et al. · ReAct, relier raisonnement et action ↗</a>
+        <template><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">Yao, Zhao, Yu, Du, Shafran, Narasimhan &amp; Cao · ReAct, relier raisonnement et action ↗</a>
           <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic · Construire des agents et utiliser des outils ↗</a></template>
       </div>
     </section>
@@ -269,7 +308,7 @@
   <nav class="stepper" aria-label="Feuilleter le livre" hidden>
     <a href="#debut" aria-label="Étape précédente">↑</a>
     <span></span>
-    <a href="#forge" aria-label="Étape suivante">↓</a>
+    <a href="#scribe" aria-label="Étape suivante">↓</a>
   </nav>
   <dialog id="contents" aria-labelledby="book-title">
     <form method="dialog"><button aria-label="Fermer">×</button></form>
@@ -284,40 +323,9 @@
     <p>Ce récit suit quelques jalons de l’histoire de l’IA. Les illustrations sont des évocations artistiques et les expériences, des simulations pédagogiques.</p>
     <div id="references"></div>
   </dialog>
-  <dialog id="temple" aria-labelledby="temple-title">
-    <form method="dialog"><button aria-label="Fermer">×</button></form>
-    <div class="label">Alexandrie <span></span> Iᵉʳ siècle</div>
-    <h2 id="temple-title">Les portes d’Héron</h2>
-    <p>Un feu s’allume et les portes du temple s’ouvrent seules. L’ingénieur Héron d’Alexandrie décrit ce tour dans ses <i>Pneumatiques</i>.</p>
-    <svg viewBox="0 0 530 308" role="img" aria-label="Coupe simplifiée du temple. Un autel est relié à un réservoir d’eau. L’eau passe par un siphon vers un seau suspendu au mécanisme des portes." stroke="#592f20" stroke-width="2.3" fill="none" stroke-linejoin="round">
-      <defs>
-        <clipPath id="tank"><circle cx="92" cy="224" r="51"/></clipPath>
-        <g id="column"><path fill="#f3d09f" d="M0 64h21v95H0zM-5 57h31v7H-5zM-5 153h31v8H-5z"/><path d="M7 68v81m7-81v81" opacity=".6"/></g>
-        <g id="panel" fill="#ad6136"><path d="M0 0h46v89H0z"/><path fill="#e1a868" d="M7 7h32v31H7zM7 51h32v31H7z"/></g>
-      </defs>
-      <path d="M14 161H512M14 166H512"/>
-      <path fill="#e7bc87" d="M40 107H144L134 116H50ZM56 116H128V153H56ZM49 153H135V161H49Z"/>
-      <path class="flame" stroke="#ae3719" fill="#de5627" d="M65 107Q42 86 65 58Q65 78 79 80Q68 51 98 21Q92 44 112 57T117 107Z"/>
-      <path d="M92 124V185" stroke-width="6"/>
-      <circle cx="92" cy="224" r="51" fill="#f9e2b9"/>
-      <g clip-path="url(#tank)"><path class="water tank" d="M30 224H150V281H30Z"/></g>
-      <path stroke-width="7" d="M107 265V211Q107 192 127 192H201Q214 192 214 211V275"/>
-      <path class="siphon" stroke="#43abbd" stroke-width="3" d="M107 265V211Q107 192 127 192H201Q214 192 214 211V275"/>
-      <path d="M245 243V190H337V128" stroke-dasharray="4 2"/>
-      <g class="bucket">
-        <path d="M175 223L183 274H245L253 223Z" fill="#f2d2a4" fill-opacity=".72"/>
-        <path class="water fill" d="M179 236H249L243 272H185Z"/>
-        <path d="M175 223H253"/>
-      </g>
-      <path fill="#ebc28b" d="M245 57L370 6L495 57ZM270 51L370 12L470 51ZM245 57H495V65H245Z"/>
-      <circle cx="370" cy="33" r="9" stroke="none" fill="#bf4521"/>
-      <use href="#column" x="257"/><use href="#column" x="291"/><use href="#column" x="428"/><use href="#column" x="462"/>
-      <path fill="#36201a" d="M324 72H416V161H324Z"/>
-      <g class="door left"><use href="#panel" x="324" y="72"/></g><g class="door right"><use href="#panel" x="370" y="72"/></g>
-      <g fill="#592f20" stroke="none" text-anchor="middle" font-size="16"><text x="92" y="300">Réservoir</text><text x="214" y="300">Seau</text><text x="378" y="196">Chaîne</text></g>
-    </svg>
-    <button class="action">Allumer le feu</button>
-    <output>Le feu est éteint. Le seau est léger et les portes sont fermées.</output>
+  <dialog id="atlas" aria-labelledby="entry-title">
+    <form method="dialog"><button aria-label="Fermer la fiche" autofocus>×</button></form>
+    <div id="entry"></div>
   </dialog>
   <dialog id="weather" aria-labelledby="weather-title">
     <form method="dialog"><button aria-label="Fermer">×</button></form>
