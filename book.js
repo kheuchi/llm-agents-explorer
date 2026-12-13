@@ -66,7 +66,10 @@ function emblem(index) {
   return '<rect x="-13" y="-10" width="26" height="20" rx="4"/><path d="M-6 0H6M2 -4L6 0L2 4"/>';
 }
 function trace(scene, position) {
-  const index = position > 1 ? position - 1 : position;
+  // The line changes material with the subject, independent of chapter numbering.
+  const era = {debut:0, names:1, scribe:2, engine:4, neuron:5, cards:7,
+    digits:9, attention:12, llm:13, final:14};
+  const index = era[scene.section.id] ?? position;
   const {section, path, thread, height} = scene;
   const w = section.clientWidth;
   const mobile = narrow.matches;
@@ -176,7 +179,7 @@ function setCurrent(index) {
   title.style.color = current.section.classList.contains('night') ? '#fff' : '';
   title.style.setProperty('--header', current.paper);
   stepper.hidden = index === 0;
-  $('span', stepper).textContent = index === 1 ? 'Prologue' : pad(index-1) + ' / ' + (last-1);
+  $('span', stepper).textContent = index === 1 ? 'Prologue' : pad(index-1) + ' / ' + pad(last-1);
   const [prev, next] = all('a', stepper);
   prev.href = scenes[Math.max(0, index - 1)].link.hash;
   next.href = scenes[Math.min(last, index + 1)].link.hash;
@@ -249,11 +252,11 @@ document.addEventListener('click', event => {
 });
 for (const button of all('.sources')) {
   button.onclick = () => {
-    const selected = button.closest('section');
+    const selected = button.closest('section, .story');
     const refs = $('#references');
     refs.replaceChildren();
-    for (const section of chapters.slice(1)) {
-      if (selected && section !== selected) continue;
+    for (const section of all('main [data-name]')) {
+      if (selected && section !== selected && section.dataset.parent !== selected.id) continue;
       const heading = document.createElement('h3');
       heading.textContent = section.dataset.name;
       refs.append(heading, $('template', section).content.cloneNode(true));
@@ -262,6 +265,45 @@ for (const button of all('.sources')) {
     notes.scrollTop = 0;
   };
 }
+
+// A side story keeps its original URL and returns the reader to the right chapter.
+for (const button of all('.more')) {
+  const story = document.getElementById(button.getAttribute('aria-controls'));
+  button.onclick = () => {
+    story.showModal();
+    story.scrollTop = 0;
+  };
+  story.addEventListener('close', () => {
+    if (location.hash === '#' + story.id) history.replaceState(null, '', '#' + story.dataset.parent);
+  });
+}
+function openLinkedStory() {
+  const linked = document.getElementById(location.hash.slice(1));
+  if (!linked?.matches('dialog.story') || linked.open) return;
+  document.getElementById(linked.dataset.parent).scrollIntoView();
+  linked.showModal();
+  linked.scrollTop = 0;
+}
+window.addEventListener('hashchange', openLinkedStory);
+window.addEventListener('load', openLinkedStory);
+
+// Only contact YouTube after a reader asks to watch the demonstration.
+const film = $('#film');
+$('.film-link').onclick = () => {
+  const player = document.createElement('iframe');
+  player.title = 'Yann LeCun’s restored LeNet-1 handwriting demo';
+  player.src = 'https://www.youtube-nocookie.com/embed/H0oEr40YhrQ';
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  player.allow = 'encrypted-media; picture-in-picture; fullscreen';
+  $('.player', film).replaceChildren(player);
+  if (audio) audio.suspend();
+  film.showModal();
+  film.scrollTop = 0;
+};
+film.addEventListener('close', () => {
+  $('.player', film).replaceChildren();
+  if (audio) audio.resume();
+});
 
 // Small experiments. All values and examples are local.
 const inputs = all('.switches button');
@@ -370,13 +412,15 @@ const sound = $('#sound');
 if (!window.AudioContext) sound.hidden = true;
 function soundScene() {
   const t = audio.currentTime;
-  const chord = active < 6 ? [146.83,220,293.66,329.63,440] :
-    active < 10 ? [130.81,196,261.63,311.13,392] : [164.81,246.94,329.63,369.99,493.88];
+  const digital = scenes[active].section.classList.contains('digital');
+  const mechanical = !digital && !['neuron','cards'].includes(scenes[active].section.id);
+  const chord = mechanical ? [146.83,220,293.66,329.63,440] :
+    !digital ? [130.81,196,261.63,311.13,392] : [164.81,246.94,329.63,369.99,493.88];
   const note = chord[2 + Math.floor(Math.random() * 3)];
   [chord[0],chord[1],note,note*2.002].forEach((f,i) => {
     const osc = audio.createOscillator();
     const env = audio.createGain();
-    osc.type = active >= 6 && i === 2 ? 'triangle' : 'sine';
+    osc.type = !mechanical && i === 2 ? 'triangle' : 'sine';
     osc.frequency.value = f;
     const start = t + i * .28;
     env.gain.setValueAtTime(0,start);

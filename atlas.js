@@ -105,8 +105,8 @@
   const atlas = document.getElementById('atlas');
   const entry = document.getElementById('entry');
   const references = {};
-  document.querySelectorAll('main section template').forEach(template => {
-    const id = template.closest('section').id;
+  document.querySelectorAll('main template').forEach(template => {
+    const id = template.closest('[data-name]').id;
     template.content.querySelectorAll('a').forEach((a, i) => references[id + i] = a);
   });
 

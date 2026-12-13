@@ -1,5 +1,11 @@
 # Illustrations for Book I
 
+## Prologue and video
+
+[Webb’s First Deep Field](https://esawebb.org/images/webb-first-deep-field/) · NASA, ESA, CSA, and STScI · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The site uses the [1920 × 1200 wallpaper](https://cdn.esawebb.org/archives/images/wallpaper4/webb-first-deep-field.jpg) as a [local background](assets/archive/webb-first-deep-field.jpg). CSS crops the image to the screen and darkens the area behind the text.
+
+[Yann LeCun’s restored convolutional network demo](https://www.youtube.com/watch?v=H0oEr40YhrQ) shows LeNet-1 recognizing handwritten digits. The video stays on YouTube. The page loads the embedded player only when the reader opens it.
+
 ## Documents and photographs
 
 The Wikimedia Commons images below were resized to 640 pixels in height and encoded as WebP files. Each derivative retains the license listed here. The credit links point to the original file records.

@@ -6,9 +6,10 @@
   <title>How LLMs work — LLM &amp; Agents</title>
   <meta name="description" content="Follow a question through a language model. Explore tokens, attention and the loop that turns predictions into a reply.">
   <link rel="icon" href="assets/sun.svg">
-  <link rel="stylesheet" href="book.css?v=3">
-  <link rel="stylesheet" href="llms.css">
+  <link rel="stylesheet" href="book.css?v=4">
+  <link rel="stylesheet" href="llms.css?v=2">
   <script defer src="llms.js"></script>
+  <script defer src="training.js"></script>
 </head>
 <body>
   <header>
@@ -17,7 +18,7 @@
       <a href="index.html">History</a>
       <a href="llms.html" aria-current="page">How LLMs work</a>
     </nav>
-    <a class="primer-link" href="#primer">Where does ML fit? ↓</a>
+    <a class="primer-link" href="#training">Train a model ↓</a>
   </header>
   <main>
     <div class="label">Book II <span></span> Language models</div>
@@ -69,8 +70,8 @@
         <div class="controls"><button id="back">← Back</button><button id="forward">Next step →</button></div>
       </div>
     </article>
-    <p class="note">Guided simulation. Token splits and probabilities are illustrative. No live model or search engine is connected.</p>
-    <noscript><style>.route,.question,#inspect,.note{display:none}</style>Enable JavaScript to step through the simulation. The background reading below is available without scripts.</noscript>
+    <p class="note">Guided simulation. Token splits and probabilities are illustrative. No live language model or search engine is connected. <a href="#primer">Where does ML fit? ↓</a></p>
+    <noscript><style>.route,.question,#inspect,.note,#training,.primer-link{display:none}</style>Enable JavaScript to try the walkthrough and training experiment. The background reading below is available without scripts.</noscript>
     <aside id="primer">
       <h2>Where does machine learning fit?</h2>
       <p>Artificial intelligence is the broad field. <strong>Machine learning (ML)</strong> is a way to build AI systems by letting them learn patterns from examples. Deep learning uses neural networks with many layers. Modern large language models (LLMs) are one application of deep learning.</p>
@@ -87,6 +88,73 @@
         <a href="https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens">OpenAI · Understanding and counting tokens ↗</a>
       </details>
     </aside>
+    <article id="training" aria-labelledby="training-title">
+      <div class="label">Experiment <span></span> Machine learning</div>
+      <h2 id="training-title">Train <em>a tiny model</em></h2>
+      <p class="intro">Imagine six boats arriving at Uruk. Each time, the scribe writes “The boat carries…” and adds either <strong>barley</strong> or <strong>wool</strong>. Can a model learn which word usually comes next?</p>
+      <div class="workbench">
+        <div class="dataset">
+          <h3>1. Choose the examples</h3>
+          <p>Each tile is one sentence ending. Select a tile to change its last word.</p>
+          <svg width="0" height="0" class="icons" aria-hidden="true">
+            <defs>
+              <symbol id="barley-icon" viewBox="0 0 64 64">
+                <path d="M12 58L48 16M24 44Q14 39 18 27Q29 34 24 44ZM33 34Q22 28 27 17Q37 24 33 34ZM42 23Q32 17 36 7Q46 12 42 23ZM24 44Q33 40 42 47Q30 54 24 44ZM33 34Q43 30 51 36Q40 44 33 34ZM42 23Q52 19 60 25Q49 33 42 23ZM46 19Q46 9 57 5Q56 16 46 19Z"/>
+              </symbol>
+              <symbol id="wool-icon" viewBox="0 0 64 64">
+                <circle cx="31" cy="29" r="22"/>
+                <path d="M11 20Q32 17 50 40M10 25Q32 22 47 44M10 31Q25 27 42 48M13 40Q18 32 24 32M16 45Q20 37 31 34M21 48Q26 40 36 38M27 21Q34 13 43 11M32 24Q41 16 47 16M38 27Q44 22 51 21M28 51Q24 61 39 56T60 57"/>
+              </symbol>
+            </defs>
+          </svg>
+          <div class="cargo" role="group" aria-label="Six training examples"></div>
+          <div id="mix"></div>
+        </div>
+        <div class="fit">
+          <h3>2. Train the model</h3>
+          <p>The model starts out favoring wool. Each step compares its predictions with all six examples and adjusts one number.</p>
+          <div class="forecast"><strong id="grain-score"></strong><strong id="wool-score"></strong></div>
+          <div class="distribution" aria-hidden="true"><i></i></div>
+          <div class="train-actions">
+            <button id="one">Train one step</button>
+            <button id="ten">10 steps</button>
+            <button id="restart">Reset</button>
+          </div>
+          <div class="loss">
+            <div><small id="steps"></small><strong id="loss"></strong></div>
+            <svg viewBox="0 0 220 65" role="img" aria-label="Training loss">
+              <path class="baseline" d="M6 4V60H214"/>
+              <polyline/><circle r="4"/>
+            </svg>
+          </div>
+          <p class="caption">Lower loss means a closer fit to these examples. The graph restarts when the examples change.</p>
+        </div>
+        <div class="inference">
+          <div>
+            <h3>3. Ask for the next word</h3>
+            <p>Use the most likely ending. This is inference. The model stays fixed.</p>
+          </div>
+          <div class="completion">The boat carries <span>…</span></div>
+          <button id="predict-word">Predict →</button>
+        </div>
+      </div>
+      <p class="feedback" role="status" aria-atomic="true"></p>
+      <details>
+        <summary>What did the model actually learn?</summary>
+        <p>It learned the frequency of one ending for one fixed prompt. It knows nothing about boats. Change several examples to wool, then predict again <em>before</em> training. Only training changes what the model has learned.</p>
+        <p>An LLM learns from many different contexts and has many possible next tokens. It uses the same basic feedback loop of predicting, measuring error and adjusting parameters.</p>
+      </details>
+      <details>
+        <summary>Follow the numbers through one step</summary>
+        <p>This is a one-parameter logistic model. The number it can change is called a bias, <i>b</i>. The sigmoid function converts it into the probability <i>p</i> of barley. Let <i>y</i> be the fraction of barley examples.</p>
+        <div class="math"></div>
+        <p>We use average log loss, which penalizes confident mistakes. Its slope with respect to the bias is <i>p − y</i>. A training step moves against that slope with a learning rate of 1.5. This is gradient descent. The displayed values are rounded.</p>
+        <p class="reading"><a href="https://developers.google.com/machine-learning/crash-course/logistic-regression/sigmoid-function">Sigmoid ↗</a>
+        <a href="https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization">Log loss ↗</a>
+        <a href="https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent">Gradient descent ↗</a></p>
+      </details>
+      <a class="return-link" href="#country">Back to the LLM walkthrough ↑</a>
+    </article>
   </main>
 </body>
 </html>

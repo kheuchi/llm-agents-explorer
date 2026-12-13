@@ -79,13 +79,10 @@ h1 em{letter-spacing:-.035em;font-size:1.065em}
 .plate:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 8%,var(--paper) 40%,var(--paper) 44%,transparent 55%);opacity:.85}
 .plate[data-scene=debut]:after,.opening .plate:after{display:none}
 .plate[data-scene=debut] img,.opening img{width:104%;height:97%;mask-image:linear-gradient(transparent,#000 6%)}
-.plate[data-scene=clock] img{height:88%;mask-image:linear-gradient(transparent,#000 3%)}
-.plate[data-scene=clock]:after{display:none}
-.plate[data-scene=engine]:after,.plate[data-scene=logic]:after{background:linear-gradient(90deg,var(--paper) 0%,var(--paper) 44%,transparent 57%);mask-image:linear-gradient(0deg,transparent 0%,black 21%,black 50%,transparent 95%)}
+.plate[data-scene=engine]:after{background:linear-gradient(90deg,var(--paper) 0%,var(--paper) 44%,transparent 57%);mask-image:linear-gradient(0deg,transparent 0%,black 21%,black 50%,transparent 95%)}
 .plate[data-scene=neuron],#neuron .plate{background-color:var(--paper);background-image:linear-gradient(#c0e8ff10 1px,transparent 1px),linear-gradient(90deg,#c0e8ff10 1px,transparent 1px);background-size:27px 27px}
 .plate[data-scene=cards]{background:radial-gradient(at 75% 50%,#435d57,transparent 57%),var(--paper)}
 .plate[data-scene=attention],.plate[data-scene=llm]{background:radial-gradient(ellipse at 75% 50%,#422d778c,transparent 53%),var(--paper)}
-.plate[data-scene=words]{background:linear-gradient(150deg,#151b35,transparent 58%,#224a70),var(--paper)}
 .thread{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1;fill:none;stroke:var(--accent);stroke-linecap:round}
 .thread .mark{stroke:none;fill:var(--accent)}
 .night .thread .mark{filter:drop-shadow(0 0 6px var(--accent))}
@@ -211,7 +208,7 @@ dialog .sources{margin-top:24px}
   .plate{position:relative;margin:28px -7vw -5px calc(-1 * var(--indent));height:min(84vw,620px);mask-image:linear-gradient(transparent,#000 14%,#000 85%,transparent);order:3}
   .plate:empty{position:absolute;height:auto;mask-image:none;margin:0}
   .plate:after{display:none}
-  .plate img,.plate[data-scene=clock] img{height:100%;width:168%;object-fit:cover;object-position:90% center;mask-image:none}
+  .plate img{height:100%;width:168%;object-fit:cover;object-position:90% center;mask-image:none}
   section:not(.opening){display:flex;flex-direction:column;align-items:stretch}
   .opening .plate{position:absolute;inset:auto 0 0;margin:0;mask-image:none;height:min(97vw,52svh)}
   .opening .plate img{width:100%;height:100%;object-fit:cover;object-position:right bottom;mask-image:linear-gradient(transparent,black 14%)}
@@ -251,7 +248,7 @@ header .tabs{position:absolute;left:50%;transform:translateX(-50%)}
 .tabs [aria-current=page]{border-color:#d25b31}
 .tabs a:hover{border-color:currentColor}
 .reading header:before{mask-image:linear-gradient(90deg,black 56%,transparent 84%)}
-#names{background:#fbecd3;text-align:center;justify-content:center;padding-inline:10vw;min-height:100svh}
+#names{text-align:center;justify-content:center;padding-inline:10vw;min-height:100svh}
 #names .copy{margin:auto;width:min(100%,720px)}
 #names h2{margin:.4em auto;font-size:clamp(46px,6.6vw,104px)}
 #names .label,#names .links{justify-content:center}
@@ -259,7 +256,24 @@ header .tabs{position:absolute;left:50%;transform:translateX(-50%)}
 #names p a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
 #names .links{margin-top:32px}
 #names .links a{color:var(--accent)}
-#names .plate,.plate[data-scene=names]{background:#fbecd3}
+#names .plate,.plate[data-scene=names]{
+  background:
+    radial-gradient(ellipse 52% 64% at center,#050817f5 15%,#080d20df 48%,#07091764 88%,#07091736),
+    #060916 url(assets/archive/webb-first-deep-field.jpg) center / cover;
+}
+#names .plate:after,.plate[data-scene=names]:after{display:none}
+#names .copy{color:#fff3dc;text-shadow:0 2px 6px #050619}
+#names .photo-credit{display:block;color:#dbdded;font:13px/1.6 Sans,sans-serif;margin:32px auto 0}
+#names .photo-credit a:hover{text-decoration:underline}
+#names h2{line-height:.98;font-family:var(--book)}
+@media(max-width:900px),(max-aspect-ratio:6/5){
+  #names .plate,.plate[data-scene=names]{
+    background-image:linear-gradient(#05081899,#060819e6 32%,#060819df 65%,#06081999),url(assets/archive/webb-first-deep-field.jpg)
+  }
+  #names .photo-credit{font-size:12px;max-width:320px;margin-top:22px}
+  #names h2{font-size:clamp(39px,8vw,60px)}
+  #names .links{margin-top:22px}
+}
 #names .thread{opacity:.55}
 #names .label:before,#names .label:after{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--accent)}
 @media(max-width:980px){
@@ -290,4 +304,27 @@ header .tabs{position:absolute;left:50%;transform:translateX(-50%)}
  .opening .plate{height:100%}
  .opening p{max-width:42vw}
  .opening{padding-block:110px 50px}
+}
+
+/* Optional stories and the original LeNet-1 recording. */
+.more,.compare,.film-link{padding:9px 0;border-bottom:1px solid currentColor;font-size:14px;font-weight:600}
+.more:hover,.compare:hover,.film-link:hover{color:var(--accent)}
+.film-link{color:var(--accent)}
+.film-link span{font-size:12px;margin-right:4px}
+.links .continue{padding:13px 20px;font-size:15px;border:0}
+.links .continue:hover{color:#101625;filter:brightness(1.12)}
+.story h2,#film h2{font-size:clamp(34px,4vw,48px);line-height:1.04}
+.story p+p{margin-top:.85em}
+.story-image{position:relative;overflow:hidden;aspect-ratio:2.55;border-radius:8px;margin:12px 0 24px}
+.story-image img{width:160%;height:100%;display:block;position:absolute;right:0;object-fit:cover;object-position:85% 50%}
+.story .demo{width:100%;margin:24px 0 4px;font-size:15px;box-shadow:none}
+#film{width:840px;background:#102633;color:#f6faf9;--accent:#ffd492}
+#film form button{color:#19242c}
+#film iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#091622;margin:18px 0}
+#film a{color:var(--accent);font-size:15px}
+@media(max-width:670px){
+  .story .demo{font-size:13px}
+  .story-image{aspect-ratio:1.8}
+  .links{gap:10px 18px}
+  #names .copy p{font-size:clamp(19px,5vw,25px)}
 }

@@ -41,14 +41,15 @@
         <a class="start" href="#names"><span><svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M11 2V21M3 13L11 21L19 13"/></svg></span>Scroll to begin</a>
       </div>
     </section>
-    <section id="names" data-name="The gift of names" style="--paper:#fbecd3;--accent:#95391d">
+    <section id="names" data-name="The gift of names" class="night" style="--paper:#060916;--accent:#ffcb90">
       <div class="plate"></div>
       <div class="copy">
         <div class="label">Prologue <span></span> Language</div>
         <h2>What’s in <em>a name?</em></h2>
-        <p>In the <a href="https://quran.com/2/31" target="_blank" rel="noopener">Quran (2:31)</a>, God teaches Adam the names of things. In <a href="https://bible.usccb.org/bible/genesis/2" target="_blank" rel="noopener">Genesis (2:19–20)</a>, Adam gives names to the animals.</p>
+        <p>In the <a href="https://quran.com/2/31" target="_blank" rel="noopener">Quran (2:31)</a>, God Almighty teaches Adam the names of things. In <a href="https://bible.usccb.org/bible/genesis/2" target="_blank" rel="noopener">Genesis (2:19–20)</a>, Adam gives names to the animals.</p>
         <p>With a name, we can speak of something we can’t see. How could we pass its meaning on to someone we’ll never meet?</p>
         <div class="links"><button class="sources" aria-haspopup="dialog">Sources</button><a href="#scribe">Begin the timeline ↓</a></div>
+        <small class="photo-credit"><a href="https://esawebb.org/images/webb-first-deep-field/" target="_blank" rel="noopener">Webb’s First Deep Field · NASA, ESA, CSA, and STScI</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small>
         <template>
           <a href="https://quran.com/2/31" target="_blank" rel="noopener">Quran · Al-Baqarah, 2:31 ↗</a>
           <a href="https://bible.usccb.org/bible/genesis/2" target="_blank" rel="noopener">Genesis · 2:19–20 ↗</a>
@@ -66,6 +67,7 @@
         <p>Much later, a <button class="topic" aria-haspopup="dialog" data-topic="square">Babylonian tablet</button> records the length of a square’s diagonal. In Egypt, the <button class="topic" aria-haspopup="dialog" data-topic="papyrus">Rhind papyrus</button> shows how to work through a calculation step by step. A person can now pass a method on to someone else. Could a machine follow it too?</p>
         <div class="links">
           <span class="hint">Select an underlined term to explore it.</span>
+          <button class="more" aria-controls="clock" aria-haspopup="dialog">Al-Jazari’s clock <span aria-hidden="true">↗</span></button>
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
         <template><a href="https://www.metmuseum.org/art/collection/search/327385" target="_blank" rel="noopener">The Met · Early accounting in Mesopotamia ↗</a>
@@ -74,42 +76,26 @@
           <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/" target="_blank" rel="noopener">University of St Andrews · Egyptian multiplication ↗</a></template>
       </div>
     </section>
-    <section id="clock" data-name="Al-Jazari’s clock" class="parchment" style="--paper:#ffeac5;--accent:#8a4218">
-      <div class="plate"><img loading="lazy" decoding="async" src="assets/art/clock.webp" alt=""></div>
-      <div class="copy">
-        <div class="label">02 <span></span> 1206</div>
-        <h2>The elephant that <em>tells time</em></h2>
-        <p>A bird whistles. A ball drops into a dragon’s mouth. Every half hour, the show begins again on the back of an elephant.</p>
-        <p>In his book on mechanical devices, the engineer <button class="topic" aria-haspopup="dialog" data-topic="jazari">al-Jazari</button> explains his <button class="topic" aria-haspopup="dialog" data-topic="clock">elephant clock</button>. As water flows, a system of pulleys sets the figures in motion. A machine can repeat a gesture. Could it repeat a line of reasoning?</p>
-        <div class="links">
-          <button class="sources" aria-haspopup="dialog">Sources</button>
-        </div>
-        <template><a href="https://www.metmuseum.org/art/collection/search/451402" target="_blank" rel="noopener">Metropolitan Museum of Art · The Elephant Clock ↗</a>
+    <dialog class="story" id="clock" data-name="Al-Jazari’s clock" data-parent="scribe" aria-labelledby="clock-title">
+      <form method="dialog"><button aria-label="Close story">×</button></form>
+      <div class="label">Side story <span></span> 1206</div>
+      <div class="story-image"><img loading="lazy" decoding="async" src="assets/art/clock.webp" alt=""></div>
+      <h2 id="clock-title">The elephant that <em>tells time</em></h2>
+      <p>A bird whistles. A ball drops into a dragon’s mouth. Every half hour, the show begins again on the back of an elephant.</p>
+      <p>In his book on mechanical devices, the engineer <button class="topic" aria-haspopup="dialog" data-topic="jazari">al-Jazari</button> explains his <button class="topic" aria-haspopup="dialog" data-topic="clock">elephant clock</button>. As water flows, a system of pulleys sets the figures in motion. A machine can repeat a gesture. Could it repeat a line of reasoning?</p>
+      <button class="sources" aria-haspopup="dialog">Sources</button>
+      <template><a href="https://www.metmuseum.org/art/collection/search/451402" target="_blank" rel="noopener">Metropolitan Museum of Art · The Elephant Clock ↗</a>
           <a href="https://www.islam.museum/en/invention/jazari-elephant-clock/" target="_blank" rel="noopener">Islam Museum · Al-Jazari’s water clock ↗</a></template>
-      </div>
-    </section>
-    <section id="logic" data-name="Leibniz’s dream" class="parchment" style="--paper:#f6e5d1;--accent:#923c21">
-      <div class="plate"><img loading="lazy" decoding="async" src="assets/art/logic.webp" alt=""></div>
-      <div class="copy">
-        <div class="label">03 <span></span> 17th century</div>
-        <h2>Could reasoning be <em>a calculation?</em></h2>
-        <p>All birds have feathers. A nightingale is a bird. So a nightingale has feathers. Since <button class="topic" aria-haspopup="dialog" data-topic="aristote">Aristotle</button>, philosophers have studied the shape of an argument like this, whatever its subject.</p>
-        <p><button class="topic" aria-haspopup="dialog" data-topic="leibniz">Leibniz</button> dreams of translating ideas into symbols and deductions into calculations. Two philosophers might settle a disagreement with pen and paper. All that’s missing is a machine that can follow the rules.</p>
-        <div class="links">
-          <button class="sources" aria-haspopup="dialog">Sources</button>
-        </div>
-        <template><a href="https://plato.stanford.edu/entries/aristotle-logic/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy · Aristotle’s Logic ↗</a>
-          <a href="https://plato.stanford.edu/entries/leibniz-logic-influence/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy · Leibniz and logic ↗</a></template>
-      </div>
-    </section>
+    </dialog>
     <section id="engine" data-name="Babbage and Lovelace" class="parchment" style="--paper:#ffe7c7;--accent:#8f4216">
       <div class="plate"><img loading="lazy" decoding="async" src="assets/art/engine.webp" alt=""></div>
       <div class="copy">
-        <div class="label">04 <span></span> 1834–1843</div>
+        <div class="label">02 <span></span> 1834–1843</div>
         <h2>A loom that <em>weaves numbers</em></h2>
         <p>Change the <button class="topic" aria-haspopup="dialog" data-topic="jacquard">punched cards</button> on a loom and you change the pattern in the cloth. <button class="topic" aria-haspopup="dialog" data-topic="babbage">Charles Babbage</button> borrows this idea for his <button class="topic" aria-haspopup="dialog" data-topic="engine">Analytical Engine</button>. The cards would tell the machine which operations to perform.</p>
         <p>In 1843, <button class="topic" aria-haspopup="dialog" data-topic="ada">Ada Lovelace</button> publishes a set of instructions for the proposed machine. She imagines that numbers could even represent musical notes. A program could do more than arithmetic. But who writes the rules?</p>
         <div class="links">
+          <button class="more" aria-controls="logic" aria-haspopup="dialog">Leibniz’s dream <span aria-hidden="true">↗</span></button>
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
         <template><a href="https://www.computerhistory.org/babbage/history" target="_blank" rel="noopener">Computer History Museum · Babbage and Ada Lovelace ↗</a>
@@ -117,14 +103,27 @@
           <a href="https://www.computerhistory.org/storageengine/punched-cards-control-jacquard-loom/" target="_blank" rel="noopener">Computer History Museum · The Jacquard loom (1801) ↗</a></template>
       </div>
     </section>
+    <dialog class="story" id="logic" data-name="Leibniz’s dream" data-parent="engine" aria-labelledby="logic-title">
+      <form method="dialog"><button aria-label="Close story">×</button></form>
+      <div class="label">Side story <span></span> 17th century</div>
+      <div class="story-image"><img loading="lazy" decoding="async" src="assets/art/logic.webp" alt=""></div>
+      <h2 id="logic-title">Could reasoning be <em>a calculation?</em></h2>
+      <p>All birds have feathers. A nightingale is a bird. So a nightingale has feathers. Since <button class="topic" aria-haspopup="dialog" data-topic="aristote">Aristotle</button>, philosophers have studied the shape of an argument like this, whatever its subject.</p>
+      <p><button class="topic" aria-haspopup="dialog" data-topic="leibniz">Leibniz</button> dreams of translating ideas into symbols and deductions into calculations. Two philosophers might settle a disagreement with pen and paper. All that’s missing is a machine that can follow the rules.</p>
+      <button class="sources" aria-haspopup="dialog">Sources</button>
+      <template><a href="https://plato.stanford.edu/entries/aristotle-logic/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy · Aristotle’s Logic ↗</a>
+          <a href="https://plato.stanford.edu/entries/leibniz-logic-influence/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy · Leibniz and logic ↗</a></template>
+    </dialog>
     <section id="neuron" data-name="The artificial neuron" class="night" style="--paper:#133f61;--accent:#ffce74">
       <div class="plate"></div>
       <div class="copy">
-        <div class="label">05 <span></span> 1943</div>
+        <div class="label">03 <span></span> 1943–1956</div>
         <h2>A neuron on paper</h2>
         <p>How many signals does it take to make a neuron fire? In 1943, <button class="topic" aria-haspopup="dialog" data-topic="warren">Warren McCulloch</button> and <button class="topic" aria-haspopup="dialog" data-topic="pitts">Walter Pitts</button> design an <button class="topic" aria-haspopup="dialog" data-topic="threshold">artificial neuron</button>. It fires when enough signals arrive, unless an inhibitory signal blocks it.</p>
-        <p>Connect these neurons and you can build logic circuits. Sixteen years later, the two researchers and two colleagues turn to a living system. What does a <button class="topic" aria-haspopup="dialog" data-topic="frog">frog’s eye</button> actually tell its brain?</p>
+        <p>With enough of these switches, you can build a logic circuit. But who sets the rules? In 1956, researchers at Dartmouth ask if machines could learn them.</p>
         <div class="links">
+          <button class="topic" aria-haspopup="dialog" data-topic="frog">The frog’s eye experiment</button>
+          <button class="more" aria-controls="lab" aria-haspopup="dialog">Turing &amp; Dartmouth <span aria-hidden="true">↗</span></button>
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
         <template><a href="https://doi.org/10.1007/BF02478259" target="_blank" rel="noopener">McCulloch &amp; Pitts · A Logical Calculus of the Ideas Immanent in Nervous Activity ↗</a>
@@ -144,28 +143,26 @@
         <p>Switch on two inputs to reach the threshold.</p>
       </div>
     </section>
-    <section id="lab" data-name="Turing and Dartmouth" class="night" style="--paper:#0b2231;--accent:#ffb776">
-      <div class="plate"><img loading="lazy" decoding="async" src="assets/art/lab.webp" alt=""></div>
-      <div class="copy">
-        <div class="label">06 <span></span> 1950–1956</div>
-        <h2>Who’s behind the keyboard?</h2>
-        <p>You exchange messages with two strangers. One is human. The other is a machine. Can you tell which is which? In 1950, <button class="topic" aria-haspopup="dialog" data-topic="turing">Alan Turing</button> proposes the <button class="topic" aria-haspopup="dialog" data-topic="game">imitation game</button> as a way to explore what it means for a machine to think.</p>
-        <p>In 1955, <button class="topic" aria-haspopup="dialog" data-topic="mccarthy">John McCarthy</button> and his colleagues use the term “<button class="topic" aria-haspopup="dialog" data-topic="ai">artificial intelligence</button>” in a research proposal. The following summer, researchers meet at Dartmouth to explore questions such as how a machine might learn.</p>
-        <div class="links">
-          <button class="sources" aria-haspopup="dialog">Sources</button>
-        </div>
-        <template><a href="https://doi.org/10.1093/mind/LIX.236.433" target="_blank" rel="noopener">Alan Turing · Computing Machinery and Intelligence ↗</a>
+    <dialog class="story" id="lab" data-name="Turing and Dartmouth" data-parent="neuron" aria-labelledby="lab-title">
+      <form method="dialog"><button aria-label="Close story">×</button></form>
+      <div class="label">Side story <span></span> 1950–1956</div>
+      <div class="story-image"><img loading="lazy" decoding="async" src="assets/art/lab.webp" alt=""></div>
+      <h2 id="lab-title">Who’s behind the keyboard?</h2>
+      <p>You exchange messages with two strangers. One is human. The other is a machine. Can you tell which is which? In 1950, <button class="topic" aria-haspopup="dialog" data-topic="turing">Alan Turing</button> proposes the <button class="topic" aria-haspopup="dialog" data-topic="game">imitation game</button> as a way to explore what it means for a machine to think.</p>
+      <p>In 1955, <button class="topic" aria-haspopup="dialog" data-topic="mccarthy">John McCarthy</button> and his colleagues use the term “<button class="topic" aria-haspopup="dialog" data-topic="ai">artificial intelligence</button>” in a research proposal. The following summer, researchers meet at Dartmouth to explore questions such as how a machine might learn.</p>
+      <button class="sources" aria-haspopup="dialog">Sources</button>
+      <template><a href="https://doi.org/10.1093/mind/LIX.236.433" target="_blank" rel="noopener">Alan Turing · Computing Machinery and Intelligence ↗</a>
           <a href="https://ai.dartmouth.edu/founding-and-future-ai" target="_blank" rel="noopener">Dartmouth · The 1955 proposal and 1956 workshop ↗</a></template>
-      </div>
-    </section>
+    </dialog>
     <section id="cards" data-name="The perceptron" class="night" style="--paper:#182e33;--accent:#f8c77d">
       <div class="plate"></div>
       <div class="copy">
-        <div class="label">07 <span></span> 1958</div>
+        <div class="label">04 <span></span> 1958–1986</div>
         <h2>A lesson in cards</h2>
         <p>A card bears a single mark. Is it on the left or the right? In 1958, after fifty trials, a computer learns to tell the two apart using <button class="topic" aria-haspopup="dialog" data-topic="rosenblatt">Frank Rosenblatt</button>’s <button class="topic" aria-haspopup="dialog" data-topic="perceptron">perceptron</button>.</p>
-        <p>Each input has a weight that determines how much it affects the decision. When the answer is wrong, the perceptron adjusts its weights. That’s an example of <button class="topic" aria-haspopup="dialog" data-topic="training">machine learning</button>. Try it here, or explore the physical machine, the <button class="topic" aria-haspopup="dialog" data-topic="mark">Mark I</button>.</p>
+        <p>Each input has a weight that determines how much it affects the decision. When the answer is wrong, the perceptron adjusts its weights. That’s <button class="topic" aria-haspopup="dialog" data-topic="training">machine learning</button>. The physical machine is called the <button class="topic" aria-haspopup="dialog" data-topic="mark">Mark I</button>. What if a mistake comes from several layers of connections?</p>
         <div class="links">
+          <button class="more" aria-controls="terminal" aria-haspopup="dialog">How errors travel backward <span aria-hidden="true">↗</span></button>
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
         <template><a href="https://news.cornell.edu/stories/2019/09/professors-perceptron-paved-way-ai-60-years-too-soon" target="_blank" rel="noopener">Cornell · Rosenblatt’s 1958 demonstration ↗</a>
@@ -182,37 +179,37 @@
         <p>The model chooses right if the weight on the marked side is positive. Otherwise it chooses left.</p>
       </div>
     </section>
-    <section id="terminal" data-name="The AI winters" class="night digital" style="--paper:#02150f;--accent:#80ff98">
-      <div class="plate"><img loading="lazy" decoding="async" src="assets/art/terminal.webp" alt=""></div>
-      <div class="copy">
-        <div class="label">08 <span></span> 1973–1987</div>
-        <h2>Following the error</h2>
-        <p>AI funding falters twice between the 1970s and the late 1980s. Research continues. In 1982, <button class="topic" aria-haspopup="dialog" data-topic="hopfield">John Hopfield</button> shows how a network can recall a pattern from a partial memory.</p>
-        <p>In 1986, <button class="topic" aria-haspopup="dialog" data-topic="rumelhart">David Rumelhart</button>, <button class="topic" aria-haspopup="dialog" data-topic="hinton">Geoffrey Hinton</button> and <button class="topic" aria-haspopup="dialog" data-topic="williams">Ronald Williams</button> popularize <button class="topic" aria-haspopup="dialog" data-topic="backprop">backpropagation</button>. Starting with the final error and working backward, they calculate how each weight affects that error. This gives them a way to adjust connections deep inside the network.</p>
-        <div class="links">
-          <button class="sources" aria-haspopup="dialog">Sources</button>
-        </div>
-        <template><a href="https://www.ibm.com/think/topics/history-of-artificial-intelligence" target="_blank" rel="noopener">IBM · The two AI winters ↗</a>
+    <dialog class="story" id="terminal" data-name="The AI winters" data-parent="cards" aria-labelledby="terminal-title">
+      <form method="dialog"><button aria-label="Close story">×</button></form>
+      <div class="label">Side story <span></span> 1973–1987</div>
+      <div class="story-image"><img loading="lazy" decoding="async" src="assets/art/terminal.webp" alt=""></div>
+      <h2 id="terminal-title">Following the error</h2>
+      <p>AI funding falters twice between the 1970s and the late 1980s. Research continues. In 1982, <button class="topic" aria-haspopup="dialog" data-topic="hopfield">John Hopfield</button> shows how a network can recall a pattern from a partial memory.</p>
+      <p>In 1986, <button class="topic" aria-haspopup="dialog" data-topic="rumelhart">David Rumelhart</button>, <button class="topic" aria-haspopup="dialog" data-topic="hinton">Geoffrey Hinton</button> and <button class="topic" aria-haspopup="dialog" data-topic="williams">Ronald Williams</button> popularize <button class="topic" aria-haspopup="dialog" data-topic="backprop">backpropagation</button>. Starting with the final error and working backward, they calculate how each weight affects that error. This gives them a way to adjust connections deep inside the network.</p>
+      <button class="sources" aria-haspopup="dialog">Sources</button>
+      <template><a href="https://www.ibm.com/think/topics/history-of-artificial-intelligence" target="_blank" rel="noopener">IBM · The two AI winters ↗</a>
           <a href="https://www.nature.com/articles/323533a0" target="_blank" rel="noopener">Rumelhart, Hinton &amp; Williams · Learning Representations by Back-propagating Errors ↗</a>
           <a href="https://www.nobelprize.org/uploads/2024/11/advanced-physicsprize2024-3.pdf" target="_blank" rel="noopener">Royal Swedish Academy of Sciences · Hopfield networks and Boltzmann machines ↗</a>
           <a href="https://awards.acm.org/binaries/content/assets/press-releases/2019/march/turing-award-2018.pdf" target="_blank" rel="noopener">ACM · Bengio, Hinton and LeCun, 2018 Turing Award ↗</a>
           <a href="https://www.khoury.northeastern.edu/a-tribute-to-ron-williams-khoury-professor-and-machine-learning-pioneer/" target="_blank" rel="noopener">Northeastern University · Ronald Williams’s career ↗</a></template>
-      </div>
-    </section>
+    </dialog>
     <section id="digits" data-name="Yann LeCun and handwriting" class="night digital" style="--paper:#0d232c;--accent:#f9c97e">
       <div class="plate"></div>
       <div class="copy">
-        <div class="label">09 <span></span> 1989–1998</div>
+        <div class="label">05 <span></span> 1989–2012</div>
         <h2>Reading the mail</h2>
-        <p>One person writes a slanted 7. Another writes it almost upright. How can a machine reading handwritten ZIP codes spot the same digit in different places?</p>
-        <p>In 1989, <button class="topic" aria-haspopup="dialog" data-topic="lecun">Yann LeCun</button> and his team train a network to read those digits. The same <button class="topic" aria-haspopup="dialog" data-topic="filter">filter</button> examines each patch of the image. This principle of <button class="topic" aria-haspopup="dialog" data-topic="cnn">convolutional networks</button> is central to <button class="topic" aria-haspopup="dialog" data-topic="lenet">LeNet-5</button>, described in 1998. The techniques also help banks read amounts on checks.</p>
+        <p>Whether you write a 7 at the top or bottom of a box, it’s still a 7. How does a machine reading ZIP codes recognize it?</p>
+        <p>In 1989, <button class="topic" aria-haspopup="dialog" data-topic="lecun">Yann LeCun</button> and his team train a network to read those digits. The same <button class="topic" aria-haspopup="dialog" data-topic="filter">filter</button> examines each patch of the image. This principle of <button class="topic" aria-haspopup="dialog" data-topic="cnn">convolutional networks</button> is central to <button class="topic" aria-haspopup="dialog" data-topic="lenet">LeNet-5</button>, described in 1998. By 2012, a much larger network can pick out a cat in a photograph.</p>
         <div class="links">
+          <button class="film-link" title="Load the video from YouTube" aria-haspopup="dialog" aria-controls="film"><span aria-hidden="true">▶</span> Watch LeCun’s demo</button>
+          <button class="more" aria-controls="cat" aria-haspopup="dialog">AlexNet in 2012 <span aria-hidden="true">↗</span></button>
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
         <template><a href="https://ieeexplore.ieee.org/abstract/document/6795724" target="_blank" rel="noopener">LeCun et al. · Backpropagation Applied to Handwritten Zip Code Recognition (1989) ↗</a>
           <a href="https://cs.nyu.edu/~yann/2006f-G22-2565-001/diglib/lecun-98.pdf" target="_blank" rel="noopener">LeCun, Bottou, Bengio &amp; Haffner · Gradient-Based Learning Applied to Document Recognition (1998) ↗</a>
           <a href="https://pubmed.ncbi.nlm.nih.gov/7370364/" target="_blank" rel="noopener">Fukushima · The neocognitron (1980) ↗</a>
-          <a href="https://cs.nyu.edu/~yann/talks/lecun-20070924-icdar.pdf#page=82" target="_blank" rel="noopener">Yann LeCun · Reading bank checks ↗</a></template>
+          <a href="https://cs.nyu.edu/~yann/talks/lecun-20070924-icdar.pdf#page=82" target="_blank" rel="noopener">Yann LeCun · Reading bank checks ↗</a>
+          <a href="https://www.youtube.com/watch?v=H0oEr40YhrQ" target="_blank" rel="noopener">Yann LeCun · Convolutional Network Demo from 1989 (restored) ↗</a></template>
       </div>
       <div class="demo scanner">
         <small>Lab · 3 × 3 filter</small>
@@ -226,50 +223,26 @@
         <p>Each lit pixel in the middle row scores one point. Can you find the horizontal stroke of the 7?</p>
       </div>
     </section>
-    <section id="words" data-name="Language models" class="night digital" style="--paper:#152544;--accent:#93ccff">
-      <div class="plate"></div>
-      <div class="copy">
-        <div class="label">10 <span></span> 2003</div>
-        <h2>What comes next?</h2>
-        <p>“The cat drinks…” You probably have a word in mind already. A <button class="topic" aria-haspopup="dialog" data-topic="language">language model</button> assigns probabilities to the ways a piece of text might continue.</p>
-        <p>In 2003, <button class="topic" aria-haspopup="dialog" data-topic="bengio">Yoshua Bengio</button> and his colleagues train a network to predict the next word from a few preceding words. It learns to represent words as lists of numbers. Words used in similar settings can end up with similar representations.</p>
-        <div class="links">
-          <button class="sources" aria-haspopup="dialog">Sources</button>
-        </div>
-        <template><a href="https://jmlr.org/papers/v3/bengio03a.html" target="_blank" rel="noopener">Bengio, Ducharme, Vincent &amp; Jauvin · A Neural Probabilistic Language Model ↗</a></template>
-      </div>
-      <div class="demo language">
-        <div class="titlebar">Next word <span aria-hidden="true">_ □ ×</span></div>
-        <div class="window">
-          <label for="sentence">Choose a sentence</label>
-          <select id="sentence"><option>The cat drinks…</option><option>The cat sleeps on the…</option><option>The cat chases a…</option></select>
-          <div class="bars" aria-live="polite"></div>
-          <small>Illustrative probabilities</small>
-        </div>
-      </div>
-    </section>
-    <section id="cat" data-name="AlexNet’s breakthrough" class="night digital" style="--paper:#02041b;--accent:#6be5fa">
-      <div class="plate"><img loading="lazy" decoding="async" src="assets/art/cat.webp" alt=""></div>
-      <div class="copy">
-        <div class="label">11 <span></span> 2012</div>
-        <h2>Recognizing a cat</h2>
-        <p>Millions of pixels and a simple question. What’s in this picture? The first layers of a <button class="topic" aria-haspopup="dialog" data-topic="deep">deep network</button> can pick out patterns such as edges. Later layers combine them into increasingly complex shapes.</p>
-        <p>In 2012, <button class="topic" aria-haspopup="dialog" data-topic="alex">AlexNet</button> wins the <button class="topic" aria-haspopup="dialog" data-topic="imagenet">ImageNet</button> competition after training on more than a million images using two <button class="topic" aria-haspopup="dialog" data-topic="gpu">graphics processors</button>. Deep learning has shown what it can do at scale. Could it do the same for language?</p>
-        <div class="links">
-          <button class="sources" aria-haspopup="dialog">Sources</button>
-        </div>
-        <template><a href="https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html" target="_blank" rel="noopener">Krizhevsky, Sutskever &amp; Hinton · ImageNet Classification with Deep Convolutional Neural Networks ↗</a>
+    <dialog class="story" id="cat" data-name="AlexNet’s breakthrough" data-parent="digits" aria-labelledby="cat-title">
+      <form method="dialog"><button aria-label="Close story">×</button></form>
+      <div class="label">Side story <span></span> 2012</div>
+      <div class="story-image"><img loading="lazy" decoding="async" src="assets/art/cat.webp" alt=""></div>
+      <h2 id="cat-title">Recognizing a cat</h2>
+      <p>Millions of pixels and a simple question. What’s in this picture? The first layers of a <button class="topic" aria-haspopup="dialog" data-topic="deep">deep network</button> can pick out patterns such as edges. Later layers combine them into increasingly complex shapes.</p>
+      <p>In 2012, <button class="topic" aria-haspopup="dialog" data-topic="alex">AlexNet</button> wins the <button class="topic" aria-haspopup="dialog" data-topic="imagenet">ImageNet</button> competition after training on more than a million images using two <button class="topic" aria-haspopup="dialog" data-topic="gpu">graphics processors</button>. Deep learning has shown what it can do at scale. Could it do the same for language?</p>
+      <button class="sources" aria-haspopup="dialog">Sources</button>
+      <template><a href="https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html" target="_blank" rel="noopener">Krizhevsky, Sutskever &amp; Hinton · ImageNet Classification with Deep Convolutional Neural Networks ↗</a>
           <a href="https://www.image-net.org/challenges/LSVRC/2012/" target="_blank" rel="noopener">ImageNet · The 2012 challenge ↗</a></template>
-      </div>
-    </section>
-    <section id="attention" data-name="The Transformer" class="night digital" style="--paper:#0c112d;--accent:#baafff">
+    </dialog>
+    <section id="attention" data-name="From words to attention" class="night digital" style="--paper:#0c112d;--accent:#baafff">
       <div class="plate"></div>
       <div class="copy">
-        <div class="label">12 <span></span> 2017</div>
+        <div class="label">06 <span></span> 2003–2017</div>
         <h2>One word, two meanings</h2>
-        <p>Is a “bank” a place to keep money or the edge of a river? A single word elsewhere in a sentence can change how you read it.</p>
-        <p>In 2017, eight researchers introduce the <button class="topic" aria-haspopup="dialog" data-topic="transformer">Transformer</button> in <i>Attention Is All You Need</i>. Its <button class="topic" aria-haspopup="dialog" data-topic="attention">self-attention</button> mechanism lets each piece of text combine information from other pieces, giving them different weights depending on the context.</p>
+        <p>In 2003, <button class="topic" aria-haspopup="dialog" data-topic="bengio">Yoshua Bengio</button> and his colleagues teach a network to predict the next word. Try it yourself. What comes after “I sat on the bank of the…”?</p>
+        <p>“Bank” means something different when we talk about loans. In 2017, eight researchers introduce the <button class="topic" aria-haspopup="dialog" data-topic="transformer">Transformer</button>. Its <button class="topic" aria-haspopup="dialog" data-topic="attention">self-attention</button> lets each word draw on clues from other words. Change one clue and see what happens.</p>
         <div class="links">
+          <button class="more" aria-controls="words" aria-haspopup="dialog">Predict a word <span aria-hidden="true">↗</span></button>
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
         <template><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser &amp; Polosukhin · Attention Is All You Need ↗</a></template>
@@ -286,10 +259,28 @@
         <output>Fishing suggests a riverbank.</output>
       </div>
     </section>
+    <dialog class="story" id="words" data-name="Language models" data-parent="attention" aria-labelledby="words-title">
+      <form method="dialog"><button aria-label="Close story">×</button></form>
+      <div class="label">Side story <span></span> 2003</div>
+      <h2 id="words-title">What comes next?</h2>
+      <p>“The cat drinks…” You probably have a word in mind already. A <button class="topic" aria-haspopup="dialog" data-topic="language">language model</button> assigns probabilities to the ways a piece of text might continue.</p>
+      <p>In 2003, <button class="topic" aria-haspopup="dialog" data-topic="bengio">Yoshua Bengio</button> and his colleagues train a network to predict the next word from a few preceding words. It learns to represent words as lists of numbers. Words used in similar settings can end up with similar representations.</p>
+      <div class="demo language">
+        <div class="titlebar">Next word <span aria-hidden="true">_ □ ×</span></div>
+        <div class="window">
+          <label for="sentence">Choose a sentence</label>
+          <select id="sentence"><option>The cat drinks…</option><option>The cat sleeps on the…</option><option>The cat chases a…</option></select>
+          <div class="bars" aria-live="polite"></div>
+          <small>Illustrative probabilities</small>
+        </div>
+      </div>
+      <button class="sources" aria-haspopup="dialog">Sources</button>
+      <template><a href="https://jmlr.org/papers/v3/bengio03a.html" target="_blank" rel="noopener">Bengio, Ducharme, Vincent &amp; Jauvin · A Neural Probabilistic Language Model ↗</a></template>
+    </dialog>
     <section id="llm" data-name="Large language models" class="night digital" style="--paper:#101025;--accent:#9ae3ff">
       <div class="plate"></div>
       <div class="copy">
-        <div class="label">13 <span></span> 2018–2022</div>
+        <div class="label">07 <span></span> 2018–2022</div>
         <h2>An answer, piece by piece</h2>
         <p>In 2018, OpenAI uses a <button class="topic" aria-haspopup="dialog" data-topic="transformer">Transformer</button> to predict how text continues. <button class="topic" aria-haspopup="dialog" data-topic="gpt">GPT</button> learns to estimate probabilities for the next <button class="topic" aria-haspopup="dialog" data-topic="token">token</button>, which can be a word or part of a word. Each chosen token joins the text used to predict the next one.</p>
         <p>In 2020, <button class="topic" aria-haspopup="dialog" data-topic="gpt3">GPT-3</button> shows that a large language model, or <button class="topic" aria-haspopup="dialog" data-topic="llm">LLM</button>, can follow examples in a prompt. In 2022, <button class="topic" aria-haspopup="dialog" data-topic="chat">ChatGPT</button> opens up conversational AI to a wide audience. A convincing answer can still be wrong.</p>
@@ -308,18 +299,18 @@
         <output>2 tokens in context</output>
       </div>
     </section>
-    <section id="final" data-name="AI agents" class="night digital" style="--paper:#07091e;--accent:#ff9973">
+    <section id="final" data-name="Back to the river" class="night digital" style="--paper:#07091e;--accent:#ff9973">
       <div class="plate"><img loading="lazy" decoding="async" src="assets/art/horizon.webp" alt=""></div>
       <div class="copy">
-        <div class="label">14 <span></span> Since 2022</div>
-        <h2>From words to action</h2>
-        <p>What’s the weather in Dakar right now? A model without recent data might invent a very convincing answer. Let’s give it access to a weather service.</p>
-        <p>In an <button class="topic" aria-haspopup="dialog" data-topic="agent">AI agent</button>, the model can choose a tool. A program calls it and sends the result back to the model, which can answer or take another step. <button class="topic" aria-haspopup="dialog" data-topic="react">ReAct</button> illustrates this loop. From the records of Uruk to a weather report, one question remains. What evidence can we trust?</p>
+        <div class="label">08 <span></span> Since 2022</div>
+        <h2>Back to <em>the river</em></h2>
+        <p>Remember the boat that docked at Uruk? Ask a language model how much barley it carried. It might tell you “twelve sacks.” It sounds precise. But where did that number come from? We never gave it one.</p>
+        <p>What would the scribe do? Check the record. An <button class="topic" aria-haspopup="dialog" data-topic="agent">AI agent</button> can use a tool to look for evidence, then revise its answer. Researchers showed one way to do this in 2022 with <button class="topic" aria-haspopup="dialog" data-topic="react">ReAct</button>.</p>
+        <p>The scribe pressed a mark into clay. You press Enter. What happens next?</p>
         <div class="links">
-          <button class="action compare">Compare both paths</button>
+          <a class="action continue" href="llms.html">Follow a question →</a>
+          <button class="compare" aria-haspopup="dialog">Try a tool</button>
           <button class="sources" aria-haspopup="dialog">Sources</button>
-          <a href="llms.html">How LLMs work →</a>
-          <a href="#debut">Back to the start ↑</a>
         </div>
         <template><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">Yao, Zhao, Yu, Du, Shafran, Narasimhan &amp; Cao · ReAct: Synergizing Reasoning and Acting ↗</a>
           <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic · Building effective agents ↗</a></template>
@@ -347,6 +338,14 @@
   <dialog id="atlas" aria-labelledby="entry-title">
     <form method="dialog"><button aria-label="Close entry" autofocus>×</button></form>
     <div id="entry"></div>
+  </dialog>
+  <dialog id="film" aria-labelledby="film-title">
+    <form method="dialog"><button aria-label="Close video" autofocus>×</button></form>
+    <div class="label">Archive <span></span> LeNet-1</div>
+    <h2 id="film-title">Reading a handwritten digit</h2>
+    <p>Watch the predictions as a digit moves in front of the camera. Which parts of the handwriting can change before the network changes its mind?</p>
+    <div class="player"></div>
+    <a href="https://www.youtube.com/watch?v=H0oEr40YhrQ" target="_blank" rel="noopener">Watch the restored demo on Yann LeCun’s YouTube channel ↗</a>
   </dialog>
   <dialog id="weather" aria-labelledby="weather-title">
     <form method="dialog"><button aria-label="Close">×</button></form>
