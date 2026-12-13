@@ -1,0 +1,45 @@
+﻿<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM & Agents — Explorer</title>
+<style>
+body{margin:0;background:#f6f6ed;color:#142e2b;font:18px/1.5 system-ui}
+main{width:min(960px,90%);margin:5vh auto}
+header,small{font:bold 14px monospace;letter-spacing:.1em}
+header{border-bottom:1px solid;padding-bottom:20px}
+h1{font-size:clamp(38px,6vw,76px);letter-spacing:-.055em;line-height:1.04;margin:7vh 0 24px}
+button{font:inherit;border:1px solid;border-radius:30px;padding:9px 18px;background:transparent;color:inherit;cursor:pointer}
+[aria-pressed=true]{background:#163e37;color:white}
+section{margin-top:24px;padding:4%;border-radius:20px;background:#163e37;color:white}
+#flow{display:flex;align-items:center;gap:12px;margin:32px 0}
+b{background:#d7f991;color:#142e2b;padding:16px 6px;border-radius:10px;text-align:center;flex:1;font-size:16px}
+p{max-width:65ch}
+@media(max-width:720px){#flow{flex-direction:column;gap:4px}b{width:95%;padding:8px}span{transform:rotate(90deg)}}
+</style>
+<main>
+<header>LLM &amp; AGENTS / EXPLORER</header>
+<h1>Comment une IA trouve-t-elle la réponse ?</h1>
+<p>Imagine que tu demandes « Quel temps fait-il à Dakar en ce moment ? » Compare les deux parcours.</p>
+<button aria-pressed="true">LLM seul</button>
+<button aria-pressed="false">Agent IA</button>
+<section aria-live="polite">
+<small>01 / SIMULATION</small>
+<div id="flow"></div>
+<p id="detail"></p>
+</section>
+</main>
+<script>
+const buttons=document.querySelectorAll('button')
+function show(i){
+ buttons.forEach((button,j)=>button.setAttribute('aria-pressed',i===j))
+ const steps=i?['Question','LLM','Service météo','LLM','Réponse']:['Question','LLM','Réponse']
+ document.querySelector('#flow').innerHTML=steps.map(s=>'<b>'+s+'</b>').join('<span>→</span>')
+ document.querySelector('#detail').textContent=i?
+ 'Le modèle propose de consulter la météo de Dakar. Le programme qui pilote l’agent appelle le service météo et transmet le résultat au modèle. Celui-ci peut alors rédiger une réponse à partir du relevé.':
+ 'Un grand modèle de langage (LLM) génère sa réponse un fragment de texte à la fois. Sans outil ni relevé récent dans la conversation, il ne peut pas vérifier la météo actuelle à Dakar.'
+}
+buttons.forEach((button,i)=>button.onclick=()=>show(i))
+show(0)
+</script>
+</html>
