@@ -243,3 +243,51 @@ dialog .sources{margin-top:24px}
   .opening .plate img{width:100%;height:100%;object-fit:fill}
   .opening p{max-width:37vw;font-size:15px}
 }
+
+/* Site-level links use native navigation and preserve browser history. */
+.tabs{display:flex;align-items:center;gap:26px;pointer-events:auto;font:600 15px Sans,sans-serif}
+header .tabs{position:absolute;left:50%;transform:translateX(-50%)}
+.tabs a{padding:10px 0 7px;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs [aria-current=page]{border-color:#d25b31}
+.tabs a:hover{border-color:currentColor}
+.reading header:before{mask-image:linear-gradient(90deg,black 56%,transparent 84%)}
+#names{background:#fbecd3;text-align:center;justify-content:center;padding-inline:10vw;min-height:100svh}
+#names .copy{margin:auto;width:min(100%,720px)}
+#names h2{margin:.4em auto;font-size:clamp(46px,6.6vw,104px)}
+#names .label,#names .links{justify-content:center}
+#names p{max-width:31em;margin-inline:auto;font:clamp(21px,2.1vw,32px)/1.36 var(--book);text-wrap:pretty}
+#names p a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+#names .links{margin-top:32px}
+#names .links a{color:var(--accent)}
+#names .plate,.plate[data-scene=names]{background:#fbecd3}
+#names .thread{opacity:.55}
+#names .label:before,#names .label:after{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--accent)}
+@media(max-width:980px){
+  header .tabs{font-size:14px;gap:16px}
+}
+@media(max-width:800px),(max-aspect-ratio:6/5){
+  header .tabs{position:static;transform:none}
+  header{flex-wrap:wrap}
+  #names{display:flex;align-items:center}
+  #names .copy{margin-block:auto}
+  #names p{font-size:clamp(21px,4vw,27px)}
+}
+@media(max-width:670px){
+  header .tabs{order:3;flex:0 0 100%;gap:24px;padding-top:5px}
+  header .tabs a{padding:6px 0 4px;font-size:13px}
+  .reading header{padding-block:10px}
+  header:before,.reading header:before{mask-image:none;background:linear-gradient(var(--header,#fcebd5) 79%,transparent)}
+  .opening{padding-top:max(123px,16svh)}
+  section:not(.opening){padding-top:120px}
+  #names{padding-block:118px 92px}
+  .opening p{max-width:78vw}
+  h1{font-size:min(13.45vw,8.5svh)}
+  .opening .plate{height:min(96vw,48svh)}
+  .opening{padding-bottom:min(93vw,48svh)}
+}
+@media(max-width:670px) and (orientation:landscape){
+ .opening h1{font-size:7vw}
+ .opening .plate{height:100%}
+ .opening p{max-width:42vw}
+ .opening{padding-block:110px 50px}
+}

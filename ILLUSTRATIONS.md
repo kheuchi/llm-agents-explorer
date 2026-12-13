@@ -1,35 +1,35 @@
-# Illustrations du Livre I
+# Illustrations for Book I
 
-## Documents et photographies
+## Documents and photographs
 
-Les images de Wikimedia Commons ci-dessous ont été redimensionnées à 640 pixels de hauteur et encodées en WebP. Les fichiers dérivés conservent les licences indiquées. Les liens de crédit renvoient à la notice du fichier original.
+The Wikimedia Commons images below were resized to 640 pixels in height and encoded as WebP files. Each derivative retains the license listed here. The credit links point to the original file records.
 
-| Fichier | Crédit et notice | Licence |
+| File | Credit and source | License |
 | --- | --- | --- |
-| [aristote.webp](assets/archive/aristote.webp) | [D’après Lysippe · Buste antique](https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg) | Domaine public |
-| [leibniz.webp](assets/archive/leibniz.webp) | [Christoph Bernhard Francke](https://commons.wikimedia.org/wiki/File:Christoph_Bernhard_Francke_-_Bildnis_des_Philosophen_Leibniz_%28ca._1695%29.jpg) | Domaine public |
-| [babbage.webp](assets/archive/babbage.webp) | [Photographe inconnu](https://commons.wikimedia.org/wiki/File:Charles_Babbage_-_1860.jpg) | Domaine public |
-| [ada.webp](assets/archive/ada.webp) | [Antoine Claudet](https://commons.wikimedia.org/wiki/File:Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png) | Domaine public |
-| [turing.webp](assets/archive/turing.webp) | [Auteur incertain · Turing à 16 ans](https://commons.wikimedia.org/wiki/File:Alan_Turing_Aged_16.jpg) | Domaine public |
-| [elephant.webp](assets/archive/elephant.webp) | [Planche du traité d’al-Jazari](https://commons.wikimedia.org/wiki/File:Al-jazari_elephant_clock.png) | Domaine public |
-| [mark.webp](assets/archive/mark.webp) | [John C. Hay et Albert E. Murray](https://commons.wikimedia.org/wiki/File:Mark_I_Perceptron%2C_Figure_2_of_operator's_manual.png) | Domaine public |
+| [aristote.webp](assets/archive/aristote.webp) | [Ancient bust after Lysippos](https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg) | Public domain |
+| [leibniz.webp](assets/archive/leibniz.webp) | [Christoph Bernhard Francke](https://commons.wikimedia.org/wiki/File:Christoph_Bernhard_Francke_-_Bildnis_des_Philosophen_Leibniz_%28ca._1695%29.jpg) | Public domain |
+| [babbage.webp](assets/archive/babbage.webp) | [Unknown photographer](https://commons.wikimedia.org/wiki/File:Charles_Babbage_-_1860.jpg) | Public domain |
+| [ada.webp](assets/archive/ada.webp) | [Antoine Claudet](https://commons.wikimedia.org/wiki/File:Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png) | Public domain |
+| [turing.webp](assets/archive/turing.webp) | [Uncertain attribution · Turing at 16](https://commons.wikimedia.org/wiki/File:Alan_Turing_Aged_16.jpg) | Public domain |
+| [elephant.webp](assets/archive/elephant.webp) | [Plate from al-Jazari’s treatise](https://commons.wikimedia.org/wiki/File:Al-jazari_elephant_clock.png) | Public domain |
+| [mark.webp](assets/archive/mark.webp) | [John C. Hay and Albert E. Murray](https://commons.wikimedia.org/wiki/File:Mark_I_Perceptron%2C_Figure_2_of_operator's_manual.png) | Public domain |
 | [mccarthy.webp](assets/archive/mccarthy.webp) | [null0](https://commons.wikimedia.org/wiki/File:John_McCarthy_Stanford.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
-| [pitts.webp](assets/archive/pitts.webp) | [Walter Pitts et Jerome Lettvin · Iapx86](https://commons.wikimedia.org/wiki/File:Lettvin_Pitts.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [pitts.webp](assets/archive/pitts.webp) | [Walter Pitts and Jerome Lettvin · Iapx86](https://commons.wikimedia.org/wiki/File:Lettvin_Pitts.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [maturana.webp](assets/archive/maturana.webp) | [Rodrigo Fernández](https://commons.wikimedia.org/wiki/File:Humberto_Maturana-FILSA2015.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| [rosenblatt.webp](assets/archive/rosenblatt.webp) | [Auteur inconnu](https://commons.wikimedia.org/wiki/File:Frank_Rosenblatt.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [rosenblatt.webp](assets/archive/rosenblatt.webp) | [Unknown author](https://commons.wikimedia.org/wiki/File:Frank_Rosenblatt.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [hopfield.webp](assets/archive/hopfield.webp) | [Jay Dixit](https://commons.wikimedia.org/wiki/File:John_J._Hopfield_delivering_his_lecture_at_the_2024_Nobel_Prize_Lectures_in_Stockholm.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [rumelhart.webp](assets/archive/rumelhart.webp) | [Rolf Kickuth](https://commons.wikimedia.org/wiki/File:DavidRumelhart-IJCNNseattle1991-07-08.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [hinton.webp](assets/archive/hinton.webp) | [Cmichel67](https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_in_2026.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [bengio.webp](assets/archive/bengio.webp) | [Xuthoria](https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_04.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [lecun.webp](assets/archive/lecun.webp) | [Jérémy Barande](https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_%2853814052697%29_%28cropped%29.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 
-## Illustrations originales
+## Original illustrations
 
-Les neuf scènes et deux portraits dessinés ont été créés avec l’outil intégré ImageGen, puis encodés en WebP avec cwebp. Il s’agit d’interprétations artistiques. Les portraits de Warren McCulloch et de Ronald Williams sont explicitement signalés dans leurs fiches. Pour al-Jazari, le livre montre une planche de son horloge.
+The nine scenes and two illustrated portraits were created with ImageGen and encoded as WebP files using cwebp. They are artistic interpretations. The entries for Warren McCulloch and Ronald Williams label their portraits as illustrations. The entry for al-Jazari shows a plate of his clock.
 
-Les références visuelles des portraits sont la [photographie de McCulloch publiée par Paul Pangaro](https://www.flickr.com/photos/67692065@N00/18723603) et la [notice universitaire de Ronald Williams](https://www.khoury.northeastern.edu/a-tribute-to-ron-williams-khoury-professor-and-machine-learning-pioneer/).
+The portrait references are [Paul Pangaro’s photograph of McCulloch](https://www.flickr.com/photos/67692065@N00/18723603) and [Northeastern University’s tribute to Ronald Williams](https://www.khoury.northeastern.edu/a-tribute-to-ron-williams-khoury-professor-and-machine-learning-pioneer/).
 
-## Prompts de génération
+## Image generation prompts
 
 ### assets/art/rivers.webp
 

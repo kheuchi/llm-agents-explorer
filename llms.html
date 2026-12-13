@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How LLMs work — LLM &amp; Agents</title>
+  <meta name="description" content="Follow a question through a language model. Explore tokens, attention and the loop that turns predictions into a reply.">
+  <link rel="icon" href="assets/sun.svg">
+  <link rel="stylesheet" href="book.css?v=3">
+  <link rel="stylesheet" href="llms.css">
+  <script defer src="llms.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html"><img src="assets/sun.svg" width="49" height="42" alt="">LLM &amp; Agents</a>
+    <nav class="tabs" aria-label="Explore AI">
+      <a href="index.html">History</a>
+      <a href="llms.html" aria-current="page">How LLMs work</a>
+    </nav>
+    <a class="primer-link" href="#primer">Where does ML fit? ↓</a>
+  </header>
+  <main>
+    <div class="label">Book II <span></span> Language models</div>
+    <h1>From question <em>to answer</em></h1>
+    <p class="lead">Choose a country, then explore how a large language model (LLM) answers.</p>
+    <div class="question">
+      <label for="country">What is the capital of</label>
+      <select id="country" aria-label="Choose a country for the capital question"><option>Senegal</option><option>Japan</option><option>Italy</option></select><span>?</span>
+    </div>
+    <nav class="route" aria-label="Steps in generating an answer">
+      <button aria-pressed="true" aria-controls="inspect">
+        <svg viewBox="0 0 96 76" aria-hidden="true">
+          <path d="M24 13H72Q82 13 82 23V45Q82 55 72 55H48L30 66V55H24Q14 55 14 45V23Q14 13 24 13Z"/>
+          <path d="M26 27H65M26 36H53M26 45H40"/>
+        </svg>Prompt
+      </button>
+      <button aria-pressed="false" aria-controls="inspect">
+        <svg viewBox="0 0 96 76" aria-hidden="true">
+          <rect x="10" y="16" width="28" height="18" rx="4"/><rect x="44" y="16" width="42" height="18" rx="4"/>
+          <rect x="10" y="42" width="43" height="18" rx="4"/><rect x="60" y="42" width="26" height="18" rx="4"/>
+          <path d="M17 25h14M52 25h27M17 51H46M68 51h11"/>
+        </svg>Tokens
+      </button>
+      <button aria-pressed="false" aria-controls="inspect">
+        <svg viewBox="0 0 96 76" aria-hidden="true">
+          <path d="M8 24L48 5L88 24L48 43Z M8 24v8l40 19 40-19v-8M8 40l40 19 40-19M8 49l40 19 40-19M48 43v8M28 15l40 19M28 34l40-19"/>
+        </svg>Transformer
+      </button>
+      <button aria-pressed="false" aria-controls="inspect">
+        <svg viewBox="0 0 96 76" aria-hidden="true">
+          <path d="M10 60H86M18 60V16H31V60M41 60V32H54V60M64 60V47H77V60"/>
+          <path d="M60 17l6 6 13-14"/>
+        </svg>Next token
+      </button>
+      <button aria-pressed="false" aria-controls="inspect">
+        <svg viewBox="0 0 96 76" aria-hidden="true">
+          <path d="M23 14H73Q81 14 81 22V45Q81 53 73 53H67V65L48 53H23Q15 53 15 45V22Q15 14 23 14Z"/>
+          <path d="M35 32l9 9 17-17"/>
+        </svg>Reply
+      </button>
+    </nav>
+    <article id="inspect" aria-labelledby="stage-title">
+      <div class="visual"></div>
+      <div class="explanation">
+        <small id="count"></small>
+        <h2 id="stage-title" aria-live="polite" aria-atomic="true"></h2>
+        <p></p>
+        <details><summary></summary><p></p></details>
+        <div class="controls"><button id="back">← Back</button><button id="forward">Next step →</button></div>
+      </div>
+    </article>
+    <p class="note">Guided simulation. Token splits and probabilities are illustrative. No live model or search engine is connected.</p>
+    <noscript><style>.route,.question,#inspect,.note{display:none}</style>Enable JavaScript to step through the simulation. The background reading below is available without scripts.</noscript>
+    <aside id="primer">
+      <h2>Where does machine learning fit?</h2>
+      <p>Artificial intelligence is the broad field. <strong>Machine learning (ML)</strong> is a way to build AI systems by letting them learn patterns from examples. Deep learning uses neural networks with many layers. Modern large language models (LLMs) are one application of deep learning.</p>
+      <details>
+        <summary>Training and answering are different jobs</summary>
+        <p>During <strong>training</strong>, a language model makes predictions, measures its mistakes and adjusts the numbers inside it, called weights. During ordinary <strong>inference</strong>, the model uses those learned weights to answer. Its context grows as it writes, even though its weights stay fixed.</p>
+        <a href="index.html#cards">Explore a simple learning rule in History ↗</a>
+      </details>
+      <details>
+        <summary>Sources and further reading</summary>
+        <a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google · Training and inference ↗</a>
+        <a href="https://developers.google.com/machine-learning/crash-course/llm/transformers">Google · Transformers and language models ↗</a>
+        <a href="https://arxiv.org/abs/1706.03762">Vaswani et al. · Attention Is All You Need ↗</a>
+        <a href="https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens">OpenAI · Understanding and counting tokens ↗</a>
+      </details>
+    </aside>
+  </main>
+</body>
+</html>

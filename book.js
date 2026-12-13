@@ -40,8 +40,8 @@ const scenes = chapters.map((section, i) => {
   }
   const link = document.createElement('a');
   link.href = '#' + section.id;
-  const label = $('.label', section).textContent.trim().slice(2).trim();
-  link.innerHTML = '<span>' + pad(i) + '</span>' + (section.dataset.name || 'Couverture') +
+  const label = i === 1 ? 'Prologue' : $('.label', section).textContent.trim().slice(2).trim();
+  link.innerHTML = '<span>' + (i < 2 ? '—' : pad(i-1)) + '</span>' + (section.dataset.name || 'Cover') +
     '<small>' + (i ? label : '') + '</small>';
   $('nav', contents).append(link);
   const thread = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -65,7 +65,8 @@ function emblem(index) {
     '<circle cx="' + x + '" cy="' + y + '" r="3.5" class="solid"/>').join('');
   return '<rect x="-13" y="-10" width="26" height="20" rx="4"/><path d="M-6 0H6M2 -4L6 0L2 4"/>';
 }
-function trace(scene, index) {
+function trace(scene, position) {
+  const index = position > 1 ? position - 1 : position;
   const {section, path, thread, height} = scene;
   const w = section.clientWidth;
   const mobile = narrow.matches;
@@ -94,7 +95,7 @@ function trace(scene, index) {
     d += 'V' + y;
     path.setAttribute('d', d);
     scene.startLength = path.getTotalLength();
-    if (index !== last) {
+    if (position !== last) {
       if (index < 4) {
         d += 'C' + x * 1.65 + ' ' + (y + 90) + ' ' + x * .28 + ' ' + (end - 160) + ' ' + x + ' ' + end;
       } else if (index < 10) {
@@ -172,10 +173,10 @@ function setCurrent(index) {
   active = index;
   const current = scenes[index];
   current.link.setAttribute('aria-current', 'location');
-  title.style.color = index >= 5 ? '#fff' : '';
+  title.style.color = current.section.classList.contains('night') ? '#fff' : '';
   title.style.setProperty('--header', current.paper);
   stepper.hidden = index === 0;
-  $('span', stepper).textContent = pad(index) + ' / ' + last;
+  $('span', stepper).textContent = index === 1 ? 'Prologue' : pad(index-1) + ' / ' + (last-1);
   const [prev, next] = all('a', stepper);
   prev.href = scenes[Math.max(0, index - 1)].link.hash;
   next.href = scenes[Math.min(last, index + 1)].link.hash;
@@ -277,8 +278,7 @@ function threshold() {
   wires[3].classList.toggle('on', fires);
   lamp.classList.toggle('on', fires);
   lamp.textContent = Number(fires);
-  $('.circuit output').textContent = total + (total > 1 ? ' signaux' : ' signal') +
-    ' sur 3 · neurone ' + (fires ? 'actif' : 'inactif');
+  $('.circuit output').textContent = total + ' of 3 signals · neuron ' + (fires ? 'active' : 'inactive');
 }
 inputs.forEach(button => button.onclick = () => {
   button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
@@ -288,24 +288,24 @@ threshold();
 
 const training = $('.machine .action');
 const weights = [1, -1];
-const side = ['à gauche', 'à droite'];
+const side = ['left', 'right'];
 let trial = 0;
 let corrected = false;
 function displayCard() {
   const target = trial % 2;
   const guess = Number(weights[target] > 0);
   $('.ticket i').style.left = target ? '75%' : '25%';
-  $('.ticket').setAttribute('aria-label', 'Marque ' + side[target]);
-  let result = 'Prédiction du modèle : ' + side[guess];
+  $('.ticket').setAttribute('aria-label', 'Mark on the ' + side[target]);
+  let result = 'Model prediction: ' + side[guess];
   if (corrected) {
     if (guess !== target) {
       weights[target] += target - guess;
-      result = 'Erreur ! Marque ' + side[target] + '. Poids ' + (target ? 'D augmenté.' : 'G diminué.');
-    } else result = 'Correct ! Les poids restent inchangés.';
+      result = 'Incorrect. Mark on the ' + side[target] + '. Weight ' + (target ? 'R increases.' : 'L decreases.');
+    } else result = 'Correct! The weights stay the same.';
   }
-  all('.weights span').forEach((el,i) => el.textContent = (i ? 'D' : 'G') + ' · ' + (weights[i] > 0 ? '+' : '') + weights[i]);
+  all('.weights span').forEach((el,i) => el.textContent = (i ? 'R' : 'L') + ' · ' + (weights[i] > 0 ? '+' : '') + weights[i]);
   $('.machine output').textContent = result;
-  training.textContent = corrected ? (trial === 5 ? 'Recommencer' : 'Carte suivante') : 'Montrer la correction';
+  training.textContent = corrected ? (trial === 5 ? 'Start over' : 'Next card') : 'Reveal the answer';
 }
 training.onclick = () => {
   if (corrected && ++trial === 6) {
@@ -318,9 +318,9 @@ training.onclick = () => {
 displayCard();
 
 const examples = [
-  {lait:68, jus:17, thé:9, reste:6},
-  {canapé:55, lit:28, tapis:12, reste:5},
-  {souris:71, mouche:15, balle:8, reste:6}
+  {milk:68, water:17, tea:9, other:6},
+  {sofa:55, bed:28, rug:12, other:5},
+  {mouse:71, fly:15, ball:8, other:6}
 ];
 const sentence = $('#sentence');
 sentence.onchange = () => {
@@ -339,10 +339,10 @@ function choice(root, change) {
 }
 choice('.context', index => {
   $('.context').classList.toggle('alt', !!index);
-  $('.tokens b:last-child').textContent = index ? 'audience' : 'cuisine';
-  $('.context output').textContent = index ? 'En audience, « avocat » évoque le juriste.' : 'En cuisine, « avocat » évoque le fruit.';
+  $('.tokens b:last-child').textContent = index ? 'loans' : 'fishing';
+  $('.context output').textContent = index ? 'Loans suggest a financial institution.' : 'Fishing suggests a riverbank.';
 });
-const text = ['Le', ' ciel', ' au', '-','dessus',' de',' Dakar',' est',' bleu','.'];
+const text = ['The', ' sky', ' over', ' Dakar', ' is', ' a', ' clear', ' bright', ' blue', '.'];
 const stream = $('.stream');
 const advance = $('.predict .action');
 function predict(n) {
@@ -352,15 +352,15 @@ function predict(n) {
     return box;
   }));
   advance.disabled = n === text.length;
-  $('.predict output').textContent = n + ' fragments en contexte' + (advance.disabled ? ' · fin de la phrase' : '');
+  $('.predict output').textContent = n + ' tokens in context' + (advance.disabled ? ' · end of sentence' : '');
 }
 advance.onclick = () => predict(stream.children.length + 1);
 $('.predict .reset').onclick = () => predict(2);
 $('.compare').onclick = () => $('#weather').showModal();
 choice('#weather', index => {
-  const steps = index ? ['Question', 'LLM', 'Service météo', 'LLM', 'Réponse'] : ['Question', 'LLM', 'Réponse'];
-  const message = index ? 'L’agent interroge le service pour Dakar. Imaginons que l’outil renvoie « 26 °C, ciel couvert ». Le modèle peut citer cette observation dans sa réponse.' :
-    'Le modèle peut expliquer le climat habituel de Dakar. Sans observation récente, il ne peut pas vérifier la température actuelle.';
+  const steps = index ? ['Question', 'LLM', 'Weather service', 'LLM', 'Answer'] : ['Question', 'LLM', 'Answer'];
+  const message = index ? 'The agent asks the service about Dakar. Suppose the tool returns “26 °C, overcast.” The model can now cite that reading in its answer.' :
+    'The model can describe the climate in Dakar. Without a recent observation, it cannot verify the current temperature.';
   $('#route').innerHTML = '<ol>' + steps.map(step => '<li>' + step + '</li>').join('') + '</ol><p>' + message + '</p>';
 });
 
@@ -370,13 +370,13 @@ const sound = $('#sound');
 if (!window.AudioContext) sound.hidden = true;
 function soundScene() {
   const t = audio.currentTime;
-  const chord = active < 5 ? [146.83,220,293.66,329.63,440] :
-    active < 9 ? [130.81,196,261.63,311.13,392] : [164.81,246.94,329.63,369.99,493.88];
+  const chord = active < 6 ? [146.83,220,293.66,329.63,440] :
+    active < 10 ? [130.81,196,261.63,311.13,392] : [164.81,246.94,329.63,369.99,493.88];
   const note = chord[2 + Math.floor(Math.random() * 3)];
   [chord[0],chord[1],note,note*2.002].forEach((f,i) => {
     const osc = audio.createOscillator();
     const env = audio.createGain();
-    osc.type = active >= 5 && i === 2 ? 'triangle' : 'sine';
+    osc.type = active >= 6 && i === 2 ? 'triangle' : 'sine';
     osc.frequency.value = f;
     const start = t + i * .28;
     env.gain.setValueAtTime(0,start);
@@ -406,7 +406,7 @@ sound.onclick = async () => {
     interval = setInterval(soundScene, 4250);
   }
   sound.setAttribute('aria-pressed', !!audio);
-  sound.title = (audio ? 'Couper' : 'Activer') + ' l’ambiance sonore';
+  sound.title = (audio ? 'Turn off' : 'Turn on') + ' ambient sound';
 };
 measure();
 document.fonts.ready.then(measure);

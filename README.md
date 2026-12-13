@@ -1,26 +1,37 @@
 # LLM & Agents
 
-[Lire le Livre I · L’histoire de l’intelligence artificielle](https://kheuchi.github.io/llm-agents-explorer/)
+An interactive guide to artificial intelligence for curious readers. Start with [History](https://kheuchi.github.io/llm-agents-explorer/) or jump to [How LLMs work](https://kheuchi.github.io/llm-agents-explorer/llms.html).
 
-Ce livre interactif en français compte quatorze étapes, 49 fiches et 39 références. Il s’ouvre sur la représentation des quantités et la transmission de méthodes de calcul à Sumer, en Babylonie et en Égypte. Ces épisodes introduisent des concepts utiles pour la suite, sans attribuer aux anciens l’invention de l’IA.
+## History
 
-Les termes soulignés ouvrent une fiche datée avec un schéma en trois temps et des sources. Le sommaire réunit les références du livre. Les contenus et expériences sont locaux et illustratifs, sans appel à un modèle de langage, à un service météo ou à une plateforme vidéo.
+[What’s in a name?](https://kheuchi.github.io/llm-agents-explorer/#names) opens the book with a short reflection on language in the Quran and Genesis. The dated history begins with records and calculation in Sumer, Babylonia and Egypt. Follow the line through 14 chapters to the first neural models, modern language models and agents.
 
-## Lecture locale
+Select an underlined name or invention to explore a three-step diagram and its sources. The book has 49 entries and 43 source links, including translations in the prologue. Open **Contents** for the complete reading list.
 
-À la racine du dépôt, exécuter `python -m http.server 8000 --bind 127.0.0.1`, puis ouvrir [localhost:8000](http://localhost:8000/). Le site est statique et GitHub Pages sert la racine de la branche `main`.
+## How LLMs work
 
-## Structure
+Choose a country and follow a question through five steps, from the prompt to the reply. Expand a question under each diagram to dig deeper. **Where does ML fit?** introduces machine learning, training and inference.
 
-- `index.html` contient le récit, les liens vers les fiches et les références historiques par chapitre.
-- `book.css` et `book.js` pilotent le fil du temps, le sommaire, l’ambiance sonore facultative et les expériences.
-- `atlas.css` et `atlas.js` gèrent les fiches et le filtre de convolution. Les identifiants de sources associent l’identifiant du chapitre et l’index du lien dans son gabarit, à partir de zéro.
-- [Illustrations, crédits, licences et prompts](ILLUSTRATIONS.md) documente les images du livre. Les polices et leurs licences se trouvent dans `assets/fonts/`.
+The examples run locally. Token splits, probabilities and weather observations are illustrative. There are no calls to a live model, weather service or video platform.
 
-## Vérification rapide
+## Run locally
 
-1. Choisir un chapitre, ouvrir une fiche, faire défiler ses trois étapes, consulter les sources et revenir au récit avec Échap.
-2. Essayer le neurone de 1943 et les trois stimuli de l’étude de la rétine de 1959. Corriger le perceptron sur six cartes.
-3. Déplacer le filtre sur le chiffre manuscrit. Changer la phrase de 2003 puis le contexte du mot « avocat ».
-4. Générer la phrase token par token et comparer les parcours météo à Dakar.
-5. Contrôler la navigation au clavier, sur écran étroit et avec la réduction des animations activée.
+From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and open [localhost:8000](http://localhost:8000/). The site needs no build step. GitHub Pages serves the root of the `main` branch.
+
+## Files
+
+- `index.html` holds the story, detail buttons and chapter source lists.
+- `book.css` and `book.js` handle the timeline, contents, optional sound and exercises. Both pages use the shared fonts and navigation styles in `book.css`.
+- `atlas.css` and `atlas.js` handle the entries and convolution demo. Each citation pairs a chapter ID with a zero-based link index in that chapter’s template.
+- `llms.html`, `llms.css` and `llms.js` contain the interactive walkthrough.
+- [Illustrations, credits, licenses and prompts](ILLUSTRATIONS.md) documents the artwork. Font licenses are in `assets/fonts/`.
+- [Project guidance](AGENTS.md) records the learning path and editorial choices.
+
+## Quick checks
+
+1. Follow the cover to the prologue, open its sources and begin the numbered timeline. Open an entry, step through its diagram, follow a source and close the dialog with Escape.
+2. Test the 1943 neuron and the three stimuli from the 1959 frog retina study. Train the perceptron on six cards.
+3. Move the filter across the digit. Change the 2003 sentence, then switch the context of “bank.”
+4. Generate the sentence one token at a time. Compare both paths for the Dakar weather question.
+5. Open **How LLMs work**, try all three countries and check the five steps, expanded explanations, probabilities, final answers and restart button. Follow the machine learning link back to the perceptron.
+6. Check keyboard navigation, phone and desktop layouts, reduced motion and the browser console.
