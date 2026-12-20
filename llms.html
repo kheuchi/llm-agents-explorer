@@ -7,10 +7,10 @@
   <meta name="description" content="Follow a question through a language model. Explore tokens, attention and the loop that turns predictions into a reply.">
   <link rel="icon" href="assets/sun.svg">
   <link rel="stylesheet" href="book.css?v=4">
-  <link rel="stylesheet" href="llms.css?v=2">
-  <link rel="stylesheet" href="cinema.css?v=2">
-  <script defer src="llms.js?v=3"></script>
-  <script defer src="signals.js"></script>
+  <link rel="stylesheet" href="llms.css?v=4">
+  <link rel="stylesheet" href="cinema.css?v=4">
+  <script defer src="signals.js?v=4"></script>
+  <script defer src="llms.js?v=4"></script>
   <script defer src="training.js?v=2"></script>
 </head>
 <body>
@@ -20,86 +20,56 @@
       <a href="index.html">History</a>
       <a href="llms.html" aria-current="page">How LLMs work</a>
     </nav>
-    <a class="primer-link" href="#training">Train a model ↓</a>
+    <a class="open-lab" href="network.html">
+      <svg viewBox="0 0 36 30" aria-hidden="true">
+        <path d="M5 8L18 4L31 15L18 26L5 22L18 15L5 8L18 26M5 22L18 4M18 15H31"/>
+        <circle cx="5" cy="8" r="3"/><circle cx="5" cy="22" r="3"/><circle cx="18" cy="4" r="3"/><circle cx="18" cy="15" r="3"/><circle cx="18" cy="26" r="3"/><circle cx="31" cy="15" r="3"/>
+      </svg>3D network ↗
+    </a>
   </header>
   <main>
-    <div class="label">Book II <span></span> Language models</div>
-    <div class="lesson-heading">
-      <h1>From question <em>to answer</em></h1>
-      <a class="open-lab" href="network.html">
-        <svg viewBox="0 0 36 30" aria-hidden="true">
-          <path d="M5 8L18 4L31 15L18 26L5 22L18 15L5 8L18 26M5 22L18 4M18 15H31"/>
-          <circle cx="5" cy="8" r="3"/><circle cx="5" cy="22" r="3"/><circle cx="18" cy="4" r="3"/><circle cx="18" cy="15" r="3"/><circle cx="18" cy="26" r="3"/><circle cx="31" cy="15" r="3"/>
-        </svg>
-        Explore a network in 3D →
-      </a>
+    <div id="walkthrough">
+      <div class="label">How LLMs work <span></span> Try a question</div>
+      <h1><label for="country">What is the capital of</label> <select id="country" aria-label="Choose a country"><option>Senegal</option><option>Japan</option><option>Italy</option></select>?</h1>
+      <nav class="route" aria-label="Choose a step">
+        <button aria-pressed="true" aria-controls="inspect"><span>01</span>Prompt</button><i aria-hidden="true"></i>
+        <button aria-pressed="false" aria-controls="inspect"><span>02</span>Tokens</button><i aria-hidden="true"></i>
+        <button aria-pressed="false" aria-controls="inspect"><span>03</span>Attention</button><i aria-hidden="true"></i>
+        <button aria-pressed="false" aria-controls="inspect"><span>04</span>Prediction</button><i aria-hidden="true"></i>
+        <button aria-pressed="false" aria-controls="inspect"><span>05</span>Reply</button>
+      </nav>
+      <article id="inspect" aria-labelledby="stage-title">
+        <div class="theater">
+          <div class="visual" role="group" aria-label="Explore the model">
+            <div id="field" aria-hidden="true"></div>
+            <div class="beam-labels" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="pieces" role="group" aria-label="Choose a token"></div>
+            <div id="result"></div>
+          </div>
+          <div class="transport">
+            <button type="button" id="play">▶ Play</button>
+            <input id="scrub" type="range" min="0" max="5000" value="0" aria-label="Animation position">
+            <output for="scrub" id="count"></output>
+          </div>
+        </div>
+        <div class="explanation">
+          <h2 id="stage-title" aria-live="polite"></h2>
+          <p id="prompt"></p>
+          <div id="activity"></div>
+          <button id="learn" aria-haspopup="dialog"></button>
+          <div class="controls"><button id="back" aria-label="Previous step">←</button><button id="forward">Split the question →</button></div>
+        </div>
+      </article>
     </div>
-    <p class="lead">Choose a country, then press Play or drag through the model’s reply.</p>
-    <div class="question">
-      <label for="country">What is the capital of</label>
-      <select id="country" aria-label="Choose a country for the capital question"><option>Senegal</option><option>Japan</option><option>Italy</option></select><span>?</span>
-    </div>
-    <div class="theater" role="group" aria-label="Animated model walkthrough">
-      <canvas aria-label="Illustrative token connections and simulated next-word probabilities. The selected step is explained below."></canvas>
-      <div class="transport">
-        <button type="button">▶ Play</button>
-        <input type="range" min="0" max="5000" value="0" aria-label="Animation position">
-        <output>The question enters</output>
-      </div>
-    </div>
-    <nav class="route" aria-label="Steps in generating an answer">
-      <button aria-pressed="true" aria-controls="inspect">
-        <svg viewBox="0 0 96 76" aria-hidden="true">
-          <path d="M24 13H72Q82 13 82 23V45Q82 55 72 55H48L30 66V55H24Q14 55 14 45V23Q14 13 24 13Z"/>
-          <path d="M26 27H65M26 36H53M26 45H40"/>
-        </svg>Prompt
-      </button>
-      <button aria-pressed="false" aria-controls="inspect">
-        <svg viewBox="0 0 96 76" aria-hidden="true">
-          <rect x="10" y="16" width="28" height="18" rx="4"/><rect x="44" y="16" width="42" height="18" rx="4"/>
-          <rect x="10" y="42" width="43" height="18" rx="4"/><rect x="60" y="42" width="26" height="18" rx="4"/>
-          <path d="M17 25h14M52 25h27M17 51H46M68 51h11"/>
-        </svg>Tokens
-      </button>
-      <button aria-pressed="false" aria-controls="inspect">
-        <svg viewBox="0 0 96 76" aria-hidden="true">
-          <path d="M8 24L48 5L88 24L48 43Z M8 24v8l40 19 40-19v-8M8 40l40 19 40-19M8 49l40 19 40-19M48 43v8M28 15l40 19M28 34l40-19"/>
-        </svg>Transformer
-      </button>
-      <button aria-pressed="false" aria-controls="inspect">
-        <svg viewBox="0 0 96 76" aria-hidden="true">
-          <path d="M10 60H86M18 60V16H31V60M41 60V32H54V60M64 60V47H77V60"/>
-          <path d="M60 17l6 6 13-14"/>
-        </svg>Next token
-      </button>
-      <button aria-pressed="false" aria-controls="inspect">
-        <svg viewBox="0 0 96 76" aria-hidden="true">
-          <path d="M23 14H73Q81 14 81 22V45Q81 53 73 53H67V65L48 53H23Q15 53 15 45V22Q15 14 23 14Z"/>
-          <path d="M35 32l9 9 17-17"/>
-        </svg>Reply
-      </button>
-    </nav>
-    <article id="inspect" aria-labelledby="stage-title">
-      <div class="visual"></div>
-      <div class="explanation">
-        <small id="count"></small>
-        <h2 id="stage-title" aria-live="polite" aria-atomic="true"></h2>
-        <p></p>
-        <details><summary></summary><p></p></details>
-        <div class="controls"><button id="back">← Back</button><button id="forward">Next step →</button></div>
-      </div>
-    </article>
-    <p class="note">Guided simulation. Token splits and probabilities are illustrative. No live language model or search engine is connected. <a href="#primer">Where does ML fit? ↓</a></p>
-    <noscript><style>.theater,.route,.question,#inspect,.note,#training,.primer-link{display:none}</style>Enable JavaScript to try the walkthrough and training experiment. The background reading below is available without scripts.</noscript>
+    <div class="note"><span>Guided simulation · Example tokens, attention weights and probabilities</span><a href="#training">Train a tiny model ↓</a></div>
+    <noscript><style>#walkthrough,.note,#training,#family{display:none}</style>Enable JavaScript to try the interactive examples.</noscript>
     <aside id="primer">
       <h2>Where does machine learning fit?</h2>
-      <p>Artificial intelligence is the broad field. <strong>Machine learning (ML)</strong> is a way to build AI systems by letting them learn patterns from examples. Deep learning uses neural networks with many layers. Modern large language models (LLMs) are one application of deep learning.</p>
-      <a href="network.html">Step inside a 3D network and adjust a neuron’s weights →</a>
-      <details>
-        <summary>Training and answering are different jobs</summary>
-        <p>During <strong>training</strong>, a language model makes predictions, measures its mistakes and adjusts the numbers inside it, called weights. During ordinary <strong>inference</strong>, the model uses those learned weights to answer. Its context grows as it writes, even though its weights stay fixed.</p>
-        <a href="index.html#cards">Explore a simple learning rule in History ↗</a>
-      </details>
+      <div id="family" role="group" aria-label="Explore the nested fields">
+        <button>AI</button><i aria-hidden="true">→</i><button>Machine learning</button><i aria-hidden="true">→</i><button>Deep learning</button><i aria-hidden="true">→</i><button>LLMs</button>
+      </div>
+      <p id="meaning" aria-live="polite"></p>
+      <div class="further"><a href="index.html#cards">Train a perceptron ↗</a><a href="network.html">Inside a neuron ↗</a></div>
       <details>
         <summary>Sources and further reading</summary>
         <a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google · Training and inference ↗</a>
@@ -108,14 +78,20 @@
         <a href="https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens">OpenAI · Understanding and counting tokens ↗</a>
       </details>
     </aside>
+    <dialog id="more" aria-labelledby="more-title">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <div class="label">A closer look</div>
+      <h2 id="more-title"></h2>
+      <p></p><a></a>
+    </dialog>
     <article id="training" aria-labelledby="training-title">
       <div class="label">Experiment <span></span> Machine learning</div>
       <h2 id="training-title">Train <em>a tiny model</em></h2>
-      <p class="intro">Imagine six boats arriving at Uruk. Each time, the scribe writes “The boat carries…” and adds either <strong>barley</strong> or <strong>wool</strong>. Can a model learn which word usually comes next?</p>
+      <p class="intro">Six boats arrive at Uruk. Will the next record say “The boat carries <strong>barley</strong>” or “The boat carries <strong>wool</strong>”?</p>
       <div class="workbench">
         <div class="dataset">
           <h3>1. Choose the examples</h3>
-          <p>Each tile is one sentence ending. Select a tile to change its last word.</p>
+          <p>Tap a tile to swap its cargo.</p>
           <svg width="0" height="0" class="icons" aria-hidden="true">
             <defs>
               <symbol id="barley-icon" viewBox="0 0 64 64">
@@ -132,7 +108,7 @@
         </div>
         <div class="fit">
           <h3>2. Train the model</h3>
-          <p>The model starts out favoring wool. Each step compares its predictions with all six examples and adjusts one number.</p>
+          <p>Each step uses all six records to adjust one number.</p>
           <div class="forecast"><strong id="grain-score"></strong><strong id="wool-score"></strong></div>
           <div class="distribution" aria-hidden="true"><i></i></div>
           <div class="train-actions">
@@ -147,12 +123,12 @@
               <polyline/><circle r="4"/>
             </svg>
           </div>
-          <p class="caption">Lower loss means a closer fit to these examples. The graph restarts when the examples change.</p>
+          <p class="caption">Lower loss means a closer fit. Changing the records restarts this graph.</p>
         </div>
         <div class="curves">
           <div class="curve-intro">
             <h3>One number, two views</h3>
-            <p>Each step moves the bias along both horizontal axes. Follow the gold dots to see how a new bias changes the probability of barley and the cost of the model’s mistakes.</p>
+            <p>Move the bias. Watch the gold dots track probability and loss.</p>
             <small>Bias <span class="bias-value"></span></small>
             <button type="button" class="adjust">Train one step →</button>
           </div>
@@ -180,7 +156,7 @@
         <div class="inference">
           <div>
             <h3>3. Ask for the next word</h3>
-            <p>Use the most likely ending. This is inference. The model stays fixed.</p>
+            <p>Make a prediction with the weights frozen.</p>
           </div>
           <div class="completion">The boat carries <span>…</span></div>
           <button id="predict-word">Predict →</button>
@@ -189,19 +165,19 @@
       <p class="feedback" role="status" aria-atomic="true"></p>
       <details>
         <summary>What did the model actually learn?</summary>
-        <p>It learned the frequency of one ending for one fixed prompt. It knows nothing about boats. Change several examples to wool, then predict again <em>before</em> training. Only training changes what the model has learned.</p>
-        <p>An LLM learns from many different contexts and has many possible next tokens. It uses the same basic feedback loop of predicting, measuring error and adjusting parameters.</p>
+        <p>Change four tiles to wool. Predict again before training. Why does the prediction stay the same?</p>
+        <p>Only training changes the bias. This model learns the frequency of one ending for one prompt. An LLM learns from many contexts.</p>
       </details>
       <details>
         <summary>Follow the numbers through one step</summary>
-        <p>This is a one-parameter logistic model. The number it can change is called a bias, <i>b</i>. The sigmoid function converts it into the probability <i>p</i> of barley. Let <i>y</i> be the fraction of barley examples.</p>
+        <p>The sigmoid turns the bias <i>b</i> into a probability <i>p</i>. The share of barley records is <i>y</i>.</p>
         <div class="math"></div>
-        <p>We use average log loss, which penalizes confident mistakes. Its slope with respect to the bias is <i>p − y</i>. A training step moves against that slope with a learning rate of 1.5. This is gradient descent. The displayed values are rounded.</p>
+        <p>Gradient descent moves against the slope of the loss, <i>p − y</i>. The learning rate is 1.5. Values are rounded.</p>
         <p class="reading"><a href="https://developers.google.com/machine-learning/crash-course/logistic-regression/sigmoid-function">Sigmoid ↗</a>
         <a href="https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization">Log loss ↗</a>
         <a href="https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent">Gradient descent ↗</a></p>
       </details>
-      <a class="return-link" href="#country">Back to the LLM walkthrough ↑</a>
+      <a class="return-link" href="#walkthrough">Back to the LLM walkthrough ↑</a>
     </article>
   </main>
 </body>

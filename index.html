@@ -14,7 +14,7 @@
     @media(min-width:801px) and (min-aspect-ratio:6/5){.plate:empty + .copy{width:min(70vw,800px)}}
   </style></noscript>
   <link rel="stylesheet" href="atlas.css?v=3">
-  <link rel="stylesheet" href="overview.css">
+  <link rel="stylesheet" href="overview.css?v=2">
   <script defer src="book.js?v=3"></script>
   <script defer src="atlas.js?v=3"></script>
 </head>
@@ -38,50 +38,45 @@
       <div class="copy">
         <div class="label">Book I <span></span> The history of AI</div>
         <h1>Who taught <br>machines <br><em>to learn?</em></h1>
-        <p>Explore nine turning points through the people behind them, or follow the story from clay tablets to AI agents.</p>
-        <a class="start" href="#names"><span><svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M11 2V21M3 13L11 21L19 13"/></svg></span>Begin the story</a>
+        <p>Pick a chapter or follow the story from the very beginning.</p>
+        <a class="start" href="#names"><span><svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M11 2V21M3 13L11 21L19 13"/></svg></span>Start with the prologue</a>
       </div>
-      <div class="pioneers" role="group" aria-label="Nine milestones in machine learning. Select a portrait for the story and credits.">
-        <svg class="trail" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M50 50H250C315 50 315 150 250 150H50C-15 150 -15 250 50 250H250" pathLength="1"/>
-        </svg>
-        <button data-topic="babbage" aria-haspopup="dialog">
-          <img src="assets/archive/babbage.webp" alt="">
-          <span>1834</span><strong>Babbage</strong><small>Programmable engine</small>
-        </button>
-        <button data-topic="ada" aria-haspopup="dialog">
-          <img src="assets/archive/ada.webp" alt="">
-          <span>1843</span><strong>Lovelace</strong><small>Algorithms</small>
-        </button>
-        <button data-topic="warren" aria-haspopup="dialog">
-          <img src="assets/archive/mcculloch.webp" alt="">
-          <span>1943</span><strong>McCulloch</strong><small>Artificial neuron</small>
-        </button>
-        <button data-topic="turing" aria-haspopup="dialog">
-          <img src="assets/archive/turing.webp" alt="">
-          <span>1950</span><strong>Turing</strong><small>Imitation game</small>
-        </button>
-        <button data-topic="rosenblatt" aria-haspopup="dialog">
-          <img src="assets/archive/rosenblatt.webp" alt="">
-          <span>1958</span><strong>Rosenblatt</strong><small>Perceptron</small>
-        </button>
-        <button data-topic="hopfield" aria-haspopup="dialog">
-          <img src="assets/archive/hopfield.webp" alt="">
-          <span>1982</span><strong>Hopfield</strong><small>Associative memory</small>
-        </button>
-        <button data-topic="hinton" aria-haspopup="dialog">
-          <img src="assets/archive/hinton.webp" alt="">
-          <span>1986</span><strong>Hinton</strong><small>Backpropagation</small>
-        </button>
-        <button data-topic="lecun" aria-haspopup="dialog">
-          <img src="assets/archive/lecun.webp" alt="">
-          <span>1989</span><strong>LeCun</strong><small>Reading digits</small>
-        </button>
-        <button data-topic="bengio" aria-haspopup="dialog">
-          <img src="assets/archive/bengio.webp" alt="">
-          <span>2003</span><strong>Bengio</strong><small>Predicting words</small>
-        </button>
-      </div>
+      <nav class="chapter-map" aria-label="Eight chapters in the history of AI">
+        <svg class="trail wide" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M50 50H350C413 50 413 150 350 150H50"/></svg>
+        <svg class="trail slim" viewBox="0 0 200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M50 50H150C213 50 213 150 150 150H50C-13 150 -13 250 50 250H150C213 250 213 350 150 350H50"/></svg>
+        <a href="#scribe" style="--metal:#94411b;--enamel:#f2ca89">
+          <span class="seal"><svg viewBox="0 0 72 72" aria-hidden="true"><g transform="rotate(-12 36 36)"><rect x="14" y="9" width="43" height="55" rx="8" fill="#ca7949"/><rect x="16" y="9" width="40" height="51" rx="6" fill="#ffe1a9"/><path d="M22 25h28M22 37h28M22 50h28" opacity=".5"/><path d="M23 16h6l-3 6Zm12 0 7 3-7 3Zm10 0 5 2-5 4ZM24 29l6 3-6 2Zm10 0h6l-3 5Zm10 0h6l-3 5ZM23 41h5l-3 5Zm9 0h6l-3 5Zm10 0 7 3-7 2Z" fill="currentColor"/></g></svg><b>01</b></span>
+          <small>c. 3300–1550 BCE</small><strong>Clay records</strong>
+        </a>
+        <a href="#engine" style="--metal:#883e1b;--enamel:#efb779">
+          <span class="seal"><svg viewBox="0 0 72 72" aria-hidden="true"><g fill="#ffe3a7"><rect x="30" y="8" width="12" height="56" rx="2" transform="rotate(0 36 36)"/><rect x="30" y="8" width="12" height="56" rx="2" transform="rotate(45 36 36)"/><rect x="30" y="8" width="12" height="56" rx="2" transform="rotate(90 36 36)"/><rect x="30" y="8" width="12" height="56" rx="2" transform="rotate(135 36 36)"/><circle cx="36" cy="36" r="22"/><circle cx="36" cy="36" r="15" fill="#e69f56"/><path d="M21 36h30M36 21v30M25 25l22 22m0-22L25 47"/><circle cx="36" cy="36" r="6"/></g></svg><b>02</b></span>
+          <small>1834–1843</small><strong>The engine</strong>
+        </a>
+        <a href="#neuron" style="--metal:#ffda98;--enamel:#133d59">
+          <span class="seal"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M14 15C36 15 13 36 36 36M14 56C34 56 15 36 36 36M11 36H58"/><g fill="#25587b"><circle cx="13" cy="15" r="4"/><circle cx="11" cy="36" r="4"/><circle cx="13" cy="56" r="4"/><circle cx="59" cy="36" r="4"/></g><circle cx="36" cy="36" r="11" fill="currentColor"/><circle cx="36" cy="36" r="6" stroke="#154263"/><circle cx="36" cy="36" r="17" stroke-dasharray="2 6" opacity=".7"/></svg><b>03</b></span>
+          <small>1943–1956</small><strong>The neuron</strong>
+        </a>
+        <a href="#cards" style="--metal:#ffdc99;--enamel:#16393e">
+          <span class="seal"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="21" y="14" width="34" height="44" rx="4" transform="rotate(18 38 36)" fill="#2c5e65"/><g transform="rotate(-11 32 36)"><rect x="14" y="13" width="34" height="45" rx="4" fill="#ffe6aa"/><circle cx="31" cy="35" r="9" fill="#cf682d" stroke="#183640"/><path stroke="#183640" d="M19 18h6M37 53h6"/></g></svg><b>04</b></span>
+          <small>1958–1986</small><strong>The perceptron</strong>
+        </a>
+        <a href="#digits" style="--metal:#7fe5e6;--enamel:#0c3446">
+          <span class="seal"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M20 14h-6v8m38-8h6v8M14 50v8h6m38-8v8h-6"/><path stroke="#ffca7e" stroke-width="6" stroke-dasharray="1 6" stroke-linecap="square" d="M22 23h28L31 54"/><path d="M10 37h52" opacity=".8"/></svg><b>05</b></span>
+          <small>1989–2012</small><strong>Reading digits</strong>
+        </a>
+        <a href="#attention" style="--metal:#d3c7ff;--enamel:#242351">
+          <span class="seal"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M14 46Q36 -10 58 46M29 46Q44 10 58 46M44 46Q51 26 58 46"/><path d="M14 56h45" opacity=".45"/><g fill="currentColor"><circle cx="14" cy="46" r="4"/><circle cx="29" cy="46" r="4"/><circle cx="44" cy="46" r="4"/><circle cx="58" cy="46" r="5" fill="#ffb571"/></g></svg><b>06</b></span>
+          <small>2003–2017</small><strong>Attention</strong>
+        </a>
+        <a href="#llm" style="--metal:#92e8ff;--enamel:#14223e">
+          <span class="seal"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M15 16h42a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H36L21 60V50h-6a5 5 0 0 1-5-5V21a5 5 0 0 1 5-5Z" fill="#223955"/><path d="M19 27h13m6 0h14M19 38h8m6 0h8" stroke-width="4"/><path d="M48 34v9" stroke="#ffb36e" stroke-width="3"/></svg><b>07</b></span>
+          <small>2018–2022</small><strong>Language models</strong>
+        </a>
+        <a href="#final" style="--metal:#ffb47c;--enamel:#251c34">
+          <span class="seal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="23" stroke-dasharray="1 5"/><path d="M24 13A26 26 0 0 1 62 35l-6-6m6 6 4-7M48 59A26 26 0 0 1 10 37l6 6m-6-6-4 7"/><path d="m45 21-4 19-14 11 4-19Z" fill="#ffd7a3"/><circle cx="36" cy="36" r="3" fill="#251c34"/></svg><b>08</b></span>
+          <small>Since 2022</small><strong>AI agents</strong>
+        </a>
+      </nav>
     </section>
     <section id="names" data-name="The gift of names" class="night" style="--paper:#060916;--accent:#ffcb90">
       <div class="plate"></div>
