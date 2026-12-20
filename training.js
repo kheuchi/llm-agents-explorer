@@ -14,6 +14,56 @@
   const percent = n => (n * 100).toFixed(1) + '%';
   const rounded = n => n.toFixed(3);
 
+  // Both markers follow the same parameter, including intermediate steps.
+  const plots = [...panel.querySelectorAll('.curve svg')];
+  let animation;
+  function showCurves(path) {
+    cancelAnimationFrame(animation);
+    const target = fraction();
+    const range = Math.max(4, Math.ceil(Math.max(...path.map(Math.abs))));
+    const sigmoid = b => 1 / (1 + Math.exp(-b));
+    const error = b => Math.log1p(Math.exp(b)) - target*b;
+    const ceiling = Math.max(error(-range), error(range));
+    const functions = [sigmoid, b => error(b) / ceiling];
+    const x = b => 190 + b/range*154;
+    const y = value => 145 - 124*value;
+    plots.forEach((svg,i) => {
+      const curve = functions[i];
+      const points = Array.from({length:161}, (_,n) => {
+        const b = (n/80-1)*range;
+        return [x(b),y(curve(b))];
+      });
+      svg.querySelector('polyline').setAttribute('points', points.join(' '));
+      svg.querySelector('.low').textContent = '−' + range;
+      svg.querySelector('.high').textContent = '+' + range;
+      svg.querySelector('.top').textContent = i ? ceiling.toFixed(1) : '1';
+    });
+    function frame(b) {
+      plots.forEach((svg,i) => {
+        const px = x(b), py = y(functions[i](b));
+        svg.querySelector('circle').setAttribute('cx',px);
+        svg.querySelector('circle').setAttribute('cy',py);
+        svg.querySelector('.guide').setAttribute('d','M36 '+py+'H'+px+'V145');
+      });
+      get('.bias-value').textContent = rounded(b);
+      get('.prob-value').textContent = percent(sigmoid(b));
+      get('.loss-value').textContent = rounded(error(b));
+    }
+    if (path.length===1 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      frame(bias);
+      return;
+    }
+    const start = performance.now();
+    function slide(now) {
+      const progress = Math.min(1, (now-start)/(path.length===2 ? 520 : 1400));
+      const part = Math.max(0,progress)*(path.length-1);
+      const n = Math.min(path.length-2,Math.floor(part));
+      frame(path[n]+(path[n+1]-path[n])*(part-n));
+      if (progress<1) animation = requestAnimationFrame(slide);
+    }
+    animation = requestAnimationFrame(slide);
+  }
+
   function drawLoss() {
     // Keep a stable vertical scale for the current set of examples.
     const max = Math.max(losses[0], 0.01);
@@ -47,6 +97,7 @@
       'Next bias = b − 1.5 × (p − y) ≈ ' + rounded(nextBias())
     ].join('\n');
     drawLoss();
+    showCurves([bias]);
     get('.feedback').textContent = message;
   }
 
@@ -82,8 +133,10 @@
 
   function train(n) {
     const before = probability();
+    const path = [bias];
     for (let i = 0; i < n; i++) {
       bias = nextBias();
+      path.push(bias);
       steps++;
       losses.push(loss());
     }
@@ -94,8 +147,10 @@
     update(report + (Math.abs(fraction() - p) < 0.005
       ? 'That’s close to the examples. Change a few endings and try again.'
       : 'The model is moving toward the share of barley in your examples, ' + percent(fraction()) + '.'));
+    showCurves(path);
   }
 
+  get('.adjust').addEventListener('click', () => train(1));
   get('#one').addEventListener('click', () => train(1));
   get('#ten').addEventListener('click', () => train(10));
   get('#restart').addEventListener('click', reset);

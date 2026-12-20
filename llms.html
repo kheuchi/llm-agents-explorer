@@ -8,8 +8,10 @@
   <link rel="icon" href="assets/sun.svg">
   <link rel="stylesheet" href="book.css?v=4">
   <link rel="stylesheet" href="llms.css?v=2">
-  <script defer src="llms.js"></script>
-  <script defer src="training.js"></script>
+  <link rel="stylesheet" href="cinema.css">
+  <script defer src="llms.js?v=3"></script>
+  <script defer src="signals.js"></script>
+  <script defer src="training.js?v=2"></script>
 </head>
 <body>
   <header>
@@ -23,10 +25,18 @@
   <main>
     <div class="label">Book II <span></span> Language models</div>
     <h1>From question <em>to answer</em></h1>
-    <p class="lead">Choose a country, then explore how a large language model (LLM) answers.</p>
+    <p class="lead">Choose a country, then press Play or drag through the model’s reply.</p>
     <div class="question">
       <label for="country">What is the capital of</label>
       <select id="country" aria-label="Choose a country for the capital question"><option>Senegal</option><option>Japan</option><option>Italy</option></select><span>?</span>
+    </div>
+    <div class="theater" role="group" aria-label="Animated model walkthrough">
+      <canvas aria-label="Illustrative token connections and simulated next-word probabilities. The selected step is explained below."></canvas>
+      <div class="transport">
+        <button type="button">▶ Play</button>
+        <input type="range" min="0" max="5000" value="0" aria-label="Animation position">
+        <output>The question enters</output>
+      </div>
     </div>
     <nav class="route" aria-label="Steps in generating an answer">
       <button aria-pressed="true" aria-controls="inspect">
@@ -71,7 +81,7 @@
       </div>
     </article>
     <p class="note">Guided simulation. Token splits and probabilities are illustrative. No live language model or search engine is connected. <a href="#primer">Where does ML fit? ↓</a></p>
-    <noscript><style>.route,.question,#inspect,.note,#training,.primer-link{display:none}</style>Enable JavaScript to try the walkthrough and training experiment. The background reading below is available without scripts.</noscript>
+    <noscript><style>.theater,.route,.question,#inspect,.note,#training,.primer-link{display:none}</style>Enable JavaScript to try the walkthrough and training experiment. The background reading below is available without scripts.</noscript>
     <aside id="primer">
       <h2>Where does machine learning fit?</h2>
       <p>Artificial intelligence is the broad field. <strong>Machine learning (ML)</strong> is a way to build AI systems by letting them learn patterns from examples. Deep learning uses neural networks with many layers. Modern large language models (LLMs) are one application of deep learning.</p>
@@ -128,6 +138,34 @@
             </svg>
           </div>
           <p class="caption">Lower loss means a closer fit to these examples. The graph restarts when the examples change.</p>
+        </div>
+        <div class="curves">
+          <div class="curve-intro">
+            <h3>One number, two views</h3>
+            <p>Each step moves the bias along both horizontal axes. Follow the gold dots to see how a new bias changes the probability of barley and the cost of the model’s mistakes.</p>
+            <small>Bias <span class="bias-value"></span></small>
+            <button type="button" class="adjust">Train one step →</button>
+          </div>
+          <div class="curve">
+            <h4>Barley probability <span class="prob-value"></span></h4>
+            <svg viewBox="0 0 360 180" role="img" aria-label="Sigmoid curve of barley probability versus bias">
+              <path class="axes" d="M36 21V145H344M190 21V145M36 83H344"/>
+              <text class="top" x="14" y="26"></text><text x="14" y="149">0</text>
+              <text class="low" x="36" y="166"></text><text x="190" y="166">0</text>
+              <text class="high" x="344" y="166"></text>
+              <polyline/><path class="guide"/><circle r="5"/>
+            </svg>
+          </div>
+          <div class="curve">
+            <h4>Average loss <span class="loss-value"></span></h4>
+            <svg viewBox="0 0 360 180" role="img" aria-label="Average log loss of the six examples versus bias">
+              <path class="axes" d="M36 21V145H344M190 21V145M36 83H344"/>
+              <text class="top" x="14" y="26"></text><text x="14" y="149">0</text>
+              <text class="low" x="36" y="166"></text><text x="190" y="166">0</text>
+              <text class="high" x="344" y="166"></text>
+              <polyline/><path class="guide"/><circle r="5"/>
+            </svg>
+          </div>
         </div>
         <div class="inference">
           <div>

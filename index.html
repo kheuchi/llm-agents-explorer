@@ -14,6 +14,7 @@
     @media(min-width:801px) and (min-aspect-ratio:6/5){.plate:empty + .copy{width:min(70vw,800px)}}
   </style></noscript>
   <link rel="stylesheet" href="atlas.css?v=3">
+  <link rel="stylesheet" href="overview.css">
   <script defer src="book.js?v=3"></script>
   <script defer src="atlas.js?v=3"></script>
 </head>
@@ -35,10 +36,51 @@
     <section id="debut" class="opening" style="--paper:#fbead4">
       <div class="plate"><img src="assets/art/rivers.webp" fetchpriority="high" alt=""></div>
       <div class="copy">
-        <div class="label">Book I <span></span> Origins</div>
-        <h1>The history of<br>artificial<br><em>intelligence</em></h1>
-        <p>From clay tablets to AI agents, how did machines learn to learn?</p>
-        <a class="start" href="#names"><span><svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M11 2V21M3 13L11 21L19 13"/></svg></span>Scroll to begin</a>
+        <div class="label">Book I <span></span> The history of AI</div>
+        <h1>Who taught <br>machines <br><em>to learn?</em></h1>
+        <p>Explore nine turning points through the people behind them, or follow the story from clay tablets to AI agents.</p>
+        <a class="start" href="#names"><span><svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M11 2V21M3 13L11 21L19 13"/></svg></span>Begin the story</a>
+      </div>
+      <div class="pioneers" role="group" aria-label="Nine milestones in machine learning. Select a portrait for the story and credits.">
+        <svg class="trail" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 50H250C315 50 315 150 250 150H50C-15 150 -15 250 50 250H250" pathLength="1"/>
+        </svg>
+        <button data-topic="babbage" aria-haspopup="dialog">
+          <img src="assets/archive/babbage.webp" alt="">
+          <span>1834</span><strong>Babbage</strong><small>Programmable engine</small>
+        </button>
+        <button data-topic="ada" aria-haspopup="dialog">
+          <img src="assets/archive/ada.webp" alt="">
+          <span>1843</span><strong>Lovelace</strong><small>Algorithms</small>
+        </button>
+        <button data-topic="warren" aria-haspopup="dialog">
+          <img src="assets/archive/mcculloch.webp" alt="">
+          <span>1943</span><strong>McCulloch</strong><small>Artificial neuron</small>
+        </button>
+        <button data-topic="turing" aria-haspopup="dialog">
+          <img src="assets/archive/turing.webp" alt="">
+          <span>1950</span><strong>Turing</strong><small>Imitation game</small>
+        </button>
+        <button data-topic="rosenblatt" aria-haspopup="dialog">
+          <img src="assets/archive/rosenblatt.webp" alt="">
+          <span>1958</span><strong>Rosenblatt</strong><small>Perceptron</small>
+        </button>
+        <button data-topic="hopfield" aria-haspopup="dialog">
+          <img src="assets/archive/hopfield.webp" alt="">
+          <span>1982</span><strong>Hopfield</strong><small>Associative memory</small>
+        </button>
+        <button data-topic="hinton" aria-haspopup="dialog">
+          <img src="assets/archive/hinton.webp" alt="">
+          <span>1986</span><strong>Hinton</strong><small>Backpropagation</small>
+        </button>
+        <button data-topic="lecun" aria-haspopup="dialog">
+          <img src="assets/archive/lecun.webp" alt="">
+          <span>1989</span><strong>LeCun</strong><small>Reading digits</small>
+        </button>
+        <button data-topic="bengio" aria-haspopup="dialog">
+          <img src="assets/archive/bengio.webp" alt="">
+          <span>2003</span><strong>Bengio</strong><small>Predicting words</small>
+        </button>
       </div>
     </section>
     <section id="names" data-name="The gift of names" class="night" style="--paper:#060916;--accent:#ffcb90">

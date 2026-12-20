@@ -15,7 +15,7 @@ const back = document.querySelector('#back');
 const forward = document.querySelector('#forward');
 let position = 0;
 
-function showStep(step) {
+function showStep(step, fromAnimation = false) {
   const name = country.value;
   const stepChanged = position !== step;
   const {city, scores} = examples[name];
@@ -79,10 +79,12 @@ function showStep(step) {
   back.disabled = step === 0;
   forward.textContent = step === stages.length - 1 ? 'Start again ↺' : 'Next step →';
 
+  if (fromAnimation) return;
+  document.querySelector('.theater').dispatchEvent(new Event('seekstep'));
   // Keep the new diagram in view after moving on from a long explanation.
   if (stepChanged && (diagram.getBoundingClientRect().top < 0 ||
       explanation.querySelector('h2').getBoundingClientRect().bottom > innerHeight)) {
-    document.querySelector('.route').scrollIntoView({block: 'start'});
+    document.querySelector('.route').scrollIntoView({block: 'center'});
   }
 }
 

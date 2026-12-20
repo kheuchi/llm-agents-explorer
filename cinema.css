@@ -1,0 +1,51 @@
+main{margin-top:12px}
+h1{font-size:clamp(44px,5vw,76px)}
+.question{margin:18px 0}
+.theater{position:relative;overflow:hidden;border:1px solid #78bfc942;border-radius:14px;background:radial-gradient(ellipse at 38% 38%,#13385570,transparent 58%),#040c16}
+.theater canvas{display:block;width:100%;aspect-ratio:1060/346}
+.transport{display:flex;align-items:center;gap:22px;border-top:1px solid var(--rule);padding:10px 24px;background:#102131}
+.transport input{min-width:0;flex:1;cursor:pointer;accent-color:var(--accent);height:34px}
+.transport button{font-weight:600;min-width:90px;color:var(--accent);height:44px}
+.transport output{font:14px var(--mono);color:var(--mint);width:26ch}
+.route{margin:16px 0 0;padding-bottom:16px;gap:20px}
+.route button{min-height:54px;flex-direction:row;font-size:15px}
+.route button svg{width:37px}
+.route button+button:before{width:20px}
+@media(max-width:850px){
+  .route button{font-size:13px}
+  .route button svg{display:none}
+}
+@media(max-width:705px){
+  .theater canvas{aspect-ratio:470/500}
+  .transport{flex-wrap:wrap;gap:0 12px;padding:8px 14px}
+  .transport output{order:-1;width:100%;font-size:13px;text-align:center;padding:6px 0}
+  .transport button{min-width:75px;font-size:15px}
+  .route{gap:4px;grid-template-columns:1fr 1fr 1.55fr 1fr 1fr}
+  .route button{font-size:clamp(11px,3vw,15px)}
+  .route button+button:before,.route button+button:after{display:none}
+}
+@media(max-width:375px){.route button{font-size:10px}}
+.curves{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.1fr 1.1fr;gap:24px;padding:26px;align-items:center;background:radial-gradient(ellipse at 70% 50%,#132739,#050f1b);border-block:1px solid var(--rule)}
+.curve-intro p{font-size:15px}
+.curve-intro small{display:block;margin:10px 0}
+.adjust{font-weight:600;color:var(--mint);padding:9px 0;border-bottom:1px solid}
+.curve h4{display:flex;justify-content:space-between;font-weight:400;margin:0 0 6px}
+.curve span{font-family:var(--mono);color:var(--accent)}
+.curve svg{display:block;width:100%;fill:none}
+.curve text{fill:#b5cbc9;font:13px var(--mono);text-anchor:middle}
+.axes{stroke:#829cb865}
+.curve polyline{stroke:#77eaff;stroke-width:2.5;filter:drop-shadow(0 0 4px #52ccff99)}
+.curve circle{fill:#ffcc72;filter:drop-shadow(0 0 5px #ffae46)}
+.guide{stroke:#ffcc72;stroke-dasharray:4 4}
+@media(max-width:920px){
+ .curves{grid-template-columns:1fr 1fr}
+ .curve-intro{grid-column:1/-1}
+}
+@media(max-width:640px){
+ .curves{grid-template-columns:100%;padding:18px}
+ main{margin-top:5px}
+ .lead{font-size:15px}
+ .question{margin:12px 0}
+ h1{font-size:clamp(34px,10.4vw,59px)}
+ .transport{padding-block:4px}
+}
