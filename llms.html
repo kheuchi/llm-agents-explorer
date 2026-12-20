@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/sun.svg">
   <link rel="stylesheet" href="book.css?v=4">
   <link rel="stylesheet" href="llms.css?v=2">
-  <link rel="stylesheet" href="cinema.css">
+  <link rel="stylesheet" href="cinema.css?v=2">
   <script defer src="llms.js?v=3"></script>
   <script defer src="signals.js"></script>
   <script defer src="training.js?v=2"></script>
@@ -24,7 +24,16 @@
   </header>
   <main>
     <div class="label">Book II <span></span> Language models</div>
-    <h1>From question <em>to answer</em></h1>
+    <div class="lesson-heading">
+      <h1>From question <em>to answer</em></h1>
+      <a class="open-lab" href="network.html">
+        <svg viewBox="0 0 36 30" aria-hidden="true">
+          <path d="M5 8L18 4L31 15L18 26L5 22L18 15L5 8L18 26M5 22L18 4M18 15H31"/>
+          <circle cx="5" cy="8" r="3"/><circle cx="5" cy="22" r="3"/><circle cx="18" cy="4" r="3"/><circle cx="18" cy="15" r="3"/><circle cx="18" cy="26" r="3"/><circle cx="31" cy="15" r="3"/>
+        </svg>
+        Explore a network in 3D →
+      </a>
+    </div>
     <p class="lead">Choose a country, then press Play or drag through the model’s reply.</p>
     <div class="question">
       <label for="country">What is the capital of</label>
@@ -85,6 +94,7 @@
     <aside id="primer">
       <h2>Where does machine learning fit?</h2>
       <p>Artificial intelligence is the broad field. <strong>Machine learning (ML)</strong> is a way to build AI systems by letting them learn patterns from examples. Deep learning uses neural networks with many layers. Modern large language models (LLMs) are one application of deep learning.</p>
+      <a href="network.html">Step inside a 3D network and adjust a neuron’s weights →</a>
       <details>
         <summary>Training and answering are different jobs</summary>
         <p>During <strong>training</strong>, a language model makes predictions, measures its mistakes and adjusts the numbers inside it, called weights. During ordinary <strong>inference</strong>, the model uses those learned weights to answer. Its context grows as it writes, even though its weights stay fixed.</p>
