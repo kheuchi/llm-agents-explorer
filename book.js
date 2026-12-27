@@ -63,12 +63,13 @@ function emblem(index) {
   if (index < 11) return '<rect x="-8" y="-8" width="16" height="16"/><path class="solid" d="M-4 -4h8v8h-8z"/>';
   if (index < 13) return '<path d="M0 -10L-8 6H8Z"/>' + [[0,-10],[-8,6],[8,6]].map(([x,y]) =>
     '<circle cx="' + x + '" cy="' + y + '" r="3.5" class="solid"/>').join('');
+  if (index === 15) return '<path class="solid" d="M0 -14L3 -3L14 0L3 3L0 14L-3 3L-14 0L-3 -3Z"/>';
   return '<rect x="-13" y="-10" width="26" height="20" rx="4"/><path d="M-6 0H6M2 -4L6 0L2 4"/>';
 }
 function trace(scene, position) {
   // The line changes material with the subject, independent of chapter numbering.
   const era = {debut:0, names:1, scribe:2, engine:4, neuron:5, cards:7,
-    digits:9, attention:12, llm:13, final:14};
+    digits:9, attention:12, llm:13, agents:14, final:15};
   const index = era[scene.section.id] ?? position;
   const {section, path, thread, height} = scene;
   const w = section.clientWidth;
@@ -270,6 +271,7 @@ for (const button of all('.sources')) {
 for (const button of all('.more')) {
   const story = document.getElementById(button.getAttribute('aria-controls'));
   button.onclick = () => {
+    GUIDES.restart(story);
     story.showModal();
     story.scrollTop = 0;
   };
@@ -303,107 +305,6 @@ $('.film-link').onclick = () => {
 film.addEventListener('close', () => {
   $('.player', film).replaceChildren();
   if (audio) audio.resume();
-});
-
-// Small experiments. All values and examples are local.
-const inputs = all('.switches button');
-const wires = all('.board path');
-const lamp = $('.lamp');
-function threshold() {
-  let total = 0;
-  inputs.forEach((button, i) => {
-    const on = button.getAttribute('aria-pressed') === 'true';
-    wires[i].classList.toggle('on', on);
-    if (on) total++;
-  });
-  const fires = total >= 2;
-  wires[3].classList.toggle('on', fires);
-  lamp.classList.toggle('on', fires);
-  lamp.textContent = Number(fires);
-  $('.circuit output').textContent = total + ' of 3 signals · neuron ' + (fires ? 'active' : 'inactive');
-}
-inputs.forEach(button => button.onclick = () => {
-  button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
-  threshold();
-});
-threshold();
-
-const training = $('.machine .action');
-const weights = [1, -1];
-const side = ['left', 'right'];
-let trial = 0;
-let corrected = false;
-function displayCard() {
-  const target = trial % 2;
-  const guess = Number(weights[target] > 0);
-  $('.ticket i').style.left = target ? '75%' : '25%';
-  $('.ticket').setAttribute('aria-label', 'Mark on the ' + side[target]);
-  let result = 'Model prediction: ' + side[guess];
-  if (corrected) {
-    if (guess !== target) {
-      weights[target] += target - guess;
-      result = 'Incorrect. Mark on the ' + side[target] + '. Weight ' + (target ? 'R increases.' : 'L decreases.');
-    } else result = 'Correct! The weights stay the same.';
-  }
-  all('.weights span').forEach((el,i) => el.textContent = (i ? 'R' : 'L') + ' · ' + (weights[i] > 0 ? '+' : '') + weights[i]);
-  $('.machine output').textContent = result;
-  training.textContent = corrected ? (trial === 5 ? 'Start over' : 'Next card') : 'Reveal the answer';
-}
-training.onclick = () => {
-  if (corrected && ++trial === 6) {
-    trial = 0;
-    weights.splice(0, 2, 1, -1);
-  }
-  corrected = !corrected;
-  displayCard();
-};
-displayCard();
-
-const examples = [
-  {milk:68, water:17, tea:9, other:6},
-  {sofa:55, bed:28, rug:12, other:5},
-  {mouse:71, fly:15, ball:8, other:6}
-];
-const sentence = $('#sentence');
-sentence.onchange = () => {
-  $('.bars').innerHTML = Object.entries(examples[sentence.selectedIndex]).map(([word,p]) =>
-    '<div>' + word + '<i style="width:' + p + '%"></i>' + p + ' %</div>').join('');
-};
-sentence.onchange();
-
-function choice(root, change) {
-  const options = all(root + ' .options button');
-  options.forEach((button, i) => button.onclick = () => {
-    options.forEach(el => el.setAttribute('aria-pressed', button === el));
-    change(i);
-  });
-  options[0].click();
-}
-choice('.context', index => {
-  $('.context').classList.toggle('alt', !!index);
-  $('.tokens b:last-child').textContent = index ? 'loans' : 'fishing';
-  $('.context output').textContent = index ? 'Loans suggest a financial institution.' : 'Fishing suggests a riverbank.';
-});
-const text = ['The', ' sky', ' over', ' Dakar', ' is', ' a', ' clear', ' bright', ' blue', '.'];
-const stream = $('.stream');
-const advance = $('.predict .action');
-function predict(n) {
-  stream.replaceChildren(...text.slice(0,n).map(t => {
-    const box = document.createElement('span');
-    box.textContent = t;
-    return box;
-  }));
-  advance.disabled = n === text.length;
-  $('.predict output').textContent = n + ' tokens in context' + (advance.disabled ? ' · end of sentence' : '');
-}
-advance.onclick = () => predict(stream.children.length + 1);
-$('.predict .reset').onclick = () => predict(2);
-$('.compare').onclick = () => $('#weather').showModal();
-choice('#weather', index => {
-  const steps = index ? ['Question', 'LLM', 'Weather service', 'LLM', 'Answer'] : ['Question', 'LLM', 'Answer'];
-  const message = index ? 'The agent asks the service about Dakar. Suppose the tool returns “26 °C, overcast.” The model can now cite that reading in its answer.' :
-    'The model can describe the climate in Dakar. Without a recent observation, it cannot verify the current temperature.';
-  $('#route').innerHTML = '<ol>' + steps.map(step => '<li>' + step + '</li>').join('') + '</ol><p>' + message + '</p>';
 });
 
 // Opt-in ambient chord. The acoustic texture follows the current era.

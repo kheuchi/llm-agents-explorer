@@ -4,19 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The History of Artificial Intelligence — LLM &amp; Agents</title>
-  <meta name="description" content="An illustrated history of AI, from the clay tablets of Sumer to AI agents. Explore neural networks, attention and language models with interactive diagrams.">
+  <meta name="description" content="An illustrated history of AI, from the first written records to AI agents, robots and open questions about the future. Written for beginners, with real photos and simple step-by-step guides.">
   <link rel="icon" href="assets/sun.svg">
   <link rel="preload" href="assets/fonts/eb-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="book.css?v=3">
+  <link rel="stylesheet" href="book.css?v=4">
   <noscript><style>
-    .tools,.demo,.links{display:none}
+    .tools,.draw,.links button,.stop .topic{display:none}
     .night{--indent:9vw}
     @media(min-width:801px) and (min-aspect-ratio:6/5){.plate:empty + .copy{width:min(70vw,800px)}}
   </style></noscript>
-  <link rel="stylesheet" href="atlas.css?v=3">
-  <link rel="stylesheet" href="overview.css?v=2">
-  <script defer src="book.js?v=3"></script>
-  <script defer src="atlas.js?v=3"></script>
+  <link rel="stylesheet" href="atlas.css?v=5">
+  <link rel="stylesheet" href="overview.css?v=3">
+  <script defer src="guides.js"></script>
+  <script defer src="book.js?v=5"></script>
+  <script defer src="entries.js"></script>
+  <script defer src="atlas.js?v=5"></script>
 </head>
 <body>
   <header>
@@ -38,15 +40,19 @@
       <div class="copy">
         <div class="label">Book I <span></span> The history of AI</div>
         <h1>Who taught <br>machines <br><em>to learn?</em></h1>
-        <p>Pick a chapter or follow the story from the very beginning.</p>
+        <p>You don’t need to know anything about AI. Start with the prologue and go at your own pace, or pick a chapter.</p>
         <a class="start" href="#names"><span><svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M11 2V21M3 13L11 21L19 13"/></svg></span>Start with the prologue</a>
       </div>
-      <nav class="chapter-map" aria-label="Eight chapters in the history of AI">
-        <svg class="trail wide" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M50 50H350C413 50 413 150 350 150H50"/></svg>
-        <svg class="trail slim" viewBox="0 0 200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M50 50H150C213 50 213 150 150 150H50C-13 150 -13 250 50 250H150C213 250 213 350 150 350H50"/></svg>
+      <nav class="chapter-map" aria-label="The prologue and nine chapters in the history of AI">
+        <svg class="trail wide" viewBox="0 0 500 200" preserveAspectRatio="none" aria-hidden="true"><path d="M50 50H450C513 50 513 150 450 150H50"/></svg>
+        <svg class="trail slim" viewBox="0 0 200 500" preserveAspectRatio="none" aria-hidden="true"><path d="M50 50H150C213 50 213 150 150 150H50C-13 150 -13 250 50 250H150C213 250 213 350 150 350H50C-13 350 -13 450 50 450H150"/></svg>
+        <a href="#names" style="--metal:#ffd9a6;--enamel:#0b1030">
+          <span class="seal"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M36 10 39 31 60 36 39 41 36 62 33 41 12 36 33 31Z" fill="currentColor"/><path d="m24 24 24 24m0-24L24 48" opacity=".45"/><g fill="currentColor" stroke="none"><circle cx="17" cy="19" r="2"/><circle cx="55" cy="16" r="1.6"/><circle cx="57" cy="54" r="2.2"/><circle cx="19" cy="56" r="1.5"/><circle cx="46" cy="9" r="1"/><circle cx="9" cy="45" r="1.2"/></g></svg></span>
+          <small>Prologue</small><strong>The gift of names</strong>
+        </a>
         <a href="#scribe" style="--metal:#94411b;--enamel:#f2ca89">
           <span class="seal"><svg viewBox="0 0 72 72" aria-hidden="true"><g transform="rotate(-12 36 36)"><rect x="14" y="9" width="43" height="55" rx="8" fill="#ca7949"/><rect x="16" y="9" width="40" height="51" rx="6" fill="#ffe1a9"/><path d="M22 25h28M22 37h28M22 50h28" opacity=".5"/><path d="M23 16h6l-3 6Zm12 0 7 3-7 3Zm10 0 5 2-5 4ZM24 29l6 3-6 2Zm10 0h6l-3 5Zm10 0h6l-3 5ZM23 41h5l-3 5Zm9 0h6l-3 5Zm10 0 7 3-7 2Z" fill="currentColor"/></g></svg><b>01</b></span>
-          <small>c. 3300–1550 BCE</small><strong>Clay records</strong>
+          <small>Before 1500 CE</small><strong>Ancient worlds</strong>
         </a>
         <a href="#engine" style="--metal:#883e1b;--enamel:#efb779">
           <span class="seal"><svg viewBox="0 0 72 72" aria-hidden="true"><g fill="#ffe3a7"><rect x="30" y="8" width="12" height="56" rx="2" transform="rotate(0 36 36)"/><rect x="30" y="8" width="12" height="56" rx="2" transform="rotate(45 36 36)"/><rect x="30" y="8" width="12" height="56" rx="2" transform="rotate(90 36 36)"/><rect x="30" y="8" width="12" height="56" rx="2" transform="rotate(135 36 36)"/><circle cx="36" cy="36" r="22"/><circle cx="36" cy="36" r="15" fill="#e69f56"/><path d="M21 36h30M36 21v30M25 25l22 22m0-22L25 47"/><circle cx="36" cy="36" r="6"/></g></svg><b>02</b></span>
@@ -72,9 +78,13 @@
           <span class="seal"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M15 16h42a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H36L21 60V50h-6a5 5 0 0 1-5-5V21a5 5 0 0 1 5-5Z" fill="#223955"/><path d="M19 27h13m6 0h14M19 38h8m6 0h8" stroke-width="4"/><path d="M48 34v9" stroke="#ffb36e" stroke-width="3"/></svg><b>07</b></span>
           <small>2018–2022</small><strong>Language models</strong>
         </a>
+        <a href="#agents" style="--metal:#8fe3b4;--enamel:#0d2f33">
+          <span class="seal"><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M56 27A22 22 0 1 0 57 43"/><path d="m58 16-1 12-12-2"/><path d="m26 37 8 8 14-18" stroke="#ffcf8f" stroke-width="4"/></svg><b>08</b></span>
+          <small>2022–2026</small><strong>Agents and proofs</strong>
+        </a>
         <a href="#final" style="--metal:#ffb47c;--enamel:#251c34">
-          <span class="seal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="23" stroke-dasharray="1 5"/><path d="M24 13A26 26 0 0 1 62 35l-6-6m6 6 4-7M48 59A26 26 0 0 1 10 37l6 6m-6-6-4 7"/><path d="m45 21-4 19-14 11 4-19Z" fill="#ffd7a3"/><circle cx="36" cy="36" r="3" fill="#251c34"/></svg><b>08</b></span>
-          <small>Since 2022</small><strong>AI agents</strong>
+          <span class="seal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="23" stroke-dasharray="1 5"/><path d="M24 13A26 26 0 0 1 62 35l-6-6m6 6 4-7M48 59A26 26 0 0 1 10 37l6 6m-6-6-4 7"/><path d="m45 21-4 19-14 11 4-19Z" fill="#ffd7a3"/><circle cx="36" cy="36" r="3" fill="#251c34"/></svg><b>09</b></span>
+          <small>From here</small><strong>What comes next</strong>
         </a>
       </nav>
     </section>
@@ -83,8 +93,9 @@
       <div class="copy">
         <div class="label">Prologue <span></span> Language</div>
         <h2>What’s in <em>a name?</em></h2>
-        <p>In the <a href="https://quran.com/2/31" target="_blank" rel="noopener">Quran (2:31)</a>, God Almighty teaches Adam the names of things. In <a href="https://bible.usccb.org/bible/genesis/2" target="_blank" rel="noopener">Genesis (2:19–20)</a>, Adam gives names to the animals.</p>
-        <p>With a name, we can speak of something we can’t see. How could we pass its meaning on to someone we’ll never meet?</p>
+        <p>In the <a href="https://quran.com/2/31" target="_blank" rel="noopener">Quran (2:31)</a>, God Almighty teaches Adam the names of things.</p>
+        <p>In <a href="https://bible.usccb.org/bible/genesis/2" target="_blank" rel="noopener">Genesis (2:19–20)</a>, Adam gives names to the animals.</p>
+        <p class="aside">Say “lion,” and people know what you mean. No lion needs to be there. Writing goes further. It carries our words to people far away, and to people not yet born. That’s where our story starts.</p>
         <div class="links"><button class="sources" aria-haspopup="dialog">Sources</button><a href="#scribe">Begin the timeline ↓</a></div>
         <small class="photo-credit"><a href="https://esawebb.org/images/webb-first-deep-field/" target="_blank" rel="noopener">Webb’s First Deep Field · NASA, ESA, CSA, and STScI</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small>
         <template>
@@ -95,22 +106,46 @@
         </template>
       </div>
     </section>
-    <section id="scribe" data-name="Sumer, Babylonia and Egypt" class="parchment" style="--paper:#fae7cd;--accent:#a8371b">
+    <section id="scribe" data-name="Ancient worlds" class="touring parchment" style="--paper:#fae7cd;--accent:#a8371b">
       <div class="plate"><img loading="lazy" decoding="async" src="assets/art/scribe.webp" alt=""></div>
       <div class="copy">
-        <div class="label">01 <span></span> c. 3300–1550 BCE</div>
-        <h2>When clay <em>remembers</em></h2>
-        <p>Imagine a boat loaded with barley docking at Uruk in the land of Sumer. How will anyone remember the shipment after the boat leaves? Around 3300 BCE, scribes press numbers and signs into <button class="topic" aria-haspopup="dialog" data-topic="clay">clay tablets</button>.</p>
-        <p>Much later, a <button class="topic" aria-haspopup="dialog" data-topic="square">Babylonian tablet</button> records the length of a square’s diagonal. In Egypt, the <button class="topic" aria-haspopup="dialog" data-topic="papyrus">Rhind papyrus</button> shows how to work through a calculation step by step. A person can now pass a method on to someone else. Could a machine follow it too?</p>
+        <div class="label">01 <span></span> Before 1500 CE</div>
+        <h2>Did they <em>see it coming?</em></h2>
+        <p>Did people in the ancient world plan to build thinking machines? As far as we know, no.</p>
+        <p>But they had some of the ideas that AI needs today. Let’s look at ten real objects, from Africa, Asia and the Americas. You’ll see what each one has to do with AI.</p>
         <div class="links">
-          <span class="hint">Select an underlined term to explore it.</span>
+          <a class="action continue" href="#objects">See the ten objects ↓</a>
           <button class="more" aria-controls="clock" aria-haspopup="dialog">Al-Jazari’s clock <span aria-hidden="true">↗</span></button>
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
         <template><a href="https://www.metmuseum.org/art/collection/search/327385" target="_blank" rel="noopener">The Met · Early accounting in Mesopotamia ↗</a>
           <a href="https://news.yale.edu/2016/04/11/3800-year-journey-classroom-classroom" target="_blank" rel="noopener">Yale · Tablet YBC 7289 and the diagonal of a square ↗</a>
           <a href="https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf#page=73" target="_blank" rel="noopener">British Museum · The Rhind Mathematical Papyrus, p. 73 ↗</a>
-          <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/" target="_blank" rel="noopener">University of St Andrews · Egyptian multiplication ↗</a></template>
+          <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/" target="_blank" rel="noopener">University of St Andrews · Egyptian multiplication ↗</a>
+          <a href="https://doi.org/10.1126/science.aad8085" target="_blank" rel="noopener">Ossendrijver · Ancient Babylonian astronomers calculated Jupiter’s position (2016) ↗</a>
+          <a href="https://escholarship.org/uc/item/5sk7g51r" target="_blank" rel="noopener">Was the Ishango Bone a Mathematical Tool? An Empirical Approach ↗</a>
+          <a href="https://ich.unesco.org/en/RL/ifa-divination-system-00146" target="_blank" rel="noopener">UNESCO · The Ifá system ↗</a>
+          <a href="https://research.auctr.edu/Ifa/Chap3Hermeneutics" target="_blank" rel="noopener">Atlanta University Center · How the 256 signs of Ifá are formed ↗</a>
+          <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Inca_mathematics/" target="_blank" rel="noopener">University of St Andrews · Mathematics of the Incas ↗</a>
+          <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Mayan_mathematics/" target="_blank" rel="noopener">University of St Andrews · Mayan mathematics ↗</a>
+          <a href="https://skyandtelescope.org/astronomy-news/maya-260-day-calendar-provides-key-to-solar-eclipse-predictions/" target="_blank" rel="noopener">Sky &amp; Telescope · The Maya eclipse table ↗</a>
+          <a href="https://www.historyofinformation.com/detail.php?entryid=454" target="_blank" rel="noopener">History of Information · Leibniz, binary and the I Ching ↗</a>
+          <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/" target="_blank" rel="noopener">University of St Andrews · Al-Khwarizmi ↗</a></template>
+      </div>
+      <div class="guide tour" id="objects" role="group" aria-label="Ten objects from before AI">
+        <ol class="says">
+          <li><figure><img loading="lazy" decoding="async" src="assets/archive/ishango.webp" width="900" height="248" alt="A long, thin brown bone. Groups of short lines are cut into its side."><figcaption>The Ishango bone, in a museum in Brussels. <span><a href="https://commons.wikimedia.org/wiki/File:Os_d%27Ishango_IRSNB.JPG" target="_blank" rel="noopener">Ben2 ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></span></figcaption></figure><div class="stop"><small>Central Africa · perhaps 20,000 years ago</small><h3>A bone with lines</h3><p>Someone cut groups of small lines into this bone. It was found in today’s Democratic Republic of the Congo. Were they counting something? Nobody knows for sure.</p><p class="echo"><b>The link with AI</b> If these lines are a count, they may be one of our oldest records. AI learns from records too.</p><p><button class="topic" aria-haspopup="dialog" data-topic="ishango">More about the bone</button></p></div></li>
+          <li><figure><img loading="lazy" decoding="async" src="assets/archive/tablet.webp" width="580" height="400" alt="A small clay tablet covered with pressed signs and the marks of a seal."><figcaption>A clay tablet about barley. <span><a href="https://commons.wikimedia.org/wiki/File:Cuneiform_tablet-_administrative_account_of_barley_distribution_with_cylinder_seal_impression_of_a_male_figure,_hunting_dogs,_and_boars_MET_DP297594.jpg" target="_blank" rel="noopener">The Metropolitan Museum of Art ↗</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></span></figcaption></figure><div class="stop"><small>Mesopotamia, today’s Iraq · c. 3000 BCE</small><h3>A list in clay</h3><p>Before paper, people pressed signs into soft clay. This tablet is about barley. It says how much was given out. It works like a receipt.</p><p class="echo"><b>The link with AI</b> AI learns from things people wrote down. We call this data.</p><p><button class="topic" aria-haspopup="dialog" data-topic="clay">More about clay tablets</button></p></div></li>
+          <li><figure><img loading="lazy" decoding="async" src="assets/archive/square.webp" width="680" height="640" alt="A round clay tablet with a square and its two diagonals. Small number signs follow the lines."><figcaption>The two sides of the tablet. <span><a href="https://commons.wikimedia.org/wiki/File:YBC-7289-OBV-REV.jpg" target="_blank" rel="noopener">Yale Peabody Museum · A. Urcia ↗</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></span></figcaption></figure><div class="stop"><small>Babylon, today’s Iraq · c. 1900–1700 BCE</small><h3>A square made of numbers</h3><p>Look closely. You can see a square and two lines that cross it. The small marks are numbers. They give the length of the crossing line almost perfectly.</p><p class="echo"><b>The link with AI</b> AI turns everything into numbers too, even words and pictures.</p><p><button class="topic" aria-haspopup="dialog" data-topic="square">More about this square</button></p></div></li>
+          <li><figure><img loading="lazy" decoding="async" src="assets/archive/rhind.webp" width="750" height="449" alt="A brown papyrus covered with Egyptian writing in black and red, with drawings of triangles."><figcaption>Part of the Rhind papyrus. <span><a href="https://commons.wikimedia.org/wiki/File:Rhind_Mathematical_Papyrus.jpg" target="_blank" rel="noopener">British Museum papyrus ↗</a> · Public domain</span></figcaption></figure><div class="stop"><small>Egypt · c. 1550 BCE</small><h3>A book of problems</h3><p>This papyrus is a math book. It shows how to solve problems step by step. Anyone who follows the same steps gets the same answer.</p><p class="echo"><b>The link with AI</b> A computer also follows steps. We call them a program.</p><p><button class="topic" aria-haspopup="dialog" data-topic="papyrus">Multiply like an Egyptian</button></p></div></li>
+          <li><figure><img loading="lazy" decoding="async" src="assets/archive/iching.webp" width="692" height="693" alt="Rows of small figures. Each has six lines, whole or broken, beside its Chinese name."><figcaption>Part of a chart that belonged to the thinker Leibniz. <span><a href="https://commons.wikimedia.org/wiki/File:Diagram_of_I_Ching_hexagrams_owned_by_Gottfried_Wilhelm_Leibniz,_1701.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a> · Public domain</span></figcaption></figure><div class="stop"><small>China · first millennium BCE</small><h3>Two kinds of lines</h3><p>The I Ching is a very old Chinese book. It uses 64 figures made of whole lines and broken lines.</p><p class="echo"><b>The link with AI</b> Computers also use only two signs. We write them as 0 and 1.</p><p><button class="topic" aria-haspopup="dialog" data-topic="hexagram">How to read the lines</button></p></div></li>
+          <li><figure><img loading="lazy" decoding="async" src="assets/archive/comet.webp" width="700" height="740" alt="A broken clay tablet covered with tiny, tight writing."><figcaption>This tablet records Halley’s Comet. <span><a href="https://commons.wikimedia.org/wiki/File:Babylonian_tablet_recording_Halley%27s_comet.jpg" target="_blank" rel="noopener">Linguica ↗</a> · Public domain</span></figcaption></figure><div class="stop"><small>Babylon · 164 BCE</small><h3>A diary of the sky</h3><p>Night after night, for hundreds of years, astronomers in Babylon wrote down what they saw. This tablet talks about Halley’s Comet. Their notes helped them work out where planets would be later.</p><p class="echo"><b>The link with AI</b> AI also looks for patterns in the past to guess what comes next.</p><p><button class="topic" aria-haspopup="dialog" data-topic="jupiter">More about Babylon’s astronomers</button></p></div></li>
+          <li><figure><img loading="lazy" decoding="async" src="assets/archive/algorizmi.webp" width="548" height="760" alt="A page of old Latin handwriting."><figcaption>A Latin copy of his book on calculation. <span><a href="https://commons.wikimedia.org/wiki/File:Dixit_algorizmi.png" target="_blank" rel="noopener">Latin manuscript of al-Khwarizmi ↗</a> · Public domain</span></figcaption></figure><div class="stop"><small>Baghdad · c. 820</small><h3>A man named Al-Khwarizmi</h3><p>He wrote clear books about how to solve problems and how to calculate. In Latin, his name became “Algorizmi.” You can read it in the first line of this page.</p><p class="echo"><b>The link with AI</b> His name gave us the word “algorithm.” It means a list of steps to follow.</p><p><button class="topic" aria-haspopup="dialog" data-topic="khwarizmi">What is an algorithm?</button></p></div></li>
+          <li><figure><img loading="lazy" decoding="async" src="assets/archive/ifa.webp" width="612" height="760" alt="A round wooden tray with faces and patterns carved around the edge."><figcaption>An Ifá tray. <span><a href="https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_75.147.1_Divination_Tray_Opon_Ifa.jpg" target="_blank" rel="noopener">Brooklyn Museum ↗</a> · <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a></span></figcaption></figure><div class="stop"><small>West Africa · a living tradition</small><h3>A tray and 256 signs</h3><p>In the Yoruba tradition of Ifá, signs are drawn on a wooden tray like this one. There are 256 signs. Each one leads to verses that people know by heart.</p><p class="echo"><b>The link with AI</b> Computers also use short codes to find what they have stored.</p><p><button class="topic" aria-haspopup="dialog" data-topic="ifa">How the 256 signs are made</button></p></div></li>
+          <li><figure><img loading="lazy" decoding="async" src="assets/archive/eclipse.webp" width="900" height="255" alt="A row of pages from a Maya book, with painted figures and columns of dots and bars."><figcaption>Pages from the Dresden Codex. <span><a href="https://commons.wikimedia.org/wiki/File:Dresden_Codex_-_eclypses_pages_51_-_58.jpg" target="_blank" rel="noopener">Maya scribes ↗</a> · Public domain</span></figcaption></figure><div class="stop"><small>Maya · c. 11th–13th century</small><h3>When will the sun go dark?</h3><p>The Maya come from Mexico and Central America. These pages come from one of their books. They list days when an eclipse could happen.</p><p class="echo"><b>The link with AI</b> This is a prediction. AI makes predictions too.</p><p><button class="topic" aria-haspopup="dialog" data-topic="maya">Read a Maya number</button></p></div></li>
+          <li><figure><img loading="lazy" decoding="async" src="assets/archive/khipu.webp" width="752" height="760" alt="Many knotted strings of different colors hanging from one long cord."><figcaption>A khipu in a museum in Lima, Peru. <span><a href="https://commons.wikimedia.org/wiki/File:52_Quipu_Inca_Larco_Museum_Lima_Peru_1840.jpg" target="_blank" rel="noopener">bobistraveling ↗</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></span></figcaption></figure><div class="stop"><small>Inca, South America · before 1532</small><h3>Numbers on strings</h3><p>The Inca kept their numbers on strings. This is called a khipu. The kind of knot matters. So does its place on the string.</p><p class="echo"><b>The link with AI</b> Computers also turn information into a code.</p><p><button class="topic" aria-haspopup="dialog" data-topic="khipu">Read the knots</button></p></div></li>
+          <li><div class="recap"><div><img loading="lazy" decoding="async" src="assets/archive/tablet.webp" width="580" height="400" alt=""><b>Write things down</b></div><div><img loading="lazy" decoding="async" src="assets/archive/square.webp" width="680" height="640" alt=""><b>Turn them into numbers</b></div><div><img loading="lazy" decoding="async" src="assets/archive/rhind.webp" width="750" height="449" alt=""><b>Follow the steps</b></div><div><img loading="lazy" decoding="async" src="assets/archive/comet.webp" width="700" height="740" alt=""><b>Look for patterns</b></div></div><div class="stop"><small>What did we learn?</small><h3>Four ideas that AI still uses</h3><p>None of these people were building AI. But they wrote things down. They used numbers. They followed steps. They looked for patterns.</p><p>Next question. Could a machine follow the steps by itself?</p></div></li>
+        </ol>
       </div>
     </section>
     <dialog class="story" id="clock" data-name="Al-Jazari’s clock" data-parent="scribe" aria-labelledby="clock-title">
@@ -118,20 +153,22 @@
       <div class="label">Side story <span></span> 1206</div>
       <div class="story-image"><img loading="lazy" decoding="async" src="assets/art/clock.webp" alt=""></div>
       <h2 id="clock-title">The elephant that <em>tells time</em></h2>
-      <p>A bird whistles. A ball drops into a dragon’s mouth. Every half hour, the show begins again on the back of an elephant.</p>
-      <p>In his book on mechanical devices, the engineer <button class="topic" aria-haspopup="dialog" data-topic="jazari">al-Jazari</button> explains his <button class="topic" aria-haspopup="dialog" data-topic="clock">elephant clock</button>. As water flows, a system of pulleys sets the figures in motion. A machine can repeat a gesture. Could it repeat a line of reasoning?</p>
+      <p>A bird whistles. A ball drops into a dragon’s mouth. It happens every half hour, on the back of an elephant.</p>
+      <p>The engineer <button class="topic" aria-haspopup="dialog" data-topic="jazari">al-Jazari</button> designed this <button class="topic" aria-haspopup="dialog" data-topic="clock">elephant clock</button> more than 800 years ago. Water makes it work. Nobody needs to touch it.</p>
+      <p>So a machine can repeat a movement by itself. Could it also repeat a line of thought?</p>
       <button class="sources" aria-haspopup="dialog">Sources</button>
       <template><a href="https://www.metmuseum.org/art/collection/search/451402" target="_blank" rel="noopener">Metropolitan Museum of Art · The Elephant Clock ↗</a>
           <a href="https://www.islam.museum/en/invention/jazari-elephant-clock/" target="_blank" rel="noopener">Islam Museum · Al-Jazari’s water clock ↗</a></template>
     </dialog>
-    <section id="engine" data-name="Babbage and Lovelace" class="parchment" style="--paper:#ffe7c7;--accent:#8f4216">
+    <section id="engine" data-name="Babbage and Lovelace" class="touring parchment" style="--paper:#ffe7c7;--accent:#8f4216">
       <div class="plate"><img loading="lazy" decoding="async" src="assets/art/engine.webp" alt=""></div>
       <div class="copy">
         <div class="label">02 <span></span> 1834–1843</div>
         <h2>A loom that <em>weaves numbers</em></h2>
-        <p>Change the <button class="topic" aria-haspopup="dialog" data-topic="jacquard">punched cards</button> on a loom and you change the pattern in the cloth. <button class="topic" aria-haspopup="dialog" data-topic="babbage">Charles Babbage</button> borrows this idea for his <button class="topic" aria-haspopup="dialog" data-topic="engine">Analytical Engine</button>. The cards would tell the machine which operations to perform.</p>
-        <p>In 1843, <button class="topic" aria-haspopup="dialog" data-topic="ada">Ada Lovelace</button> publishes a set of instructions for the proposed machine. She imagines that numbers could even represent musical notes. A program could do more than arithmetic. But who writes the rules?</p>
+        <p>One of the first ideas for a computer came from a machine that makes cloth.</p>
+        <p>It took three people to get there. One made a loom that follows cards. One dreamed of a machine that calculates. And one understood what that machine could become.</p>
         <div class="links">
+          <a class="action continue" href="#machines">Meet the machines ↓</a>
           <button class="more" aria-controls="logic" aria-haspopup="dialog">Leibniz’s dream <span aria-hidden="true">↗</span></button>
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
@@ -139,14 +176,23 @@
           <a href="https://www.computerhistory.org/babbage/engines/" target="_blank" rel="noopener">Computer History Museum · The Analytical Engine ↗</a>
           <a href="https://www.computerhistory.org/storageengine/punched-cards-control-jacquard-loom/" target="_blank" rel="noopener">Computer History Museum · The Jacquard loom (1801) ↗</a></template>
       </div>
+      <div class="guide tour" id="machines" role="group" aria-label="From the loom to the first program">
+        <ol class="says">
+          <li><figure><img loading="lazy" decoding="async" src="assets/archive/jacquard.webp" width="900" height="599" alt="A wooden loom. A long chain of cards with holes hangs beside the threads."><figcaption>A Jacquard loom in a museum in Scotland. <span><a href="https://commons.wikimedia.org/wiki/File:A_Jacquard_loom_showing_information_punchcards,_National_Museum_of_Scotland.jpg" target="_blank" rel="noopener">Stephencdickson ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure><div class="stop"><small>France · 1801</small><h3>Cards that make cloth</h3><p>A loom weaves thread into cloth. On the right, you can see a chain of cards with holes. The holes tell the loom which threads to lift. New cards make a new pattern.</p><p class="echo"><b>The link with AI</b> The cards are instructions. The machine follows them.</p><p><button class="topic" aria-haspopup="dialog" data-topic="jacquard">How the cards work</button></p></div></li>
+          <li><figure><img loading="lazy" decoding="async" src="assets/archive/engine.webp" width="900" height="704" alt="A block of brass wheels and metal rods."><figcaption>A test piece of the Analytical Engine. <span><a href="https://commons.wikimedia.org/wiki/File:Babbages_Analytical_Engine,_1834-1871._(9660574685).jpg" target="_blank" rel="noopener">Science Museum, London ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></span></figcaption></figure><div class="stop"><small>England · from 1834</small><h3>A machine for any calculation</h3><p>The inventor <button class="topic" aria-haspopup="dialog" data-topic="babbage">Charles Babbage</button> knew about the loom. He thought that cards could also tell a machine how to calculate. He called it the Analytical Engine. This is a small test piece. He never finished the full machine.</p><p class="echo"><b>The link with AI</b> It had a part to keep numbers and a part to work with them. Computers still do.</p><p><button class="topic" aria-haspopup="dialog" data-topic="engine">How the engine would work</button></p></div></li>
+          <li><figure><img loading="lazy" decoding="async" src="assets/archive/noteg.webp" width="900" height="630" alt="A large printed table with many columns of numbers and symbols."><figcaption>Ada Lovelace’s table. <span><a href="https://commons.wikimedia.org/wiki/File:Diagram_for_the_computation_of_Bernoulli_numbers.jpg" target="_blank" rel="noopener">Ada Lovelace ↗</a> · Public domain</span></figcaption></figure><div class="stop"><small>England · 1843</small><h3>A program without a computer</h3><p><button class="topic" aria-haspopup="dialog" data-topic="ada">Ada Lovelace</button> wrote this table. Each line is one step for Babbage’s machine. Many people call it the first published computer program.</p><p class="echo"><b>The link with AI</b> She saw that numbers could stand for other things, even music. Today, they stand for words and pictures.</p><p><button class="topic" aria-haspopup="dialog" data-topic="note">More about this table</button></p></div></li>
+          <li><figure><img loading="lazy" decoding="async" src="assets/archive/babbage.webp" width="410" height="640" alt="Portrait of Charles Babbage as an old man."><figcaption>Charles Babbage, around 1860. <span><a href="https://commons.wikimedia.org/wiki/File:Charles_Babbage_-_1860.jpg" target="_blank" rel="noopener">Unknown photographer ↗</a> · Public domain</span></figcaption></figure><div class="stop"><small>What did we learn?</small><h3>A machine can follow steps</h3><p>But a person still has to write every step. What if there are too many? What if we don’t know them ourselves? Think about how you recognize a friend’s face. Could you write down the steps?</p><p class="echo"><b>The next idea</b> To do that, a machine would have to learn.</p></div></li>
+        </ol>
+      </div>
     </section>
     <dialog class="story" id="logic" data-name="Leibniz’s dream" data-parent="engine" aria-labelledby="logic-title">
       <form method="dialog"><button aria-label="Close story">×</button></form>
       <div class="label">Side story <span></span> 17th century</div>
       <div class="story-image"><img loading="lazy" decoding="async" src="assets/art/logic.webp" alt=""></div>
       <h2 id="logic-title">Could reasoning be <em>a calculation?</em></h2>
-      <p>All birds have feathers. A nightingale is a bird. So a nightingale has feathers. Since <button class="topic" aria-haspopup="dialog" data-topic="aristote">Aristotle</button>, philosophers have studied the shape of an argument like this, whatever its subject.</p>
-      <p><button class="topic" aria-haspopup="dialog" data-topic="leibniz">Leibniz</button> dreams of translating ideas into symbols and deductions into calculations. Two philosophers might settle a disagreement with pen and paper. All that’s missing is a machine that can follow the rules.</p>
+      <p>All birds have feathers. A nightingale is a bird. So a nightingale has feathers. You didn’t need to look at the nightingale. You only followed the logic. <button class="topic" aria-haspopup="dialog" data-topic="aristote">Aristotle</button> studied this kind of thinking more than 2,300 years ago.</p>
+      <p>Later, <button class="topic" aria-haspopup="dialog" data-topic="leibniz">Leibniz</button> had a dream. What if we turned ideas into symbols? Then two people who disagree could calculate and see who is right.</p>
+      <p>The dream needed a machine that could follow the rules.</p>
       <button class="sources" aria-haspopup="dialog">Sources</button>
       <template><a href="https://plato.stanford.edu/entries/aristotle-logic/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy · Aristotle’s Logic ↗</a>
           <a href="https://plato.stanford.edu/entries/leibniz-logic-influence/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy · Leibniz and logic ↗</a></template>
@@ -156,28 +202,38 @@
       <div class="copy">
         <div class="label">03 <span></span> 1943–1956</div>
         <h2>A neuron on paper</h2>
-        <p>How many signals does it take to make a neuron fire? In 1943, <button class="topic" aria-haspopup="dialog" data-topic="warren">Warren McCulloch</button> and <button class="topic" aria-haspopup="dialog" data-topic="pitts">Walter Pitts</button> design an <button class="topic" aria-haspopup="dialog" data-topic="threshold">artificial neuron</button>. It fires when enough signals arrive, unless an inhibitory signal blocks it.</p>
-        <p>With enough of these switches, you can build a logic circuit. But who sets the rules? In 1956, researchers at Dartmouth ask if machines could learn them.</p>
+        <p>Your brain is made of tiny cells called <button class="topic" aria-haspopup="dialog" data-topic="neuroncell">neurons</button>. They send signals to each other. That’s how you see, move and think.</p>
+        <p>In 1943, <button class="topic" aria-haspopup="dialog" data-topic="warren">Warren McCulloch</button> and <button class="topic" aria-haspopup="dialog" data-topic="pitts">Walter Pitts</button> have an idea. They describe a neuron with simple math. Their <button class="topic" aria-haspopup="dialog" data-topic="threshold">artificial neuron</button> turns on when enough signals arrive.</p>
+        <p>A few years later, this new field gets its name, <button class="topic" aria-haspopup="dialog" data-topic="ai">artificial intelligence</button>.</p>
         <div class="links">
-          <button class="topic" aria-haspopup="dialog" data-topic="frog">The frog’s eye experiment</button>
+          <button class="topic" aria-haspopup="dialog" data-topic="frog">A test with frogs</button>
           <button class="more" aria-controls="lab" aria-haspopup="dialog">Turing &amp; Dartmouth <span aria-hidden="true">↗</span></button>
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
         <template><a href="https://doi.org/10.1007/BF02478259" target="_blank" rel="noopener">McCulloch &amp; Pitts · A Logical Calculus of the Ideas Immanent in Nervous Activity ↗</a>
           <a href="https://courses.csail.mit.edu/6.803/pdf/lettvin.pdf" target="_blank" rel="noopener">Lettvin, Maturana, McCulloch &amp; Pitts · What the Frog’s Eye Tells the Frog’s Brain (1959) ↗</a>
-          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5026519/" target="_blank" rel="noopener">History of science · The work of Warren McCulloch ↗</a></template>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5026519/" target="_blank" rel="noopener">History of science · The work of Warren McCulloch ↗</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/19226510/" target="_blank" rel="noopener">Azevedo et al. · How many neurons are in the human brain? (2009) ↗</a></template>
       </div>
-      <div class="demo circuit">
-        <small>Diagram 01 · Threshold neuron</small>
-        <div class="board">
-          <div class="switches"><button aria-pressed="true">A</button><button aria-pressed="false">B</button><button aria-pressed="false">C</button></div>
-          <svg viewBox="0 0 300 210" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 35H70L115 105H150"/><path d="M0 105H150"/><path d="M0 175H70L115 105H150"/><path d="M150 105H300"/>
-          </svg>
-          <b>≥ 2</b><div class="lamp">0</div>
+      <div class="demo guide neuron" data-guide="neuron" role="group" aria-label="From a real neuron to a simple one">
+        <small>From a real neuron to a simple one</small>
+        <div class="draw">
+          <div class="photo"><figure><img loading="lazy" decoding="async" src="assets/archive/cajal.webp" width="611" height="715" alt="Ink drawing of brain cells. One has many fine branches, like a tree."><figcaption><span><a href="https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg" target="_blank" rel="noopener">Santiago Ramón y Cajal ↗</a> · Public domain</span></figcaption></figure></div>
+          <div class="board" hidden>
+            <div class="switches"><span>A</span><span>B</span><span>C</span></div>
+            <svg viewBox="0 0 300 210" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 35H70L115 105H150"/><path d="M0 105H150"/><path d="M0 175H70L115 105H150"/><path d="M150 105H300"/>
+            </svg>
+            <b>needs 2</b><div class="lamp">OFF</div>
+          </div>
         </div>
-        <output>1 of 3 signals · neuron inactive</output>
-        <p>Switch on two inputs to reach the threshold.</p>
+        <ol class="says">
+          <li>These are real brain cells, from a pigeon. Santiago Ramón y Cajal drew them by hand in 1899. The branches receive signals from other cells.</li>
+          <li>Here’s the simple version from 1943. Three signals, A, B and C, can come in. This neuron needs two of them.</li>
+          <li>Signal A arrives. One isn’t enough. The neuron stays off.</li>
+          <li>Signal B arrives too. Now there are two. The neuron turns on and sends its own signal.</li>
+          <li>That’s all it does. It counts signals, then answers yes or no. Connect many of them, and they can solve small logic problems.</li>
+        </ol>
       </div>
     </section>
     <dialog class="story" id="lab" data-name="Turing and Dartmouth" data-parent="neuron" aria-labelledby="lab-title">
@@ -185,8 +241,9 @@
       <div class="label">Side story <span></span> 1950–1956</div>
       <div class="story-image"><img loading="lazy" decoding="async" src="assets/art/lab.webp" alt=""></div>
       <h2 id="lab-title">Who’s behind the keyboard?</h2>
-      <p>You exchange messages with two strangers. One is human. The other is a machine. Can you tell which is which? In 1950, <button class="topic" aria-haspopup="dialog" data-topic="turing">Alan Turing</button> proposes the <button class="topic" aria-haspopup="dialog" data-topic="game">imitation game</button> as a way to explore what it means for a machine to think.</p>
-      <p>In 1955, <button class="topic" aria-haspopup="dialog" data-topic="mccarthy">John McCarthy</button> and his colleagues use the term “<button class="topic" aria-haspopup="dialog" data-topic="ai">artificial intelligence</button>” in a research proposal. The following summer, researchers meet at Dartmouth to explore questions such as how a machine might learn.</p>
+      <p>You send messages to two strangers. One is a person. The other is a machine. Can you tell who is who? In 1950, <button class="topic" aria-haspopup="dialog" data-topic="turing">Alan Turing</button> suggests this test. He calls it the <button class="topic" aria-haspopup="dialog" data-topic="game">imitation game</button>.</p>
+      <p>In 1955, <button class="topic" aria-haspopup="dialog" data-topic="mccarthy">John McCarthy</button> and three colleagues choose a name for this new field, “<button class="topic" aria-haspopup="dialog" data-topic="ai">artificial intelligence</button>.” The next summer, researchers meet at Dartmouth College, in the United States, to work on it.</p>
+      <figure class="shot"><img loading="lazy" decoding="async" src="assets/archive/dartmouth.webp" width="900" height="675" alt="A large white college building behind a green lawn."><figcaption>Dartmouth College, photographed in 2007. <span><a href="https://commons.wikimedia.org/wiki/File:Dartmouth_College_campus_2007-10-20_09.JPG" target="_blank" rel="noopener">Kane5187 ↗</a> · Public domain</span></figcaption></figure>
       <button class="sources" aria-haspopup="dialog">Sources</button>
       <template><a href="https://doi.org/10.1093/mind/LIX.236.433" target="_blank" rel="noopener">Alan Turing · Computing Machinery and Intelligence ↗</a>
           <a href="https://ai.dartmouth.edu/founding-and-future-ai" target="_blank" rel="noopener">Dartmouth · The 1955 proposal and 1956 workshop ↗</a></template>
@@ -196,10 +253,11 @@
       <div class="copy">
         <div class="label">04 <span></span> 1958–1986</div>
         <h2>A lesson in cards</h2>
-        <p>A card bears a single mark. Is it on the left or the right? In 1958, after fifty trials, a computer learns to tell the two apart using <button class="topic" aria-haspopup="dialog" data-topic="rosenblatt">Frank Rosenblatt</button>’s <button class="topic" aria-haspopup="dialog" data-topic="perceptron">perceptron</button>.</p>
-        <p>Each input has a weight that determines how much it affects the decision. When the answer is wrong, the perceptron adjusts its weights. That’s <button class="topic" aria-haspopup="dialog" data-topic="training">machine learning</button>. The physical machine is called the <button class="topic" aria-haspopup="dialog" data-topic="mark">Mark I</button>. What if a mistake comes from several layers of connections?</p>
+        <p>Can a machine learn? In 1958, <button class="topic" aria-haspopup="dialog" data-topic="rosenblatt">Frank Rosenblatt</button> tries a small test. He shows cards to a computer. Each card has a mark, on the left or on the right. The computer must say which side.</p>
+        <p>At first, it gets some wrong. After each mistake, it changes a little. After fifty cards, it can tell them apart.</p>
+        <p>He calls his program the <button class="topic" aria-haspopup="dialog" data-topic="perceptron">perceptron</button>. Learning from examples like this is called <button class="topic" aria-haspopup="dialog" data-topic="training">machine learning</button>. Later, his team builds a <button class="topic" aria-haspopup="dialog" data-topic="mark">machine</button> just for this job.</p>
         <div class="links">
-          <button class="more" aria-controls="terminal" aria-haspopup="dialog">How errors travel backward <span aria-hidden="true">↗</span></button>
+          <button class="more" aria-controls="terminal" aria-haspopup="dialog">Hard times, then a big idea <span aria-hidden="true">↗</span></button>
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
         <template><a href="https://news.cornell.edu/stories/2019/09/professors-perceptron-paved-way-ai-60-years-too-soon" target="_blank" rel="noopener">Cornell · Rosenblatt’s 1958 demonstration ↗</a>
@@ -207,13 +265,22 @@
           <a href="https://www.si.edu/object/electronic-neural-network-mark-i-perceptron%3Anmah_334414" target="_blank" rel="noopener">Smithsonian · The Mark I Perceptron ↗</a>
           <a href="https://archived-futures.rmcentush.com/files/perceptron/" target="_blank" rel="noopener">Mark I manual · Sensor design (1960) ↗</a></template>
       </div>
-      <div class="demo machine">
-        <small>Simulation · Two-input perceptron</small>
-        <div class="ticket" role="img" aria-label="Mark on the left"><i></i></div>
-        <div class="weights"><span>L · +1</span><span>R · −1</span></div>
-        <output>Model prediction: right</output>
-        <button class="action">Reveal the answer</button>
-        <p>The model chooses right if the weight on the marked side is positive. Otherwise it chooses left.</p>
+      <div class="demo guide cards" data-guide="cards" role="group" aria-label="How two numbers learn · Simplified example">
+        <small>How two numbers learn · Simplified example</small>
+        <div class="draw">
+          <div class="ticket" role="img" aria-label="A card with a dot on the left"><i></i></div>
+          <div class="weights"><span>Left <b>?</b></span><span>Right <b>?</b></span></div>
+          <p class="verdict"></p>
+        </div>
+        <ol class="says">
+          <li>Here’s a card. The mark is on the left. How could a machine learn to say “left”?</li>
+          <li>It keeps two numbers, one for each side. We start with +1 and −1. The rule is simple. It looks at the number on the marked side. Above zero, it says “right.” If not, it says “left.”</li>
+          <li>The mark is on the left. The left number is +1, so the machine says “right.” That’s wrong.</li>
+          <li>After a mistake, it changes the number. +1 goes down to 0. Now it says “left.” Correct!</li>
+          <li>New card. The mark is on the right. The right number is −1, so the machine says “left.” Wrong again.</li>
+          <li>So the right number goes up, one step per mistake, until it reaches +1. Now it says “right.” Correct!</li>
+          <li>Nobody told the machine which numbers to use. It found them by making mistakes. That’s machine learning.</li>
+        </ol>
       </div>
     </section>
     <dialog class="story" id="terminal" data-name="The AI winters" data-parent="cards" aria-labelledby="terminal-title">
@@ -221,8 +288,9 @@
       <div class="label">Side story <span></span> 1973–1987</div>
       <div class="story-image"><img loading="lazy" decoding="async" src="assets/art/terminal.webp" alt=""></div>
       <h2 id="terminal-title">Following the error</h2>
-      <p>AI funding falters twice between the 1970s and the late 1980s. Research continues. In 1982, <button class="topic" aria-haspopup="dialog" data-topic="hopfield">John Hopfield</button> shows how a network can recall a pattern from a partial memory.</p>
-      <p>In 1986, <button class="topic" aria-haspopup="dialog" data-topic="rumelhart">David Rumelhart</button>, <button class="topic" aria-haspopup="dialog" data-topic="hinton">Geoffrey Hinton</button> and <button class="topic" aria-haspopup="dialog" data-topic="williams">Ronald Williams</button> popularize <button class="topic" aria-haspopup="dialog" data-topic="backprop">backpropagation</button>. Starting with the final error and working backward, they calculate how each weight affects that error. This gives them a way to adjust connections deep inside the network.</p>
+      <p>In the 1970s, and again in the late 1980s, AI disappoints people. It can’t do what was promised. The money goes away. These hard times are called the AI winters. A few researchers keep going.</p>
+      <p>In 1982, <button class="topic" aria-haspopup="dialog" data-topic="hopfield">John Hopfield</button> shows a network that can remember. Give it a damaged picture, and it finds the original.</p>
+      <p>In 1986, <button class="topic" aria-haspopup="dialog" data-topic="rumelhart">David Rumelhart</button>, <button class="topic" aria-haspopup="dialog" data-topic="hinton">Geoffrey Hinton</button> and <button class="topic" aria-haspopup="dialog" data-topic="williams">Ronald Williams</button> make another idea famous. It’s called <button class="topic" aria-haspopup="dialog" data-topic="backprop">backpropagation</button>. Think of a cake that’s too salty. You go back through the recipe, find the step that went wrong and change it. A network can fix its mistakes in the same way.</p>
       <button class="sources" aria-haspopup="dialog">Sources</button>
       <template><a href="https://www.ibm.com/think/topics/history-of-artificial-intelligence" target="_blank" rel="noopener">IBM · The two AI winters ↗</a>
           <a href="https://www.nature.com/articles/323533a0" target="_blank" rel="noopener">Rumelhart, Hinton &amp; Williams · Learning Representations by Back-propagating Errors ↗</a>
@@ -235,8 +303,9 @@
       <div class="copy">
         <div class="label">05 <span></span> 1989–2012</div>
         <h2>Reading the mail</h2>
-        <p>Whether you write a 7 at the top or bottom of a box, it’s still a 7. How does a machine reading ZIP codes recognize it?</p>
-        <p>In 1989, <button class="topic" aria-haspopup="dialog" data-topic="lecun">Yann LeCun</button> and his team train a network to read those digits. The same <button class="topic" aria-haspopup="dialog" data-topic="filter">filter</button> examines each patch of the image. This principle of <button class="topic" aria-haspopup="dialog" data-topic="cnn">convolutional networks</button> is central to <button class="topic" aria-haspopup="dialog" data-topic="lenet">LeNet-5</button>, described in 1998. By 2012, a much larger network can pick out a cat in a photograph.</p>
+        <p>Everyone writes a 7 in their own way. You can still read it. Could a computer?</p>
+        <p>In 1989, <button class="topic" aria-haspopup="dialog" data-topic="lecun">Yann LeCun</button> and his team teach one to read the handwritten numbers on mail. It looks at the picture through many <button class="topic" aria-haspopup="dialog" data-topic="filter">small windows</button>.</p>
+        <p>This kind of program is called a <button class="topic" aria-haspopup="dialog" data-topic="cnn">convolutional network</button>. Later, one called <button class="topic" aria-haspopup="dialog" data-topic="lenet">LeNet-5</button> helps banks read checks. In 2012, a much bigger one can recognize a cat in a photo.</p>
         <div class="links">
           <button class="film-link" title="Load the video from YouTube" aria-haspopup="dialog" aria-controls="film"><span aria-hidden="true">▶</span> Watch LeCun’s demo</button>
           <button class="more" aria-controls="cat" aria-haspopup="dialog">AlexNet in 2012 <span aria-hidden="true">↗</span></button>
@@ -248,16 +317,23 @@
           <a href="https://cs.nyu.edu/~yann/talks/lecun-20070924-icdar.pdf#page=82" target="_blank" rel="noopener">Yann LeCun · Reading bank checks ↗</a>
           <a href="https://www.youtube.com/watch?v=H0oEr40YhrQ" target="_blank" rel="noopener">Yann LeCun · Convolutional Network Demo from 1989 (restored) ↗</a></template>
       </div>
-      <div class="demo scanner">
-        <small>Lab · 3 × 3 filter</small>
-        <div class="scanplate">
-          <div class="scanimage" role="img" aria-label="The digit 7 on a grid of pixels"><div class="lens"></div></div>
-          <div><div class="kernel" aria-hidden="true"></div><span>Horizontal pattern</span></div>
+      <div class="demo guide digits" data-guide="digits" role="group" aria-label="How a computer finds a 7 · Simplified example">
+        <small>How a computer finds a 7 · Simplified example</small>
+        <div class="draw">
+          <div class="photo"><figure><img loading="lazy" decoding="async" src="assets/archive/mnist.webp" width="594" height="361" alt="Rows of handwritten digits from 0 to 9, each written differently."><figcaption><span><a href="https://commons.wikimedia.org/wiki/File:MnistExamples.png" target="_blank" rel="noopener">Josef Steppan ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure></div>
+          <div class="scanplate" hidden>
+            <div class="scanimage" role="img" aria-label="The digit 7 made of small squares"><div class="lens"></div></div>
+            <div class="seen"><svg viewBox="0 0 100 100" aria-hidden="true"></svg><span></span></div>
+          </div>
         </div>
-        <label for="scan">Move the filter</label>
-        <input type="range" min="0" max="48" value="32" id="scan">
-        <output></output>
-        <p>Each lit pixel in the middle row scores one point. Can you find the horizontal stroke of the 7?</p>
+        <ol class="says">
+          <li>People wrote all these digits by hand. No two are exactly the same.</li>
+          <li>A computer sees a picture as a grid of small squares, called pixels. Here, the light squares form a 7.</li>
+          <li>Now it looks through a small window. This window is searching for a flat line. There’s nothing here.</li>
+          <li>The window moves. Here’s a flat line. It’s the top of the 7.</li>
+          <li>Lower down, the line is slanted. This window doesn’t want it. Another window looks for slanted lines.</li>
+          <li>Put the clues together. A flat line on top and a slanted line below make a 7. The computer learns which shapes to look for from examples.</li>
+        </ol>
       </div>
     </section>
     <dialog class="story" id="cat" data-name="AlexNet’s breakthrough" data-parent="digits" aria-labelledby="cat-title">
@@ -265,8 +341,9 @@
       <div class="label">Side story <span></span> 2012</div>
       <div class="story-image"><img loading="lazy" decoding="async" src="assets/art/cat.webp" alt=""></div>
       <h2 id="cat-title">Recognizing a cat</h2>
-      <p>Millions of pixels and a simple question. What’s in this picture? The first layers of a <button class="topic" aria-haspopup="dialog" data-topic="deep">deep network</button> can pick out patterns such as edges. Later layers combine them into increasingly complex shapes.</p>
-      <p>In 2012, <button class="topic" aria-haspopup="dialog" data-topic="alex">AlexNet</button> wins the <button class="topic" aria-haspopup="dialog" data-topic="imagenet">ImageNet</button> competition after training on more than a million images using two <button class="topic" aria-haspopup="dialog" data-topic="gpu">graphics processors</button>. Deep learning has shown what it can do at scale. Could it do the same for language?</p>
+      <p>What’s in this picture? It’s easy for you. For a computer, it was very hard. A <button class="topic" aria-haspopup="dialog" data-topic="deep">deep network</button> works in stages. First it finds edges. Then it finds shapes, such as an ear. Then it says, “cat.”</p>
+      <p>In 2012, a program called <button class="topic" aria-haspopup="dialog" data-topic="alex">AlexNet</button> enters a contest called <button class="topic" aria-haspopup="dialog" data-topic="imagenet">ImageNet</button>. It has learned from more than a million photos, with the help of two <button class="topic" aria-haspopup="dialog" data-topic="gpu">graphics cards</button>. It wins by a wide margin.</p>
+      <p>Researchers all over the world take notice. If this works for pictures, could it work for language?</p>
       <button class="sources" aria-haspopup="dialog">Sources</button>
       <template><a href="https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c-Abstract.html" target="_blank" rel="noopener">Krizhevsky, Sutskever &amp; Hinton · ImageNet Classification with Deep Convolutional Neural Networks ↗</a>
           <a href="https://www.image-net.org/challenges/LSVRC/2012/" target="_blank" rel="noopener">ImageNet · The 2012 challenge ↗</a></template>
@@ -276,81 +353,235 @@
       <div class="copy">
         <div class="label">06 <span></span> 2003–2017</div>
         <h2>One word, two meanings</h2>
-        <p>In 2003, <button class="topic" aria-haspopup="dialog" data-topic="bengio">Yoshua Bengio</button> and his colleagues teach a network to predict the next word. Try it yourself. What comes after “I sat on the bank of the…”?</p>
-        <p>“Bank” means something different when we talk about loans. In 2017, eight researchers introduce the <button class="topic" aria-haspopup="dialog" data-topic="transformer">Transformer</button>. Its <button class="topic" aria-haspopup="dialog" data-topic="attention">self-attention</button> lets each word draw on clues from other words. Change one clue and see what happens.</p>
+        <p>“We went to the bank to fish.” “We went to the bank to get a loan.”</p>
+        <p>The word “bank” is the same. The meaning isn’t. You understood because you looked at the other words.</p>
+        <p>In 2017, eight researchers build a program that does this all the time. The idea is called <button class="topic" aria-haspopup="dialog" data-topic="attention">attention</button>. The program is called the <button class="topic" aria-haspopup="dialog" data-topic="transformer">Transformer</button>. It’s the “T” in ChatGPT.</p>
         <div class="links">
-          <button class="more" aria-controls="words" aria-haspopup="dialog">Predict a word <span aria-hidden="true">↗</span></button>
+          <button class="more" aria-controls="words" aria-haspopup="dialog">Guess the next word <span aria-hidden="true">↗</span></button>
+          <button class="more" aria-controls="games" aria-haspopup="dialog">The move nobody expected <span aria-hidden="true">↗</span></button>
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
         <template><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser &amp; Polosukhin · Attention Is All You Need ↗</a></template>
       </div>
-      <div class="demo context">
-        <small>Simplified diagram · Change the context</small>
-        <div class="arc" aria-hidden="true"><svg viewBox="0 0 440 150">
-          <path d="M48 148Q120 28 220 148M128 148Q166 88 220 148M292 148Q266 85 220 148"/>
-          <path d="M220 148C220 0 396 0 396 148"/>
-          <circle cx="220" cy="148" r="5"/><circle cx="396" cy="148" r="5"/>
-        </svg></div>
-        <div class="tokens"><span>People</span><span>visit</span><b>the bank</b><span>for</span><b>fishing</b></div>
-        <div class="options"><button aria-pressed="true">Fishing</button><button aria-pressed="false">Loans</button></div>
-        <output>Fishing suggests a riverbank.</output>
+      <div class="demo guide context" data-guide="context" role="group" aria-label="How one word helps another · Simplified example">
+        <small>How one word helps another · Simplified example</small>
+        <div class="draw">
+          <p class="meaning"></p>
+          <div class="arc" aria-hidden="true"><svg viewBox="0 0 440 150" preserveAspectRatio="none">
+            <path d="M48 148Q120 28 220 148M128 148Q166 88 220 148M292 148Q266 85 220 148"/>
+            <path d="M220 148C220 0 396 0 396 148"/>
+            <circle cx="220" cy="148" r="5"/><circle cx="396" cy="148" r="5"/>
+          </svg></div>
+          <div class="tokens"><span>People</span><span>visit</span><b>the bank</b><span>for</span><b>fishing</b></div>
+        </div>
+        <ol class="says">
+          <li>Read the sentence. What kind of bank is it?</li>
+          <li>Attention looks at all the other words. One of them helps a lot. It’s “fishing.”</li>
+          <li>So this bank is the side of a river.</li>
+          <li>Now we change the end of the sentence. What kind of bank is it this time?</li>
+          <li>The best clue is now “a loan.” So this bank is a place for money.</li>
+          <li>The computer does this for every word. It gives more weight to the words that help the most.</li>
+        </ol>
       </div>
     </section>
     <dialog class="story" id="words" data-name="Language models" data-parent="attention" aria-labelledby="words-title">
       <form method="dialog"><button aria-label="Close story">×</button></form>
       <div class="label">Side story <span></span> 2003</div>
       <h2 id="words-title">What comes next?</h2>
-      <p>“The cat drinks…” You probably have a word in mind already. A <button class="topic" aria-haspopup="dialog" data-topic="language">language model</button> assigns probabilities to the ways a piece of text might continue.</p>
-      <p>In 2003, <button class="topic" aria-haspopup="dialog" data-topic="bengio">Yoshua Bengio</button> and his colleagues train a network to predict the next word from a few preceding words. It learns to represent words as lists of numbers. Words used in similar settings can end up with similar representations.</p>
-      <div class="demo language">
-        <div class="titlebar">Next word <span aria-hidden="true">_ □ ×</span></div>
-        <div class="window">
-          <label for="sentence">Choose a sentence</label>
-          <select id="sentence"><option>The cat drinks…</option><option>The cat sleeps on the…</option><option>The cat chases a…</option></select>
-          <div class="bars" aria-live="polite"></div>
-          <small>Illustrative probabilities</small>
+      <p>“The cat drinks…” You already have a word in mind. A <button class="topic" aria-haspopup="dialog" data-topic="language">language model</button> does the same thing. It gives a score to each word that could come next.</p>
+      <p>In 2003, <button class="topic" aria-haspopup="dialog" data-topic="bengio">Yoshua Bengio</button> and his team teach a network to do this. It reads a lot of text. Little by little, it learns which words go well together.</p>
+      <div class="demo guide words" data-guide="words" role="group" aria-label="Guess the next word · Example scores">
+        <small>Guess the next word · Example scores</small>
+        <div class="draw">
+          <div class="language"><div class="titlebar">Next word <span aria-hidden="true">_ □ ×</span></div>
+          <div class="window"><p class="phrase"></p><div class="bars"></div></div></div>
         </div>
+        <ol class="says">
+          <li>Here’s the start of a sentence. Which word would you choose?</li>
+          <li>The model gives each word a score. “Milk” gets the highest one.</li>
+          <li>Other words are possible too. The cat could drink water. We made up these scores to show the idea.</li>
+          <li>New sentence, new scores. This time, “sofa” comes first.</li>
+        </ol>
       </div>
       <button class="sources" aria-haspopup="dialog">Sources</button>
       <template><a href="https://jmlr.org/papers/v3/bengio03a.html" target="_blank" rel="noopener">Bengio, Ducharme, Vincent &amp; Jauvin · A Neural Probabilistic Language Model ↗</a></template>
+    </dialog>
+    <dialog class="story" id="games" data-name="From chess to proteins" data-parent="attention" aria-labelledby="games-title">
+      <form method="dialog"><button aria-label="Close story">×</button></form>
+      <div class="label">Side story <span></span> 1997–2020</div>
+      <h2 id="games-title">The move nobody expected</h2>
+      <p>Can a machine beat a champion? In 1997, a computer called <button class="topic" aria-haspopup="dialog" data-topic="deepblue">Deep Blue</button> beats Garry Kasparov, the world chess champion. It checks a huge number of moves, very fast.</p>
+      <figure class="shot"><img loading="lazy" decoding="async" src="assets/archive/deepblue.webp" width="400" height="601" alt="A tall black computer cabinet in a museum."><figcaption>Part of Deep Blue. <span><a href="https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg" target="_blank" rel="noopener">James the photographer ↗</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></span></figcaption></figure>
+      <p>The game of Go is much harder. There are far too many possible games to check. In March 2016, a program called <button class="topic" aria-haspopup="dialog" data-topic="alphago">AlphaGo</button> plays Lee Sedol, one of the best players in the world.</p>
+      <figure class="shot"><img loading="lazy" decoding="async" src="assets/archive/sedol.webp" width="650" height="598" alt="Portrait of Lee Sedol."><figcaption>Lee Sedol. <span><a href="https://commons.wikimedia.org/wiki/File:Lee_Se-Dol.jpg" target="_blank" rel="noopener">LG Electronics ↗</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></span></figcaption></figure>
+      <p>In the second game, its 37th move looks like a mistake. DeepMind says a person would play it only once in 10,000 times. It turns out to be brilliant. AlphaGo wins the match, four games to one. It got better by playing against itself, over and over. This is called <button class="topic" aria-haspopup="dialog" data-topic="reinforcement">learning from rewards</button>.</p>
+      <p>Four years later, <button class="topic" aria-haspopup="dialog" data-topic="alphafold">AlphaFold</button> helps with a real problem in biology. It predicts the shape of proteins, the tiny parts that make living things work. In 2024, this work wins a share of the Nobel Prize in Chemistry.</p>
+      <button class="sources" aria-haspopup="dialog">Sources</button>
+      <template><a href="https://www.ibm.com/history/deep-blue" target="_blank" rel="noopener">IBM · Deep Blue ↗</a>
+          <a href="https://deepmind.google/research/alphago/" target="_blank" rel="noopener">Google DeepMind · AlphaGo ↗</a>
+          <a href="https://www.nature.com/articles/nature16961" target="_blank" rel="noopener">Silver et al. · Mastering the game of Go with deep neural networks and tree search (2016) ↗</a>
+          <a href="https://deepmind.google/science/alphafold/" target="_blank" rel="noopener">Google DeepMind · AlphaFold ↗</a>
+          <a href="https://www.nobelprize.org/prizes/chemistry/2024/press-release/" target="_blank" rel="noopener">Nobel Prize · Chemistry 2024 ↗</a></template>
     </dialog>
     <section id="llm" data-name="Large language models" class="night digital" style="--paper:#101025;--accent:#9ae3ff">
       <div class="plate"></div>
       <div class="copy">
         <div class="label">07 <span></span> 2018–2022</div>
         <h2>An answer, piece by piece</h2>
-        <p>In 2018, OpenAI uses a <button class="topic" aria-haspopup="dialog" data-topic="transformer">Transformer</button> to predict how text continues. <button class="topic" aria-haspopup="dialog" data-topic="gpt">GPT</button> learns to estimate probabilities for the next <button class="topic" aria-haspopup="dialog" data-topic="token">token</button>, which can be a word or part of a word. Each chosen token joins the text used to predict the next one.</p>
-        <p>In 2020, <button class="topic" aria-haspopup="dialog" data-topic="gpt3">GPT-3</button> shows that a large language model, or <button class="topic" aria-haspopup="dialog" data-topic="llm">LLM</button>, can follow examples in a prompt. In 2022, <button class="topic" aria-haspopup="dialog" data-topic="chat">ChatGPT</button> opens up conversational AI to a wide audience. A convincing answer can still be wrong.</p>
+        <p>How does <button class="topic" aria-haspopup="dialog" data-topic="chat">ChatGPT</button> write? It chooses a small piece of text, called a <button class="topic" aria-haspopup="dialog" data-topic="token">token</button>. Then it chooses the next one. It goes on like this until the answer is complete.</p>
+        <p>This kind of program is a <button class="topic" aria-haspopup="dialog" data-topic="llm">large language model</button>, or LLM. It learns from a huge amount of text. OpenAI makes the first <button class="topic" aria-haspopup="dialog" data-topic="gpt">GPT</button> in 2018 and the much larger <button class="topic" aria-haspopup="dialog" data-topic="gpt3">GPT-3</button> in 2020. In November 2022, ChatGPT opens to everyone.</p>
+        <p>Around the same time, other programs learn to <button class="topic" aria-haspopup="dialog" data-topic="diffusion">make pictures from words</button>.</p>
         <div class="links">
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
         <template><a href="https://openai.com/index/language-unsupervised/" target="_blank" rel="noopener">Radford, Narasimhan, Salimans &amp; Sutskever · Improving Language Understanding by Generative Pre-Training (2018) ↗</a>
           <a href="https://openai.com/index/language-models-are-few-shot-learners/" target="_blank" rel="noopener">Brown et al. · Language Models Are Few-Shot Learners ↗</a>
           <a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener">OpenAI · Introducing ChatGPT ↗</a>
-          <a href="https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens" target="_blank" rel="noopener">OpenAI · Understanding and counting tokens ↗</a></template>
+          <a href="https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens" target="_blank" rel="noopener">OpenAI · Understanding and counting tokens ↗</a>
+          <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">Ho, Jain &amp; Abbeel · Denoising Diffusion Probabilistic Models (2020) ↗</a>
+          <a href="https://arxiv.org/abs/2112.10752" target="_blank" rel="noopener">Rombach et al. · High-Resolution Image Synthesis with Latent Diffusion Models ↗</a></template>
       </div>
-      <div class="demo predict">
-        <small>Simulated generation · Example tokens</small>
-        <div class="stream" aria-live="polite"><span>The</span><span> sky</span></div>
-        <div class="options"><button class="action">Next token</button><button class="reset">Replay</button></div>
-        <output>2 tokens in context</output>
+      <div class="demo guide predict" data-guide="predict" role="group" aria-label="How a sentence grows · Example, not a live model">
+        <small>How a sentence grows · Example, not a live model</small>
+        <div class="draw"><div class="stream"></div></div>
+        <ol class="says">
+          <li>We give the model two words, “The sky.” What could come next?</li>
+          <li>The model scores many possible pieces. “ over” gets a good score, so it adds it.</li>
+          <li>Now it reads “The sky over” and does the same thing again. It adds “ Dakar.”</li>
+          <li>Every new piece becomes part of the text. It helps the model choose the next one.</li>
+          <li>Piece by piece, we get a whole sentence.</li>
+          <li>Did the model look out of a window? No. It wrote a likely sentence. It sounds right, but it may be false.</li>
+        </ol>
       </div>
     </section>
-    <section id="final" data-name="Back to the river" class="night digital" style="--paper:#07091e;--accent:#ff9973">
-      <div class="plate"><img loading="lazy" decoding="async" src="assets/art/horizon.webp" alt=""></div>
+    <section id="agents" data-name="Agents and proofs" class="night digital" style="--paper:#0a1d24;--accent:#8fe3b4">
+      <div class="plate"></div>
       <div class="copy">
-        <div class="label">08 <span></span> Since 2022</div>
-        <h2>Back to <em>the river</em></h2>
-        <p>Remember the boat that docked at Uruk? Ask a language model how much barley it carried. It might tell you “twelve sacks.” It sounds precise. But where did that number come from? We never gave it one.</p>
-        <p>What would the scribe do? Check the record. An <button class="topic" aria-haspopup="dialog" data-topic="agent">AI agent</button> can use a tool to look for evidence, then revise its answer. Researchers showed one way to do this in 2022 with <button class="topic" aria-haspopup="dialog" data-topic="react">ReAct</button>.</p>
-        <p>The scribe pressed a mark into clay. You press Enter. What happens next?</p>
+        <div class="label">08 <span></span> 2022–2026</div>
+        <h2>From answers to actions</h2>
+        <p>A chatbot gives you words. An <button class="topic" aria-haspopup="dialog" data-topic="agent">agent</button> can also do things. It can search the web, open a file or use a calculator.</p>
+        <p>In 2022, researchers show a simple way to do it, called <button class="topic" aria-haspopup="dialog" data-topic="react">ReAct</button>. The AI thinks, uses a tool, looks at the result, then thinks again.</p>
+        <p>From 2024, some models <button class="topic" aria-haspopup="dialog" data-topic="reasoning">take more time to think</button>. They become very good at math. In 2025, one reaches gold-medal level at the <button class="topic" aria-haspopup="dialog" data-topic="olympiad">Mathematical Olympiad</button>. In 2026, AI helps answer questions that had been open for decades. A program called <button class="topic" aria-haspopup="dialog" data-topic="lean">Lean</button> can check many of the proofs.</p>
         <div class="links">
-          <a class="action continue" href="llms.html">Follow a question →</a>
-          <button class="compare" aria-haspopup="dialog">Try a tool</button>
+          <button class="more" aria-controls="proofs" aria-haspopup="dialog">The math breakthroughs <span aria-hidden="true">↗</span></button>
           <button class="sources" aria-haspopup="dialog">Sources</button>
         </div>
         <template><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">Yao, Zhao, Yu, Du, Shafran, Narasimhan &amp; Cao · ReAct: Synergizing Reasoning and Acting ↗</a>
-          <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic · Building effective agents ↗</a></template>
+          <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic · Building effective agents ↗</a>
+          <a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener">OpenAI · Learning to reason with LLMs (2024) ↗</a>
+          <a href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener">DeepSeek-AI · DeepSeek-R1 (2025) ↗</a></template>
+      </div>
+      <div class="demo guide weather" data-guide="weather" role="group" aria-label="A chatbot and an agent · Example, not live weather">
+        <small>A chatbot and an agent · Example, not live weather</small>
+        <div class="draw">
+          <ol class="path">
+            <li class="you"><b>You</b>Do I need an umbrella in Dakar today?</li>
+            <li><b>Chatbot</b>I can’t check today’s weather.</li>
+            <li><b>Agent</b>I’ll ask a weather service.</li>
+            <li class="tool"><b>Weather service</b>Dakar, today: 26 °C, heavy rain</li>
+            <li><b>Agent</b>Yes. Take an umbrella.</li>
+          </ol>
+        </div>
+        <ol class="says">
+          <li>You ask a question about today.</li>
+          <li>A chatbot with no tools can’t know the answer. It only has what it learned before.</li>
+          <li>An agent can use a tool. Here, it decides to ask a weather service.</li>
+          <li>The weather service sends back today’s forecast.</li>
+          <li>The agent reads it and answers you. For something important, such as spending money, a good agent asks you first.</li>
+        </ol>
+      </div>
+    </section>
+    <dialog class="story" id="proofs" data-name="AI and mathematics" data-parent="agents" aria-labelledby="proofs-title">
+      <form method="dialog"><button aria-label="Close story">×</button></form>
+      <div class="label">Side story <span></span> 2024–2026</div>
+      <h2 id="proofs-title">When machines prove things</h2>
+      <p>Some math questions stay open for a hundred years. Now AI is starting to answer a few of them.</p>
+      <p>An answer can be announced in one day, then take months to check. So look at the colored label under each result. It tells you how sure we are. We checked these labels on December 26, 2026.</p>
+      <ol class="milestones">
+        <li><small>July 2024</small><h3>A silver medal</h3><p>The Mathematical Olympiad is a very hard contest for high school students. Google DeepMind’s AI solves four of the six problems.</p><span class="status ok">Graded by mathematicians</span></li>
+        <li><small>May 2025</small><h3>One step less</h3><p>Computers multiply tables of numbers all day long. For one kind of small table, a method from 1969 took 49 multiplications. Google’s AlphaEvolve finds a way to do it in 48.</p><span class="status ok">Published by Google DeepMind</span></li>
+        <li><small>July 2025</small><h3>A gold medal</h3><p>Google’s AI solves five of the six Olympiad problems. OpenAI says its own AI got the same score.</p><span class="status ok">Google’s answers graded by the contest</span></li>
+        <li><small>May 2026</small><h3>Dots on a page</h3><figure><img loading="lazy" decoding="async" src="assets/archive/erdos.webp" width="515" height="348" alt="Paul Erdős, an old man, reads a paper with Terence Tao, a young boy."><figcaption>Paul Erdős with Terence Tao, aged 10, who became a famous mathematician. <span><a href="https://commons.wikimedia.org/wiki/File:Paul_Erdos_with_Terence_Tao.jpg" target="_blank" rel="noopener">Billy or Grace Tao ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></span></figcaption></figure><p>Put many dots on a page. How many pairs can be exactly one unit apart? In 1946, Paul Erdős made a guess about this. An OpenAI model shows that his guess was wrong.</p><span class="status ok">Checked by mathematicians</span></li>
+        <li><small>July 2026</small><h3>Can two points land in the same place?</h3><p>Some formulas move points from one place to another. In 1939, Ott-Heinrich Keller asked about formulas that never flatten space, not even in one spot. Can two points ever land in the same place? The guess was no. It’s called the Jacobian conjecture. Levent Alpöge, a mathematician at Anthropic, shares an example found with Claude. It shows that the guess is wrong in three dimensions or more. In two dimensions, nobody knows.</p><span class="status ok">You can check it yourself</span>
+      <div class="demo guide collide" data-guide="collide" role="group" aria-label="Check it step by step · Real calculation">
+        <small>Check it step by step · Real calculation</small>
+        <div class="draw">
+          <svg viewBox="0 0 440 190" aria-hidden="true">
+            <path d="M70 32C190 32 220 95 356 95"/><path d="M70 95H356"/><path d="M70 158C190 158 220 95 356 95"/>
+            <g><circle cx="58" cy="32" r="14"/><text x="58" y="37">A</text></g><g><circle cx="58" cy="95" r="14"/><text x="58" y="100">B</text></g><g><circle cx="58" cy="158" r="14"/><text x="58" y="163">C</text></g>
+            <circle class="target" cx="374" cy="95" r="18"/>
+          </svg>
+          <p class="landing"></p>
+        </div>
+        <ol class="says">
+          <li>Here are three points, A, B and C. They are in three different places.</li>
+          <li>We send each one through the same formula. The old idea says they must land in three different places.</li>
+          <li>A goes first. Remember where it lands.</li>
+          <li>B lands in the same place.</li>
+          <li>C does too.</li>
+          <li>Three points, one landing place. So the old idea is wrong. Your browser did this calculation.</li>
+        </ol>
+      </div>
+      <details><summary>See the formula</summary>
+        <p>(1+xy)³z + y²(1+xy)(4+3xy)<br>y + 3x(1+xy)²z + 3xy²(4+3xy)<br>2x − 3x²y − x³z</p>
+        <p>Start from A (0, 0, −0.25), B (1, −1.5, 6.5) and C (−1, 1.5, 6.5). For readers who know calculus, the Jacobian determinant is −2 everywhere.</p>
+      </details></li>
+        <li><small>August 2026</small><h3>Ten results at once</h3><p>OpenAI publishes ten new results. Some are about packing spheres, a bit like stacking oranges in a box.</p><span class="status ok">Checked in Lean, a program that checks proofs</span></li>
+        <li><small>September 2026</small><h3>Water and air</h3><p>The Navier–Stokes equations describe how water and air move. Can the movement ever become infinitely violent? OpenAI says yes, if an outside force pushes the fluid. But researchers find that the written proof and the version checked by computer don’t fully match.</p><span class="status open">Not settled</span></li>
+        <li><small>November 2026</small><h3>The smallest things</h3><p>The Yang–Mills equations describe the tiny particles inside atoms. OpenAI builds part of the math they need. So do Alpöge and a colleague, working with Claude. The biggest question, called the mass gap, is still open.</p><span class="status part">Partly solved</span></li>
+        <li><small>November 2026</small><h3>The secret of prime numbers</h3><figure><img loading="lazy" decoding="async" src="assets/archive/riemann.webp" width="566" height="760" alt="Portrait of Bernhard Riemann, a man with a beard and glasses."><figcaption>Bernhard Riemann in 1863. <span><a href="https://commons.wikimedia.org/wiki/File:Bernhard_Riemann_2.jpg" target="_blank" rel="noopener">Unknown photographer ↗</a> · Public domain</span></figcaption></figure><p>A prime number, such as 2, 3, 5 or 7, can only be divided by 1 and itself. In 1859, Bernhard Riemann made a guess about where the primes are. Alpöge, guiding Claude, releases a proof that he was right. It’s 17 million lines of code. Experts confirm that a computer has checked it. Mathematicians are still trying to understand it.</p><span class="status part">Checked by computer · People are still reading it</span></li>
+        <li><small>December 2026</small><h3>And more</h3><p>New answers are announced to three other famous problems. One is about shapes in four dimensions. The others are called the invariant subspace problem and the abc conjecture.</p><span class="status open">Being checked</span></li>
+      </ol>
+      <p>Most of these results were announced by the companies that make the AI. A computer can check that every step is correct. People still have to check that it answered the right question. And they have to explain what it means.</p>
+      <button class="sources" aria-haspopup="dialog">Sources</button>
+      <template><a href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/" target="_blank" rel="noopener">Google DeepMind · Silver-medal standard at the IMO (2024) ↗</a>
+          <a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener">Google DeepMind · AlphaEvolve (2025) ↗</a>
+          <a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" target="_blank" rel="noopener">Google DeepMind · Gold-medal standard at the IMO (2025) ↗</a>
+          <a href="https://openai.com/index/model-disproves-discrete-geometry-conjecture/" target="_blank" rel="noopener">OpenAI · The unit distance problem (2026) ↗</a>
+          <a href="https://mathworld.wolfram.com/JacobianConjecture.html" target="_blank" rel="noopener">Wolfram MathWorld · Jacobian Conjecture ↗</a>
+          <a href="https://openai.com/index/ten-advances-in-mathematics/" target="_blank" rel="noopener">OpenAI · Ten advances in mathematics (2026) ↗</a>
+          <a href="https://www.kcl.ac.uk/news/openais-navier-stokes-proof-called-into-question" target="_blank" rel="noopener">King’s College London · The Navier–Stokes proof called into question (2026) ↗</a>
+          <a href="https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/" target="_blank" rel="noopener">Quanta · AI and the Yang–Mills problem (2026) ↗</a>
+          <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">Lean community · Verification of the Riemann hypothesis (2026) ↗</a>
+          <a href="https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/" target="_blank" rel="noopener">Quanta · The AI avalanche (2026) ↗</a>
+          <a href="https://www.scientificamerican.com/article/openais-blockbuster-navier-stokes-proof-isnt-what-we-thought-it-was/" target="_blank" rel="noopener">Scientific American · A closer look at the Navier–Stokes proof (2026) ↗</a></template>
+    </dialog>
+    <section id="final" data-name="What comes next" class="touring night digital" style="--paper:#07091e;--accent:#ff9973">
+      <div class="plate"><img loading="lazy" decoding="async" src="assets/art/horizon.webp" alt=""></div>
+      <div class="copy">
+        <div class="label">09 <span></span> From here</div>
+        <h2>What will we <em>build next?</em></h2>
+        <p>We started with lines on a bone. Now machines can write, prove things and move.</p>
+        <p>Nobody knows what comes next. But we can look at what people are building today, and at the questions that are still open.</p>
+        <div class="links">
+          <a class="action continue" href="#tomorrow">Look ahead ↓</a>
+          <button class="sources" aria-haspopup="dialog">Sources</button>
+        </div>
+        <template><a href="https://arxiv.org/abs/2101.03961" target="_blank" rel="noopener">Fedus, Zoph &amp; Shazeer · Switch Transformers (2021) ↗</a>
+          <a href="https://arxiv.org/abs/2312.00752" target="_blank" rel="noopener">Gu &amp; Dao · Mamba (2023) ↗</a>
+          <a href="https://arxiv.org/abs/2502.09992" target="_blank" rel="noopener">Nie et al. · Large Language Diffusion Models (2025) ↗</a>
+          <a href="https://arxiv.org/abs/2506.09985" target="_blank" rel="noopener">Assran et al. · V-JEPA 2 (2025) ↗</a>
+          <a href="https://arxiv.org/abs/2501.00663" target="_blank" rel="noopener">Behrouz, Zhong &amp; Mirrokni · Titans: Learning to Memorize at Test Time (2024) ↗</a>
+          <a href="https://arxiv.org/abs/2307.15818" target="_blank" rel="noopener">Brohan et al. · RT-2 (2023) ↗</a>
+          <a href="https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/" target="_blank" rel="noopener">Google DeepMind · Gemini Robotics 2 (July 2026) ↗</a>
+          <a href="https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/" target="_blank" rel="noopener">Google DeepMind · Gemini Robotics 2.5 (November 2026) ↗</a>
+          <a href="https://arxiv.org/abs/2311.02462" target="_blank" rel="noopener">Morris et al. · Levels of AGI (2023) ↗</a>
+          <a href="https://arxiv.org/abs/2401.02843" target="_blank" rel="noopener">Grace et al. · Thousands of AI Authors on the Future of AI (2024) ↗</a>
+          <a href="https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026" target="_blank" rel="noopener">International AI Safety Report 2026 ↗</a>
+          <a href="https://doi.org/10.1016/S0065-2458(08)60418-0" target="_blank" rel="noopener">I. J. Good · Speculations Concerning the First Ultraintelligent Machine (1965) ↗</a></template>
+      </div>
+      <div class="guide tour" id="tomorrow" role="group" aria-label="Five looks ahead">
+        <ol class="says">
+          <li><div class="recap icons"><div><svg viewBox="0 0 80 60" aria-hidden="true"><g class=""><circle cx="12" cy="22" r="5"/><path d="M6 42v-6a6 6 0 0 1 12 0v6z"/></g><g class="lit"><circle cx="26" cy="22" r="5"/><path d="M20 42v-6a6 6 0 0 1 12 0v6z"/></g><g class=""><circle cx="40" cy="22" r="5"/><path d="M34 42v-6a6 6 0 0 1 12 0v6z"/></g><g class="lit"><circle cx="54" cy="22" r="5"/><path d="M48 42v-6a6 6 0 0 1 12 0v6z"/></g><g class=""><circle cx="68" cy="22" r="5"/><path d="M62 42v-6a6 6 0 0 1 12 0v6z"/></g></svg><b><button class="topic" aria-haspopup="dialog" data-topic="experts">A team of specialists</button></b></div><div><svg viewBox="0 0 80 60" aria-hidden="true"><path class="line" d="M8 14h30M8 22h30M8 30h30M8 38h30M8 46h20"/><path class="line" d="M43 30h8m-4-4 4 4-4 4"/><rect class="lit" x="56" y="20" width="18" height="20" rx="3"/></svg><b><button class="topic" aria-haspopup="dialog" data-topic="mamba">A short summary</button></b></div><div><svg viewBox="0 0 80 60" aria-hidden="true"><rect class="lit" x="6" y="22" width="15" height="15" rx="2"/><rect x="24" y="22" width="15" height="15" rx="2"/><rect class="lit" x="42" y="22" width="15" height="15" rx="2"/><rect x="60" y="22" width="15" height="15" rx="2"/></svg><b><button class="topic" aria-haspopup="dialog" data-topic="textdiffusion">Words in any order</button></b></div><div><svg viewBox="0 0 80 60" aria-hidden="true"><path class="line" d="M4 28h42v26"/><path class="lit" d="m52 26 13 4-4 13-12-4z"/><path class="line" d="M55 50v5m7-5v5"/></svg><b><button class="topic" aria-haspopup="dialog" data-topic="world">Learning from videos</button></b></div></div><div class="stop"><small>New designs</small><h3>Will AI be built in another way?</h3><p>Most chatbots still use the Transformer, from 2017. Researchers are testing other ideas. Choose one of these four to learn more, or go on.</p><p class="echo"><b>What we don’t know yet</b> Will one of these ideas replace the Transformer? Could an AI keep learning all its life, as you do?</p></div></li>
+          <li><figure><img loading="lazy" decoding="async" src="assets/archive/robot.webp" width="460" height="532" alt="A robot shaped like a person, standing on a stage at a trade show."><figcaption>A robot at a trade show in 2026, made by a different company. <span><a href="https://commons.wikimedia.org/wiki/File:AGIBOT-X2-_by_JxFile_MWC26.jpg" target="_blank" rel="noopener">Jorge Jaramillo ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></span></figcaption></figure><div class="stop"><small>Robots</small><h3>Can AI use its hands?</h3><p>Real life is hard for robots. Floors are slippery. Cups break. In 2026, Google DeepMind said its robot prepared parts for a Mercedes-Benz factory line and succeeded 96% of the time. That was a test, on one job.</p><p class="echo"><b>What we don’t know yet</b> Could a robot walk into a kitchen it has never seen and safely make dinner?</p><p><button class="topic" aria-haspopup="dialog" data-topic="vla">How a robot follows your words</button></p></div></li>
+          <li><figure><img loading="lazy" decoding="async" src="assets/archive/protein.webp" width="900" height="455" alt="A colorful model of a long, folded protein."><figcaption>A protein shape predicted by AlphaFold. <span><a href="https://commons.wikimedia.org/wiki/File:Human_CCDC148_AlphaFold_predicted_structure.png" target="_blank" rel="noopener">Nabitology ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure><div class="stop"><small>Science</small><h3>Can AI discover new things?</h3><p>It already helps. This is the shape of a tiny part of the human body, a protein. AI predicted it. AI also helps write proofs in math. For now, people choose the questions and check the answers.</p><p class="echo"><b>What we don’t know yet</b> Can a machine find a good question by itself? And what if nobody can understand its answer?</p><p><button class="topic" aria-haspopup="dialog" data-topic="alphafold">More about proteins</button></p></div></li>
+          <li><div class="rings"><svg viewBox="30 30 220 138" role="img" aria-label="Three circles, one inside the other. One task, almost any task, beyond us."><g class=""><ellipse cx="140" cy="100" rx="95" ry="62"/><text x="140" y="54">Beyond us</text></g><g class="lit"><ellipse cx="140" cy="113" rx="72" ry="45"/><text x="140" y="86">Almost any task</text></g><g class=""><ellipse cx="140" cy="128" rx="46" ry="27"/><text x="140" y="132">One task</text></g></svg></div><div class="stop"><small>AGI</small><h3>Could one AI do almost everything?</h3><p>Today’s AI can solve a very hard problem, then fail at an easy one. Some people want to build AGI. It would do almost any task as well as a person. In a 2023 survey, researchers gave a 50% chance that machines would beat us at every task by 2047. Some say sooner. Others say much later.</p><p class="echo"><b>What we don’t know yet</b> When will it happen? Will it happen at all? Even the experts disagree on what AGI means.</p><p><button class="topic" aria-haspopup="dialog" data-topic="agi">More about AGI</button></p></div></li>
+          <li><div class="rings"><svg viewBox="30 30 220 138" role="img" aria-label="Three circles, one inside the other. One task, almost any task, beyond us."><g class="lit"><ellipse cx="140" cy="100" rx="95" ry="62"/><text x="140" y="54">Beyond us</text></g><g class=""><ellipse cx="140" cy="113" rx="72" ry="45"/><text x="140" y="86">Almost any task</text></g><g class=""><ellipse cx="140" cy="128" rx="46" ry="27"/><text x="140" y="132">One task</text></g></svg></div><div class="stop"><small>Superintelligence</small><h3>And if machines went beyond us?</h3><p>Some people imagine a machine smarter than all of us, at everything. Nobody has built one. Nobody knows if it’s possible.</p><p class="echo"><b>What we don’t know yet</b> Who would decide what it may do? How would we keep it safe? Who would benefit? People need to answer these questions, not machines.</p><p><button class="topic" aria-haspopup="dialog" data-topic="super">Where this idea comes from</button></p></div></li>
+        </ol>
+      </div>
+      <div class="copy after">
+        <p>The next chapter isn’t written yet. You could help write it. Start by seeing how today’s machines work.</p>
+        <div class="links"><a class="action continue" href="llms.html">How LLMs work →</a></div>
       </div>
     </section>
   </main>
@@ -361,7 +592,7 @@
   </nav>
   <dialog id="contents" aria-labelledby="book-title">
     <form method="dialog"><button aria-label="Close">×</button></form>
-    <div class="label">Book I <span></span> Origins</div>
+    <div class="label">Book I <span></span> The history of AI</div>
     <h2 id="book-title">Contents</h2>
     <nav aria-label="Contents"></nav>
     <button class="sources">All sources</button>
@@ -369,7 +600,7 @@
   <dialog id="notes" aria-labelledby="notes-title">
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2 id="notes-title">Sources</h2>
-    <p>The prologue is a reflection on language, separate from the dated history. The scenes are artistic interpretations and the experiments are teaching simulations.</p>
+    <p>The prologue is a reflection on language, separate from the dated history. The big painted scenes were made with AI and come from the imagination. The photos show real objects, places and people. The step-by-step examples are simplified.</p>
     <div id="references"></div>
   </dialog>
   <dialog id="atlas" aria-labelledby="entry-title">
@@ -380,18 +611,9 @@
     <form method="dialog"><button aria-label="Close video" autofocus>×</button></form>
     <div class="label">Archive <span></span> LeNet-1</div>
     <h2 id="film-title">Reading a handwritten digit</h2>
-    <p>Watch the predictions as a digit moves in front of the camera. Which parts of the handwriting can change before the network changes its mind?</p>
+    <p>This is the real program, filmed at the time. A digit moves in front of the camera, and the computer says which one it sees.</p>
     <div class="player"></div>
     <a href="https://www.youtube.com/watch?v=H0oEr40YhrQ" target="_blank" rel="noopener">Watch the restored demo on Yann LeCun’s YouTube channel ↗</a>
-  </dialog>
-  <dialog id="weather" aria-labelledby="weather-title">
-    <form method="dialog"><button aria-label="Close">×</button></form>
-    <div class="label">Simulation</div>
-    <h2 id="weather-title">The weather in Dakar</h2>
-    <p>“What’s the weather in Dakar right now?”</p>
-    <div class="options"><button aria-pressed="true">LLM alone</button><button aria-pressed="false">Agent with a tool</button></div>
-    <div aria-live="polite" id="route"></div>
-    <small>Local simulation. No live weather data.</small>
   </dialog>
 </body>
 </html>

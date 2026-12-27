@@ -8,7 +8,7 @@
 
 ## Documents and photographs
 
-The Wikimedia Commons images below were resized to 640 pixels in height and encoded as WebP files. Each derivative retains the license listed here. The credit links point to the original file records.
+The Wikimedia Commons images below were resized and encoded as WebP files. Rows marked “cropped” show part of the original. Each derivative retains the license listed here. The credit links point to the original file records.
 
 | File | Credit and source | License |
 | --- | --- | --- |
@@ -28,6 +28,32 @@ The Wikimedia Commons images below were resized to 640 pixels in height and enco
 | [hinton.webp](assets/archive/hinton.webp) | [Cmichel67](https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_in_2026.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [bengio.webp](assets/archive/bengio.webp) | [Xuthoria](https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_04.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [lecun.webp](assets/archive/lecun.webp) | [Jérémy Barande](https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_%2853814052697%29_%28cropped%29.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| [square.webp](assets/archive/square.webp) | [Yale Peabody Museum · A. Urcia](https://commons.wikimedia.org/wiki/File:YBC-7289-OBV-REV.jpg) (cropped) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [comet.webp](assets/archive/comet.webp) | [Linguica](https://commons.wikimedia.org/wiki/File:Babylonian_tablet_recording_Halley%27s_comet.jpg) (cropped) | Public domain |
+| [rhind.webp](assets/archive/rhind.webp) | [British Museum papyrus](https://commons.wikimedia.org/wiki/File:Rhind_Mathematical_Papyrus.jpg) | Public domain |
+| [ishango.webp](assets/archive/ishango.webp) | [Ben2](https://commons.wikimedia.org/wiki/File:Os_d%27Ishango_IRSNB.JPG) (cropped) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [khipu.webp](assets/archive/khipu.webp) | [bobistraveling](https://commons.wikimedia.org/wiki/File:52_Quipu_Inca_Larco_Museum_Lima_Peru_1840.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [eclipse.webp](assets/archive/eclipse.webp) | [Maya scribes](https://commons.wikimedia.org/wiki/File:Dresden_Codex_-_eclypses_pages_51_-_58.jpg) | Public domain |
+| [iching.webp](assets/archive/iching.webp) | [Chart owned by Leibniz, unknown maker](https://commons.wikimedia.org/wiki/File:Diagram_of_I_Ching_hexagrams_owned_by_Gottfried_Wilhelm_Leibniz,_1701.jpg) (cropped) | Public domain |
+| [algorizmi.webp](assets/archive/algorizmi.webp) | [Latin manuscript of al-Khwarizmi](https://commons.wikimedia.org/wiki/File:Dixit_algorizmi.png) | Public domain |
+| [jacquard.webp](assets/archive/jacquard.webp) | [Stephencdickson](https://commons.wikimedia.org/wiki/File:A_Jacquard_loom_showing_information_punchcards,_National_Museum_of_Scotland.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [engine.webp](assets/archive/engine.webp) | [Science Museum, London](https://commons.wikimedia.org/wiki/File:Babbages_Analytical_Engine,_1834-1871._%289660574685%29.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| [noteg.webp](assets/archive/noteg.webp) | [Ada Lovelace](https://commons.wikimedia.org/wiki/File:Diagram_for_the_computation_of_Bernoulli_numbers.jpg) | Public domain |
+| [cajal.webp](assets/archive/cajal.webp) | [Santiago Ramón y Cajal](https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg) | Public domain |
+| [ibm704.webp](assets/archive/ibm704.webp) | [NASA](https://commons.wikimedia.org/wiki/File:IBM_Electronic_Data_Processing_Machine_-_GPN-2000-001881.jpg) | Public domain |
+| [dartmouth.webp](assets/archive/dartmouth.webp) | [Kane5187](https://commons.wikimedia.org/wiki/File:Dartmouth_College_campus_2007-10-20_09.JPG) | Public domain |
+| [mnist.webp](assets/archive/mnist.webp) | [Josef Steppan](https://commons.wikimedia.org/wiki/File:MnistExamples.png) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [deepblue.webp](assets/archive/deepblue.webp) | [James the photographer](https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [sedol.webp](assets/archive/sedol.webp) | [LG Electronics](https://commons.wikimedia.org/wiki/File:Lee_Se-Dol.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [goban.webp](assets/archive/goban.webp) | [Goban1](https://commons.wikimedia.org/wiki/File:FloorGoban.JPG) | Public domain |
+| [protein.webp](assets/archive/protein.webp) | [Nabitology](https://commons.wikimedia.org/wiki/File:Human_CCDC148_AlphaFold_predicted_structure.png) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [riemann.webp](assets/archive/riemann.webp) | [Unknown photographer](https://commons.wikimedia.org/wiki/File:Bernhard_Riemann_2.jpg) | Public domain |
+| [frog.webp](assets/archive/frog.webp) | [SriMesh](https://commons.wikimedia.org/wiki/File:Northern_Leopard_Frog.jpg) (cropped) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [robot.webp](assets/archive/robot.webp) | [Jorge Jaramillo](https://commons.wikimedia.org/wiki/File:AGIBOT-X2-_by_JxFile_MWC26.jpg) (cropped) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| [erdos.webp](assets/archive/erdos.webp) | [Billy or Grace Tao](https://commons.wikimedia.org/wiki/File:Paul_Erdos_with_Terence_Tao.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| [teletype.webp](assets/archive/teletype.webp) | [ArnoldReinhold](https://commons.wikimedia.org/wiki/File:ASR-33_at_CHM.agr.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [ifa.webp](assets/archive/ifa.webp) | [Brooklyn Museum](https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_75.147.1_Divination_Tray_Opon_Ifa.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| [tablet.webp](assets/archive/tablet.webp) | [The Metropolitan Museum of Art](https://commons.wikimedia.org/wiki/File:Cuneiform_tablet-_administrative_account_of_barley_distribution_with_cylinder_seal_impression_of_a_male_figure,_hunting_dogs,_and_boars_MET_DP297594.jpg) (cropped) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 ## Original illustrations
 

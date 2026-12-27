@@ -159,12 +159,6 @@ dialog [aria-current]{font-weight:600}
 dialog a span{font:13px var(--mono);color:var(--accent)}
 dialog a small{margin-left:auto;font-size:12px;letter-spacing:0;text-align:right;text-transform:none}
 dialog .sources{margin-top:24px}
-#weather{background:#121634;color:white;--accent:#ffab8b}
-#weather form button{color:var(--ink)}
-#weather .options{margin:24px 0}
-#route ol{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:6px;color:var(--accent);font:14px/1.6 var(--mono)}
-#route li+li:before{content:"→ ";color:white}
-#weather small{margin-top:18px;font-size:11px}
 @media(min-aspect-ratio:21/10){
   .plate img,.plate[data-scene=debut] img{height:auto;max-height:117%;bottom:-6%}
 }
@@ -307,8 +301,8 @@ header .tabs{position:absolute;left:50%;transform:translateX(-50%)}
 }
 
 /* Optional stories and the original LeNet-1 recording. */
-.more,.compare,.film-link{padding:9px 0;border-bottom:1px solid currentColor;font-size:14px;font-weight:600}
-.more:hover,.compare:hover,.film-link:hover{color:var(--accent)}
+.more,.film-link{padding:9px 0;border-bottom:1px solid currentColor;font-size:14px;font-weight:600}
+.more:hover,.film-link:hover{color:var(--accent)}
 .film-link{color:var(--accent)}
 .film-link span{font-size:12px;margin-right:4px}
 .links .continue{padding:13px 20px;font-size:15px;border:0}
