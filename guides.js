@@ -124,6 +124,7 @@ const GUIDES = (() => {
       many('img', steps[now + 1] || box).forEach(img => img.loading = 'eager');
       next.textContent = now === steps.length - 1 ? 'Start again ↺' : 'Next →';
       draw[name]?.(now, box);
+      box.dispatchEvent(new CustomEvent('step', {detail: now}));
     };
     // On a small screen, bring the next photo back into view.
     const turn = step => {
@@ -138,5 +139,6 @@ const GUIDES = (() => {
     return go;
   }
   const all = many('.guide').map(box => [box, start(box)]);
-  return {restart: root => all.forEach(([box, go]) => root.contains(box) && go(0))};
+  return {go: (root, step) => all.find(([box]) => box === root)[1](step),
+    restart: root => all.forEach(([box, go]) => root.contains(box) && go(0))};
 })();

@@ -4,14 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How LLMs work — LLM &amp; Agents</title>
-  <meta name="description" content="Follow a question through a language model. Explore tokens, attention and the loop that turns predictions into a reply.">
+  <meta name="description" content="How does an AI learn to write? A guided walkthrough for beginners, from collecting text to training.">
   <link rel="icon" href="assets/sun.svg">
   <link rel="stylesheet" href="book.css?v=4">
-  <link rel="stylesheet" href="llms.css?v=4">
-  <link rel="stylesheet" href="cinema.css?v=4">
-  <script defer src="signals.js?v=4"></script>
-  <script defer src="llms.js?v=4"></script>
-  <script defer src="training.js?v=2"></script>
+  <link rel="stylesheet" href="llms.css?v=6">
+  <script defer src="tiny-model.js?v=1"></script>
+  <script defer src="guides.js?v=2"></script>
+  <script type="module" src="lesson.js?v=1"></script>
 </head>
 <body>
   <header>
@@ -20,164 +19,183 @@
       <a href="index.html">History</a>
       <a href="llms.html" aria-current="page">How LLMs work</a>
     </nav>
-    <a class="open-lab" href="network.html">
-      <svg viewBox="0 0 36 30" aria-hidden="true">
-        <path d="M5 8L18 4L31 15L18 26L5 22L18 15L5 8L18 26M5 22L18 4M18 15H31"/>
-        <circle cx="5" cy="8" r="3"/><circle cx="5" cy="22" r="3"/><circle cx="18" cy="4" r="3"/><circle cx="18" cy="15" r="3"/><circle cx="18" cy="26" r="3"/><circle cx="31" cy="15" r="3"/>
-      </svg>3D network ↗
-    </a>
   </header>
   <main>
-    <div id="walkthrough">
-      <div class="label">How LLMs work <span></span> Try a question</div>
-      <h1><label for="country">What is the capital of</label> <select id="country" aria-label="Choose a country"><option>Senegal</option><option>Japan</option><option>Italy</option></select>?</h1>
-      <nav class="route" aria-label="Choose a step">
-        <button aria-pressed="true" aria-controls="inspect"><span>01</span>Prompt</button><i aria-hidden="true"></i>
-        <button aria-pressed="false" aria-controls="inspect"><span>02</span>Tokens</button><i aria-hidden="true"></i>
-        <button aria-pressed="false" aria-controls="inspect"><span>03</span>Attention</button><i aria-hidden="true"></i>
-        <button aria-pressed="false" aria-controls="inspect"><span>04</span>Prediction</button><i aria-hidden="true"></i>
-        <button aria-pressed="false" aria-controls="inspect"><span>05</span>Reply</button>
-      </nav>
-      <article id="inspect" aria-labelledby="stage-title">
-        <div class="theater">
-          <div class="visual" role="group" aria-label="Explore the model">
-            <div id="field" aria-hidden="true"></div>
-            <div class="beam-labels" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="pieces" role="group" aria-label="Choose a token"></div>
-            <div id="result"></div>
-          </div>
-          <div class="transport">
-            <button type="button" id="play">▶ Play</button>
-            <input id="scrub" type="range" min="0" max="5000" value="0" aria-label="Animation position">
-            <output for="scrub" id="count"></output>
-          </div>
-        </div>
-        <div class="explanation">
-          <h2 id="stage-title" aria-live="polite"></h2>
-          <p id="prompt"></p>
-          <div id="activity"></div>
-          <button id="learn" aria-haspopup="dialog"></button>
-          <div class="controls"><button id="back" aria-label="Previous step">←</button><button id="forward">Split the question →</button></div>
-        </div>
-      </article>
-    </div>
-    <div class="note"><span>Guided simulation · Example tokens, attention weights and probabilities</span><a href="#training">Train a tiny model ↓</a></div>
-    <noscript><style>#walkthrough,.note,#training,#family{display:none}</style>Enable JavaScript to try the interactive examples.</noscript>
-    <aside id="primer">
-      <h2>Where does machine learning fit?</h2>
-      <div id="family" role="group" aria-label="Explore the nested fields">
-        <button>AI</button><i aria-hidden="true">→</i><button>Machine learning</button><i aria-hidden="true">→</i><button>Deep learning</button><i aria-hidden="true">→</i><button>LLMs</button>
+    <article id="overview">
+      <h1>How does an AI <em>learn to write?</em></h1>
+      <p class="intro">Assistants like ChatGPT and Claude run on a <strong>large language model</strong>, or LLM. It’s a computer program that writes text. Nobody types its answers in by hand. It learns, in stages. Here are the three stages, with the same example each time.</p>
+      <ol class="stages">
+        <li>
+          <h2><span>1</span> Preparation</h2>
+          <div class="sketch"><p>Web pages, books, code <i>+</i> thousands of computer chips</p></div>
+          <p>A company collects a huge amount of text and cleans it. It also gets the machines ready.</p>
+          <p class="gain"><b>At the end</b> Everything is ready, but nothing has been learned yet.</p>
+          <span class="soon">Next lesson, not ready yet</span>
+        </li>
+        <li>
+          <h2><span>2</span> Training</h2>
+          <div class="sketch"><p>The capital of Senegal is <i>?</i></p></div>
+          <p>The model guesses hidden words and learns from its mistakes. Later, people show it what a good answer looks like.</p>
+          <p class="gain"><b>At the end</b> It can write, and it behaves like an assistant.</p>
+          <a class="action" href="#training">Start here ↓</a>
+        </li>
+        <li class="use">
+          <h2><span>3</span> Inference</h2>
+          <div class="sketch pair"><p class="you">What is the capital of Senegal?</p><p class="bot">Dakar.</p></div>
+          <p>You ask a question. The model writes its reply piece by piece, using what it learned before.</p>
+          <p class="gain"><b>At the end</b> You have your answer.</p>
+          <span class="soon">Later lesson, not ready yet</span>
+        </li>
+      </ol>
+      <div class="when" aria-hidden="true"><span>Before you ever use it</span><span>Every time you ask</span></div>
+      <details>
+        <summary>AI, machine learning, deep learning… what’s the difference?</summary>
+        <p>They fit inside each other, like boxes.</p>
+        <ul>
+          <li><b>AI</b> is the biggest box. It means any machine that does something we’d call clever.</li>
+          <li><b>Machine learning</b> is one way to make AI. The machine learns from examples instead of following rules written by hand.</li>
+          <li><b>Deep learning</b> is one kind of machine learning. It uses neural networks with many layers. You’ll see a small network below.</li>
+          <li><b>LLMs</b> are deep learning models that learned from text.</li>
+        </ul>
+      </details>
+    </article>
+
+    <article id="training">
+      <div class="top">
+        <h2><span>Stage 2</span> Training</h2>
+        <nav id="parts" aria-label="Parts of training">
+          <button aria-current="step">Prepare the text</button><button>Build the model</button><button>Learn by guessing</button><button>The result</button>
+        </nav>
       </div>
-      <p id="meaning" aria-live="polite"></p>
-      <div class="further"><a href="index.html#cards">Train a perceptron ↗</a><a href="network.html">Inside a neuron ↗</a></div>
-      <details>
-        <summary>Sources and further reading</summary>
-        <a href="https://developers.google.com/machine-learning/intro-to-ml/supervised">Google · Training and inference ↗</a>
-        <a href="https://developers.google.com/machine-learning/crash-course/llm/transformers">Google · Transformers and language models ↗</a>
-        <a href="https://arxiv.org/abs/1706.03762">Vaswani et al. · Attention Is All You Need ↗</a>
-        <a href="https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens">OpenAI · Understanding and counting tokens ↗</a>
-      </details>
-    </aside>
-    <dialog id="more" aria-labelledby="more-title">
-      <form method="dialog"><button aria-label="Close">×</button></form>
-      <div class="label">A closer look</div>
-      <h2 id="more-title"></h2>
-      <p></p><a></a>
-    </dialog>
-    <article id="training" aria-labelledby="training-title">
-      <div class="label">Experiment <span></span> Machine learning</div>
-      <h2 id="training-title">Train <em>a tiny model</em></h2>
-      <p class="intro">Six boats arrive at Uruk. Will the next record say “The boat carries <strong>barley</strong>” or “The boat carries <strong>wool</strong>”?</p>
-      <div class="workbench">
-        <div class="dataset">
-          <h3>1. Choose the examples</h3>
-          <p>Tap a tile to swap its cargo.</p>
-          <svg width="0" height="0" class="icons" aria-hidden="true">
-            <defs>
-              <symbol id="barley-icon" viewBox="0 0 64 64">
-                <path d="M12 58L48 16M24 44Q14 39 18 27Q29 34 24 44ZM33 34Q22 28 27 17Q37 24 33 34ZM42 23Q32 17 36 7Q46 12 42 23ZM24 44Q33 40 42 47Q30 54 24 44ZM33 34Q43 30 51 36Q40 44 33 34ZM42 23Q52 19 60 25Q49 33 42 23ZM46 19Q46 9 57 5Q56 16 46 19Z"/>
-              </symbol>
-              <symbol id="wool-icon" viewBox="0 0 64 64">
-                <circle cx="31" cy="29" r="22"/>
-                <path d="M11 20Q32 17 50 40M10 25Q32 22 47 44M10 31Q25 27 42 48M13 40Q18 32 24 32M16 45Q20 37 31 34M21 48Q26 40 36 38M27 21Q34 13 43 11M32 24Q41 16 47 16M38 27Q44 22 51 21M28 51Q24 61 39 56T60 57"/>
-              </symbol>
-            </defs>
-          </svg>
-          <div class="cargo" role="group" aria-label="Six training examples"></div>
-          <div id="mix"></div>
-        </div>
-        <div class="fit">
-          <h3>2. Train the model</h3>
-          <p>Each step uses all six records to adjust one number.</p>
-          <div class="forecast"><strong id="grain-score"></strong><strong id="wool-score"></strong></div>
-          <div class="distribution" aria-hidden="true"><i></i></div>
-          <div class="train-actions">
-            <button id="one">Train one step</button>
-            <button id="ten">10 steps</button>
-            <button id="restart">Reset</button>
+      <div id="lesson" class="guide" data-guide="lesson">
+        <div id="view" tabindex="0" role="img" aria-label="A 3D picture of the step described in the text. Use the arrow keys to turn it.">
+          <div id="labels" aria-hidden="true">
+            <div class="page"><b>Encyclopedia</b>The capital of Senegal is Dakar. The city lies on the coast…</div>
+            <div class="page"><b>Recipe</b>Wash the rice. Fry the fish until golden…</div>
+            <div class="page bad"><b>Spam</b>YOU WON!!! Click here for a FREE phone!!!</div>
+            <div class="page"><b>Book</b>The rain stopped at last, and the old man opened the door…</div>
+            <div class="page"><b>News</b>The new bridge opened to traffic this morning…</div>
+            <div class="page bad"><b>Copy</b>Wash the rice. Fry the fish until golden…</div>
+            <div class="page code"><b>Computer code</b>for day in week:<br>&nbsp; print(day)</div>
+            <div class="page"><b>Forum</b>My cat only drinks milk. Is that normal?</div>
+            <div class="page bad"><b>Private details</b>Name, home address, phone number…</div>
+            <div class="page"><b>School lesson</b>Plants need light, water and air…</div>
+            <div class="page"><b>Travel page</b>Rome is best on foot. Start early…</div>
+            <div class="page bad"><b>Broken page</b>�� Err0r <br>%%% ## �� null</div>
+            <div class="page"><b>Science article</b>We measured the ice every winter for ten years…</div>
+            <div class="page bad"><b>Copy</b>Wash the rice. Fry the fish until golden…</div>
+            <div class="page"><b>Letter</b>Dear Amina, thank you for the photos…</div>
+            <span class="column" hidden>Words so far</span><span class="column" hidden>The network</span><span class="column" hidden>Next word?</span>
           </div>
-          <div class="loss">
-            <div><small id="steps"></small><strong id="loss"></strong></div>
-            <svg viewBox="0 0 220 65" role="img" aria-label="Training loss">
-              <path class="baseline" d="M6 4V60H214"/>
-              <polyline/><circle r="4"/>
-            </svg>
+          <div id="mistake" class="tally" aria-hidden="true" hidden>Mistake score <b></b><small>0 would be perfect</small></div>
+          <div id="progress" class="tally" aria-hidden="true" hidden>
+            <div>Round <b id="round">0</b> <span>of <span data-fact="rounds">500</span></span></div>
+            <div>Average mistake <b id="error"></b></div>
+            <svg viewBox="0 0 200 52"><path d="M4 2V48H198"/><polyline points=""/></svg>
+            <div>“…Senegal is <i>Dakar</i>” <b id="dakar"></b></div>
           </div>
-          <p class="caption">Lower loss means a closer fit. Changing the records restarts this graph.</p>
-        </div>
-        <div class="curves">
-          <div class="curve-intro">
-            <h3>One number, two views</h3>
-            <p>Move the bias. Watch the gold dots track probability and loss.</p>
-            <small>Bias <span class="bias-value"></span></small>
-            <button type="button" class="adjust">Train one step →</button>
-          </div>
-          <div class="curve">
-            <h4>Barley probability <span class="prob-value"></span></h4>
-            <svg viewBox="0 0 360 180" role="img" aria-label="Sigmoid curve of barley probability versus bias">
-              <path class="axes" d="M36 21V145H344M190 21V145M36 83H344"/>
-              <text class="top" x="14" y="26"></text><text x="14" y="149">0</text>
-              <text class="low" x="36" y="166"></text><text x="190" y="166">0</text>
-              <text class="high" x="344" y="166"></text>
-              <polyline/><path class="guide"/><circle r="5"/>
-            </svg>
-          </div>
-          <div class="curve">
-            <h4>Average loss <span class="loss-value"></span></h4>
-            <svg viewBox="0 0 360 180" role="img" aria-label="Average log loss of the six examples versus bias">
-              <path class="axes" d="M36 21V145H344M190 21V145M36 83H344"/>
-              <text class="top" x="14" y="26"></text><text x="14" y="149">0</text>
-              <text class="low" x="36" y="166"></text><text x="190" y="166">0</text>
-              <text class="high" x="344" y="166"></text>
-              <polyline/><path class="guide"/><circle r="5"/>
-            </svg>
+          <div id="others" class="tally" aria-hidden="true" hidden></div>
+          <div id="kinds" aria-hidden="true" hidden><span class="country">Countries</span><span class="city">Cities</span><span class="animal">Animals</span><span class="food">Food and drink</span></div>
+          <div id="hint" aria-hidden="true" hidden>Drag to turn</div>
+          <figure id="photo" hidden>
+            <img src="assets/archive/frontier.webp" width="1200" height="984" alt="Rows of tall black computer cabinets fill a hall. Bundles of blue and red cables run along one side." loading="lazy">
+            <figcaption>The Frontier supercomputer, United States. <a href="https://commons.wikimedia.org/wiki/File:Frontier_Supercomputer_(2).jpg">OLCF at ORNL</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>
+          </figure>
+          <div id="reply" hidden>
+            <p class="you"><small>A person asks</small>What is the capital of Senegal?</p>
+            <p class="bot"><small>The model carries on</small>What is the capital of Mali?<br>What is the capital of Kenya?<br>What is the capital of…</p>
+            <small>An example we wrote to show the idea</small>
           </div>
         </div>
-        <div class="inference">
-          <div>
-            <h3>3. Ask for the next word</h3>
-            <p>Make a prediction with the weights frozen.</p>
-          </div>
-          <div class="completion">The boat carries <span>…</span></div>
-          <button id="predict-word">Predict →</button>
+        <div class="panel">
+          <ol class="says">
+            <li>
+              <h3>Collect the text</h3>
+              <p>An LLM learns from text. So people first collect a lot of it. Most comes from public web pages. There are also books, articles and computer code.</p>
+              <p class="real"><b>In real life</b> Llama 3.1 is a model Meta released in 2024. To read all its training text, you’d need about 90,000 years, day and night.</p>
+            </li>
+            <li>
+              <h3>Clean it</h3>
+              <p>The web is messy. Programs throw out copies, spam, broken pages and pages full of private details. Those are the red ones here.</p>
+              <p>The cleaning isn’t perfect. Wrong facts and unfair ideas can stay in. The model can learn those too.</p>
+            </li>
+            <li>
+              <h3>Cut it into pieces</h3>
+              <p>Next, the text is cut into small pieces called <strong>tokens</strong>. A token can be a word, a part of a word or a full stop.</p>
+              <p>Computers work with numbers, so each token gets a number from a list. Our list has <span data-fact="tokens">34</span> tokens. “Dakar” is number <span data-fact="number">6</span>.</p>
+              <p class="real"><b>In real life</b> The list for Llama 3.1 has 128,000 tokens.</p>
+            </li>
+            <li>
+              <h3>Give each word a place</h3>
+              <p>A number from a list says nothing about meaning. So each token also gets a place in space, like a star in the sky.</p>
+              <p>At first, the places are random. Look at the gold line: Senegal is near “<span data-fact="neighbour">runs</span>”. That makes no sense yet.</p>
+              <p class="real"><b>In real life</b> We use 3 numbers for each place, so we can draw it. Llama 3.1 uses 16,384. Experts call these numbers an <strong>embedding</strong>.</p>
+            </li>
+            <li>
+              <h3>Build the network</h3>
+              <p>Now we need something that turns words into a guess. That’s the <strong>neural network</strong>. Words go in on the left. Guesses come out on the right.</p>
+              <p>Every line has a <strong>weight</strong>. It’s a number that works like a volume knob: it makes a signal stronger or weaker. At first, the weights are random too.</p>
+              <p class="real"><b>In real life</b> Our small model has <span data-fact="weights">930</span> numbers to adjust. Llama 3.1 has 405 billion.</p>
+            </li>
+            <li>
+              <h3>Hide a word and guess</h3>
+              <p>The learning can start. We take a sentence from the text and hide the next word: “The capital of Senegal is…”</p>
+              <p>The model gives a score to every word it knows. It has learned nothing yet, so it’s lost. Dakar gets only <span data-fact="start">3%</span>.</p>
+            </li>
+            <li>
+              <h3>Check the answer</h3>
+              <p>We uncover the hidden word. It was <strong>Dakar</strong>.</p>
+              <p>The model gets a mistake score. A bad guess gives a high score. A perfect guess gives zero. Experts call it the <strong>loss</strong>.</p>
+              <p>No teacher is needed here. The text already holds the right answer. That’s why a model can learn from so many pages.</p>
+            </li>
+            <li>
+              <h3>Correct the weights</h3>
+              <p>Now the mistake travels back through the network. For each weight, the computer works out which way to turn the knob. Then it turns them all a little. The brightest lines change the most.</p>
+              <p>This is called <strong>backpropagation</strong>. After one correction, Dakar goes from <span data-fact="start">3%</span> to <span data-fact="nudged">10%</span>.</p>
+            </li>
+            <li>
+              <h3>Do it again and again</h3>
+              <p>One correction isn’t enough. So the model reads all its sentences, guesses, and corrects itself. Then it starts again. Watch the words move.</p>
+              <p>Countries move close to countries, and cities to cities. Nobody told the model what a city is. It saw that these words are used in the same way. We only added the colors.</p>
+            </li>
+            <li>
+              <h3>It learned where to look</h3>
+              <p>We ask again: “The capital of Senegal is…” Now Dakar gets <span data-fact="end">99%</span>.</p>
+              <p>The brightest line shows which word helped most: <strong>Senegal</strong>. Nobody wrote that rule. The model found it by correcting its mistakes.</p>
+              <p>This way of picking out the useful words is called <strong>attention</strong>. Today’s LLMs repeat it many times for each guess.</p>
+            </li>
+            <li>
+              <h3>Now make it huge</h3>
+              <p>Our small model learned from <span data-fact="lines">53</span> short sentences, right here on your device. It took seconds.</p>
+              <p>A real LLM needs a building full of computers. The photo shows Frontier, a science computer in the United States. It has thousands of <strong>GPUs</strong>, the kind of chip used to train LLMs.</p>
+              <p class="real"><b>In real life</b> Llama 3.1 used up to 16,000 GPUs for more than 50 days. Running flat out, those chips alone draw about as much power as 9,000 American homes.</p>
+            </li>
+            <li>
+              <h3>What do we have now?</h3>
+              <p>The first round of training is over. Experts call it <strong>pre-training</strong>. The result is a file full of numbers. It’s very good at one thing: continuing a text.</p>
+              <p>But it doesn’t know that it should help you. Ask it a question, and it may just write more questions.</p>
+              <p>So it needs a second round, called <strong>post-training</strong>. People show it good answers, and it learns to help. We’ll add that part later.</p>
+            </li>
+          </ol>
         </div>
       </div>
-      <p class="feedback" role="status" aria-atomic="true"></p>
+      <noscript><p>The pictures need JavaScript. The full text of the lesson is above.</p></noscript>
       <details>
-        <summary>What did the model actually learn?</summary>
-        <p>Change four tiles to wool. Predict again before training. Why does the prediction stay the same?</p>
-        <p>Only training changes the bias. This model learns the frequency of one ending for one prompt. An LLM learns from many contexts.</p>
+        <summary>Sources and notes</summary>
+        <p><b>The small model is real.</b> It trains in your browser each time you open this page. Its scores, places and links are calculated, not drawn by hand. We wrote its sentences, and chose a random start that gives a clear picture. It works on whole words in small letters. The lines in the network show its real signals. The web pages in the first two steps are examples we wrote.</p>
+        <p><b>What it leaves out.</b> A real LLM has many more layers. It also makes guesses for every position in a text at once, and corrects its weights after each batch of text.</p>
+        <p><b>90,000 years.</b> Llama 3.1 read 15.6 trillion tokens. We count 0.75 words per token and 250 words per minute.</p>
+        <p><b>9,000 homes.</b> 16,000 chips × 700 watts is 11.2 megawatts, without cooling or other machines. An average American home uses about 1.2 kilowatts.</p>
+        <ul>
+          <li><a href="https://arxiv.org/abs/2407.21783">Meta · The Llama 3 Herd of Models, 2024 ↗</a></li>
+          <li><a href="https://arxiv.org/abs/2005.14165">OpenAI · Language Models are Few-Shot Learners (GPT-3 and its text sources), 2020 ↗</a></li>
+          <li><a href="https://arxiv.org/abs/2406.17557">Hugging Face · FineWeb: cleaning web text for training, 2024 ↗</a></li>
+          <li><a href="https://arxiv.org/abs/1706.03762">Google · Attention Is All You Need, 2017 ↗</a></li>
+          <li><a href="https://openai.com/index/instruction-following/">OpenAI · Why models needed to learn to follow instructions, 2022 ↗</a></li>
+          <li><a href="https://www.eia.gov/tools/faqs/faq.php?id=97">U.S. Energy Information Administration · Electricity use of an American home ↗</a></li>
+          <li><a href="https://www.olcf.ornl.gov/frontier/">Oak Ridge National Laboratory · Frontier ↗</a></li>
+        </ul>
       </details>
-      <details>
-        <summary>Follow the numbers through one step</summary>
-        <p>The sigmoid turns the bias <i>b</i> into a probability <i>p</i>. The share of barley records is <i>y</i>.</p>
-        <div class="math"></div>
-        <p>Gradient descent moves against the slope of the loss, <i>p − y</i>. The learning rate is 1.5. Values are rounded.</p>
-        <p class="reading"><a href="https://developers.google.com/machine-learning/crash-course/logistic-regression/sigmoid-function">Sigmoid ↗</a>
-        <a href="https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization">Log loss ↗</a>
-        <a href="https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent">Gradient descent ↗</a></p>
-      </details>
-      <a class="return-link" href="#walkthrough">Back to the LLM walkthrough ↑</a>
     </article>
   </main>
 </body>

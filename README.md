@@ -10,13 +10,13 @@ Choose the prologue or any of the nine illustrated chapters on the cover to jump
 
 ## How LLMs work
 
-Choose a country and guess which city the model will favor. Tap a token to inspect its ID and embedding. Select a position to see which words it can use. Compare the top prediction with a random sample, then build the reply a piece at a time. Play or scrub through all five steps, or open a question for a closer look.
+The page starts with an overview of the three stages: preparation, training and inference. The first round of [training](https://kheuchi.github.io/llm-agents-explorer/llms.html#training) is ready. The other lessons will follow.
 
-[Train a model](https://kheuchi.github.io/llm-agents-explorer/llms.html#training) using six fictional records. Change the examples, train one step at a time and compare the probabilities, loss and predictions. Expand the math to inspect the next update.
+The lesson has twelve short steps in four parts. It collects text, cleans it and cuts it into tokens. It gives each word a place in space, builds a network, hides a word and guesses, checks the answer and corrects the weights. Then it repeats, and words of the same kind gather. **Next** and **Back** set the pace. Drag the picture, or use the arrow keys, to turn it.
 
-[Explore a neural network in 3D](https://kheuchi.github.io/llm-agents-explorer/network.html). Does “bank” mean a financial institution or the edge of a river? Change the last words of a sentence, trace the signals through two hidden layers, then open a neuron. Adjust its weights, bias and activation function. The percentages come from a small classifier with hand-set weights. Its light pulses illustrate the order of the calculation. It has no language-generation capability.
+A miniature language model trains in the browser while the page loads. It has one attention step, one hidden layer and three numbers per word. Its scores, word positions and attention lines are calculated. The web pages in the first two steps and the reply in the last step are examples written for the lesson.
 
-The exercises run locally. The walkthrough uses illustrative tokens, embeddings, attention weights and probabilities. Sampling draws from the three displayed probabilities. The weather examples are scripted. The training exercise computes its own probabilities using logistic regression. Only opening the optional LeNet-1 video loads the YouTube player.
+Everything runs locally. Only opening the optional LeNet-1 video in History loads the YouTube player.
 
 ## Run locally
 
@@ -28,8 +28,9 @@ From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and 
 - `book.css` and `book.js` handle the timeline, contents, side stories and optional sound. All pages use the shared fonts and navigation styles in `book.css`.
 - `guides.js` runs the step-by-step guides and photo tours. Their text lives in `index.html`.
 - `entries.js` holds the words of every entry. `atlas.js` shows them with photo credits and small drawings, and `atlas.css` styles the guides, tours and entries. Each citation pairs a chapter ID with a zero-based link index in that chapter’s or side story’s template.
-- `llms.html`, `llms.css` and `llms.js` contain the interactive walkthrough. `overview.css` styles the chapter map. `signals.js` draws the signal paths using WebGL2 or Canvas, and `cinema.css` styles playback and plots. `training.js` fits the small model in the training experiment.
-- `network.html`, `network.css` and `network.js` provide the experiment and neuron inspector. `network-model.js` contains the forward pass. `network-view.js` handles camera motion, playback, labels and the Canvas fallback. `network-gpu.js` draws the WebGL2 scene with custom shaders and locally hosted [Three.js 0.180.0](https://www.npmjs.com/package/three/v/0.180.0) under its [MIT license](assets/vendor/three/LICENSE). The walkthrough shares that renderer and its fallback uses the same scene layout.
+- `llms.html` and `llms.css` hold the overview and the training lesson. `overview.css` styles the History chapter map.
+- `tiny-model.js` holds the miniature model, its sentences and its training loop. `lesson.js` turns each step into a picture and handles the camera, labels and Canvas fallback. `scene-gpu.js` draws the scene with WebGL2, custom shaders and locally hosted [Three.js 0.180.0](https://www.npmjs.com/package/three/v/0.180.0) under its [MIT license](assets/vendor/three/LICENSE).
+- `network.html` forwards old links to the lesson.
 - [Illustrations, credits, licenses and prompts](ILLUSTRATIONS.md) documents the artwork. Font licenses are in `assets/fonts/`.
 - [Project guidance](AGENTS.md) records the learning path and editorial choices.
 
@@ -39,10 +40,8 @@ From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and 
 2. In chapters 01, 02 and 09, follow each photo tour from the first stop to the last, go back one step and start again. Every photo should appear with its credit.
 3. Follow the guides in chapters 03 to 08 to the end. The words and the drawing should agree at every step. Open LeCun’s demo and close it. Check the player is removed.
 4. Open all eight side stories, and follow the guide in **Guess the next word**.
-5. Try all three countries. Check the guess, token IDs, causal attention shares and probabilities. Sample several times and verify that the chosen city carries through to the reply. Try manual steps, Play, scrubbing, the deeper questions and Start again. Follow the link back to the perceptron.
-6. From a reset, predict wool, train ten steps, then predict barley. Change four barley examples to wool. Check that the prediction stays the same until training again. Verify both moving dots agree with the displayed scores after each update. Verify loss falls as training progresses on the same examples.
-7. In the 3D experiment, switch between cash, fishing and yesterday. From a reset with cash selected, open A1 and drag its cash weight to −4. The financial-bank probability should fall from 86.3% to 48.2%. Verify the calculation and reset. Try a neuron in layer B, play a single pass, scrub and use the camera controls. Repeat with WebGL2 disabled.
+5. On the LLM page, follow training from step 1 to step 12, go back a step and start again. Try the four part buttons. The red pages should fall away in step 2.
+6. In steps 6 to 8, Dakar’s score should be the same in the text and the picture. After one correction the score rises and the mistake falls.
+7. In step 9, wait for round 500. Countries, cities, animals and food should each form a group. In step 10, the brightest line should lead to Senegal. Repeat with WebGL2 disabled and with reduced motion.
 8. Open **The math breakthroughs**. Points A, B and C should all land on (−0.25, 0, 0). Recheck the status of each result.
 9. Check keyboard navigation, phone and desktop layouts, reduced motion and the browser console.
-
-Run the classifier checks with Node.js 21.6 or newer using `node --experimental-default-type=module --test network-model.test.mjs`. The website itself runs without Node.js.

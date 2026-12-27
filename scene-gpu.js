@@ -125,13 +125,13 @@ export function webgl(canvas,nodes,edges) {
   const light = {uniforms,transparent:true,blending:T.AdditiveBlending,depthWrite:false};
   const strands = new T.BufferGeometry();
   const fields = {position:3,tint:3,path:1,strength:1,opacity:1};
-  const segments = 36;
+  const segments = 24;
   const wires = attributes(strands,fields,edges.length*segments*2);
   const lines = new T.LineSegments(strands,new T.ShaderMaterial({
     ...light,vertexShader:filamentVertex,
     fragmentShader:'varying vec4 vColor; void main(){gl_FragColor=vColor;}'
   }));
-  const dust = 1550, perEdge = 122, perNode = 150;
+  const dust = 900, perEdge = 44, perNode = 60;
   const clouds = new T.BufferGeometry();
   const max = dust + edges.length*perEdge + nodes.length*(perNode+1);
   const particles = attributes(clouds,{...fields,size:1,kind:1},max);
@@ -183,15 +183,16 @@ export function webgl(canvas,nodes,edges) {
       }
     }
     cores.count = visible;
-    cores.instanceMatrix.needsUpdate = cores.instanceColor.needsUpdate = levels.needsUpdate = true;
+    cores.instanceMatrix.needsUpdate = levels.needsUpdate = true;
+    if (cores.instanceColor) cores.instanceColor.needsUpdate = true;
     for (const edge of edges) {
-      const {curve,color,energy,alpha,from} = edge;
+      const {curve,color,energy,alpha,layer} = edge;
       if (alpha<.01) continue;
       for (let j=0;j<=segments;j++) {
         const t = j/segments;
         curve.getPoint(t,p);
         for (let k=0;k<(j===0||j===segments?1:2);k++) {
-          write(wires,segment++,p,color,from.layer+t,energy,alpha);
+          write(wires,segment++,p,color,layer+t,energy,alpha);
         }
       }
       for (let j=0;j<perEdge;j++) {
@@ -200,7 +201,7 @@ export function webgl(canvas,nodes,edges) {
         const scatter = .035+.19*s**4;
         p.y += (v-.5)*scatter;
         p.z += (w-.5)*scatter;
-        emit(p,color,from.layer+t,energy,alpha,.6+1.9*v,1);
+        emit(p,color,layer+t,energy,alpha,.6+1.9*v,1);
       }
     }
     strands.setDrawRange(0,segment);
